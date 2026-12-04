@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Account Store</title>
-<meta name="theme-color" content="#17191D">
+<meta name="theme-color" content="#0B0A14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Account Store">
@@ -52,6 +52,32 @@
 --acc:#0EA5E9;--acc2:#38BDF8;--grad:#0EA5E9;--onacc:#FFFFFF;--hero:#0C4A6E;--hero2:#0369A1;--herotx:#fff;
 --ok:#059669;--okbg:rgba(5,150,105,0.12);--bad:#DC2626;--badbg:rgba(220,38,38,0.12);--warn:#B45309;--warnbg:rgba(180,83,9,0.12);--blue:#2563EB;--bluebg:rgba(37,99,235,0.12);--pur:#7C3AED;--purbg:rgba(124,58,237,0.12);
 --chiptx:#0F2236;--price:#0F2236;--ringbg:#E6EEF7;--c1:#DC2626;--c2:#2563EB;--navbg:#FFFFFF;--navmut:#64798F;--navon:#0EA5E9;--sh:none;--modal:#FFFFFF;--sb:#EEF4FB;--light:1;color-scheme:light}
+/* gaming themes */
+[data-theme=arena]{--font:'DM Sans',system-ui,sans-serif;--bg:#0B0A14;--bgfx:radial-gradient(520px 320px at 100% -4%,rgba(168,85,247,.26),transparent 62%),radial-gradient(460px 300px at -12% 38%,rgba(34,211,238,.13),transparent 60%);
+--tx:#F3F0FF;--mut:#9C95BC;--card:#15132A;--card2:#1F1C3A;--line:#2C2852;--input:#1B1934;
+--acc:#A855F7;--acc2:#22D3EE;--grad:linear-gradient(120deg,#A855F7,#22D3EE);--onacc:#fff;
+--hero:linear-gradient(135deg,#2E0A63 0%,#6D28D9 48%,#0E7490 100%);--hero2:#22D3EE;--herotx:#fff;
+--ok:#34F5A4;--okbg:rgba(52,245,164,.13);--bad:#FF5C8A;--badbg:rgba(255,92,138,.14);--warn:#FFC94A;--warnbg:rgba(255,201,74,.13);--blue:#22D3EE;--bluebg:rgba(34,211,238,.13);--pur:#C084FC;--purbg:rgba(192,132,252,.15);
+--chiptx:#E4DEFF;--price:#F3F0FF;--ringbg:#1F1C3A;--c1:#FF5C8A;--c2:#22D3EE;
+--navbg:#100E20;--navmut:#7E78A3;--navon:#22D3EE;--sh:0 0 22px rgba(168,85,247,.55);--modal:#15132A;--sb:#0B0A14;--light:0;color-scheme:dark}
+[data-theme=blaze]{--font:'DM Sans',system-ui,sans-serif;--bg:#0C0A0A;--bgfx:radial-gradient(520px 300px at 100% -4%,rgba(255,59,48,.22),transparent 62%),radial-gradient(420px 260px at -10% 45%,rgba(255,140,0,.10),transparent 60%);
+--tx:#FFF1EC;--mut:#A8928B;--card:#181212;--card2:#231A19;--line:#352523;--input:#201716;
+--acc:#FF3B30;--acc2:#FF8A00;--grad:linear-gradient(120deg,#FF2D2D,#FF8A00);--onacc:#fff;
+--hero:linear-gradient(135deg,#3A0606 0%,#B3120E 50%,#E25A00 100%);--hero2:#FF8A00;--herotx:#fff;
+--ok:#3DF08A;--okbg:rgba(61,240,138,.12);--bad:#FF5A5A;--badbg:rgba(255,90,90,.14);--warn:#FFB21E;--warnbg:rgba(255,178,30,.13);--blue:#5AB4FF;--bluebg:rgba(90,180,255,.12);--pur:#FF7AB6;--purbg:rgba(255,122,182,.14);
+--chiptx:#FFE3DA;--price:#FFF1EC;--ringbg:#231A19;--c1:#FF5A5A;--c2:#FF8A00;
+--navbg:#140F0F;--navmut:#8E7A74;--navon:#FF5A36;--sh:0 0 22px rgba(255,59,48,.5);--modal:#181212;--sb:#0C0A0A;--light:0;color-scheme:dark}
+[data-theme=toxic]{--font:'DM Sans',system-ui,sans-serif;--bg:#080B08;--bgfx:radial-gradient(520px 300px at 100% -4%,rgba(57,255,20,.15),transparent 62%),linear-gradient(rgba(57,255,20,.035) 1px,transparent 1px) 0 0/100% 26px;
+--tx:#ECFFE8;--mut:#8BA587;--card:#101710;--card2:#162116;--line:#213021;--input:#131C13;
+--acc:#39FF14;--acc2:#B6FF3B;--grad:linear-gradient(120deg,#39FF14,#B6FF3B);--onacc:#061006;
+--hero:linear-gradient(135deg,#041C08 0%,#0B4D17 55%,#2E7D0F 100%);--hero2:#39FF14;--herotx:#fff;
+--ok:#39FF14;--okbg:rgba(57,255,20,.12);--bad:#FF4D6D;--badbg:rgba(255,77,109,.14);--warn:#FFD23F;--warnbg:rgba(255,210,63,.13);--blue:#3BE3FF;--bluebg:rgba(59,227,255,.12);--pur:#C77DFF;--purbg:rgba(199,125,255,.14);
+--chiptx:#DFFFD8;--price:#ECFFE8;--ringbg:#162116;--c1:#FF4D6D;--c2:#39FF14;
+--navbg:#0C120C;--navmut:#6F8A6B;--navon:#39FF14;--sh:0 0 20px rgba(57,255,20,.45);--modal:#101710;--sb:#080B08;--light:0;color-scheme:dark}
+/* gaming extras: glow on main buttons + hero edge */
+[data-theme=arena] .btn.pri,[data-theme=blaze] .btn.pri,[data-theme=toxic] .btn.pri{box-shadow:var(--sh)}
+[data-theme=arena] .hero,[data-theme=blaze] .hero,[data-theme=toxic] .hero{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),var(--sh)}
+[data-theme=arena] nav#tabs,[data-theme=blaze] nav#tabs,[data-theme=toxic] nav#tabs{border-top-color:var(--acc)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:15px;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,.sel{-webkit-user-select:text;user-select:text}
@@ -997,7 +1023,10 @@ const THEMES = [['dark', 'Dark', '#17191D', '#4C8DFF', '#2A2E35'], ['light', 'Li
   ['purple', 'Purple', '#13101C', '#A78BFA', '#29223B', false],
   ['emerald', 'Emerald', '#0E1714', '#34D399', '#1F3029', false],
   ['gold', 'Gold', '#121110', '#E8B64C', '#28251F', false],
-  ['ice', 'Ice', '#EEF4FB', '#0EA5E9', '#E6EEF7', true]];
+  ['ice', 'Ice', '#EEF4FB', '#0EA5E9', '#E6EEF7', true],
+  ['arena', '🎮 Arena', '#0B0A14', 'linear-gradient(120deg,#A855F7,#22D3EE)', '#1F1C3A', false],
+  ['blaze', '🎮 Blaze', '#0C0A0A', 'linear-gradient(120deg,#FF2D2D,#FF8A00)', '#231A19', false],
+  ['toxic', '🎮 Toxic', '#080B08', 'linear-gradient(120deg,#39FF14,#B6FF3B)', '#162116', false]];
 const LIGHT_THEMES = ['light', 'ice'];
 function applyTheme() {
   const t = THEMES.some(x => x[0] === D.settings.theme) ? D.settings.theme : 'dark';
@@ -1115,7 +1144,7 @@ function orderRow(o, noDate) {
     <div class="mid"><div class="t">${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</div><div class="s">${pIcon(oPlat(o))}${esc(oItems(o))}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}${noDate ? '' : ' · ' + shortDate(o.date)}</div></div>
     <div class="rt2">${due > 0 ? `<span class="bd ba">${money(due)} due</span>` : '<span class="bd bg">Paid</span>'}<b class="amt">${money(oTotal(o))}</b></div></div>`;
 }
-const SZ_LOGO = `<svg class="szl" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#17191D"/><path d="M19.01777777777778 13.082962962962961V13.314074074074073H15.03111111111111V13.237037037037036Q15.03111111111111 12.659259259259258 14.607407407407408 12.274074074074072Q14.183703703703705 11.888888888888888 13.317037037037037 11.888888888888888Q12.46962962962963 11.888888888888888 12.017037037037037 12.139259259259259Q11.564444444444444 12.389629629629628 11.564444444444444 12.755555555555555Q11.564444444444444 13.275555555555554 12.18074074074074 13.525925925925925Q12.797037037037036 13.776296296296294 14.164444444444445 14.045925925925925Q15.762962962962963 14.373333333333333 16.793333333333333 14.729629629629628Q17.823703703703703 15.085925925925924 18.594074074074072 15.894814814814813Q19.364444444444445 16.703703703703702 19.383703703703702 18.09037037037037Q19.383703703703702 20.439999999999998 17.794814814814814 21.576296296296295Q16.205925925925925 22.712592592592593 13.548148148148147 22.712592592592593Q10.447407407407407 22.712592592592593 8.723703703703704 21.672592592592594Q7.0 20.63259259259259 7.0 17.994074074074074H11.025185185185185Q11.025185185185185 18.995555555555555 11.545185185185186 19.33259259259259Q12.065185185185186 19.66962962962963 13.162962962962963 19.66962962962963Q13.971851851851852 19.66962962962963 14.50148148148148 19.496296296296293Q15.03111111111111 19.32296296296296 15.03111111111111 18.783703703703704Q15.03111111111111 18.30222222222222 14.443703703703704 18.06148148148148Q13.856296296296296 17.82074074074074 12.527407407407408 17.551111111111112Q10.909629629629631 17.204444444444444 9.85037037037037 16.82888888888889Q8.79111111111111 16.453333333333333 8.00148148148148 15.586666666666666Q7.2118518518518515 14.719999999999999 7.2118518518518515 13.237037037037036Q7.2118518518518515 11.060740740740739 8.897037037037036 10.030370370370369Q10.58222222222222 8.999999999999998 13.162962962962963 8.999999999999998Q15.705185185185185 8.999999999999998 17.342222222222222 10.030370370370369Q18.97925925925926 11.060740740740739 19.01777777777778 13.082962962962961Z" fill="#fff"/><path d="M26.702222222222222 19.303703703703704H33.0V22.48148148148148H20.154074074074074V21.114074074074075L26.297777777777778 12.408888888888887H20.616296296296294V9.23111111111111H32.845925925925926V10.598518518518517Z" fill="#4C8DFF"/><path d="M7.00,25.11h26.00v2.4h-26.00z" fill="#4C8DFF"/></svg>`;
+const SZ_LOGO = `<svg class="szl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient><radialGradient id="nbg" cx="70%" cy="10%" r="90%"><stop offset="0" stop-color="#2A1659"/><stop offset="1" stop-color="#0A0914"/></radialGradient><filter id="nglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="40" height="40" rx="12" fill="url(#nbg)"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="11.3" fill="none" stroke="url(#ng)" stroke-width="1.3"/><g filter="url(#nglow)"><path d="M19.01777777777778 13.082962962962961V13.314074074074073H15.03111111111111V13.237037037037036Q15.03111111111111 12.659259259259258 14.607407407407408 12.274074074074072Q14.183703703703705 11.888888888888888 13.317037037037037 11.888888888888888Q12.46962962962963 11.888888888888888 12.017037037037037 12.139259259259259Q11.564444444444444 12.389629629629628 11.564444444444444 12.755555555555555Q11.564444444444444 13.275555555555554 12.18074074074074 13.525925925925925Q12.797037037037036 13.776296296296294 14.164444444444445 14.045925925925925Q15.762962962962963 14.373333333333333 16.793333333333333 14.729629629629628Q17.823703703703703 15.085925925925924 18.594074074074072 15.894814814814813Q19.364444444444445 16.703703703703702 19.383703703703702 18.09037037037037Q19.383703703703702 20.439999999999998 17.794814814814814 21.576296296296295Q16.205925925925925 22.712592592592593 13.548148148148147 22.712592592592593Q10.447407407407407 22.712592592592593 8.723703703703704 21.672592592592594Q7.0 20.63259259259259 7.0 17.994074074074074H11.025185185185185Q11.025185185185185 18.995555555555555 11.545185185185186 19.33259259259259Q12.065185185185186 19.66962962962963 13.162962962962963 19.66962962962963Q13.971851851851852 19.66962962962963 14.50148148148148 19.496296296296293Q15.03111111111111 19.32296296296296 15.03111111111111 18.783703703703704Q15.03111111111111 18.30222222222222 14.443703703703704 18.06148148148148Q13.856296296296296 17.82074074074074 12.527407407407408 17.551111111111112Q10.909629629629631 17.204444444444444 9.85037037037037 16.82888888888889Q8.79111111111111 16.453333333333333 8.00148148148148 15.586666666666666Q7.2118518518518515 14.719999999999999 7.2118518518518515 13.237037037037036Q7.2118518518518515 11.060740740740739 8.897037037037036 10.030370370370369Q10.58222222222222 8.999999999999998 13.162962962962963 8.999999999999998Q15.705185185185185 8.999999999999998 17.342222222222222 10.030370370370369Q18.97925925925926 11.060740740740739 19.01777777777778 13.082962962962961Z" fill="#fff"/><path d="M26.702222222222222 19.303703703703704H33.0V22.48148148148148H20.154074074074074V21.114074074074075L26.297777777777778 12.408888888888887H20.616296296296294V9.23111111111111H32.845925925925926V10.598518518518517Z" fill="url(#ng)"/><path d="M7.00,25.11h26.00v2.4h-26.00z" fill="url(#ng)"/></g></svg>`;
 
 /* ================= HOME ================= */
 VIEWS.home = () => {
