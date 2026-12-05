@@ -183,6 +183,8 @@ textarea{resize:vertical;min-height:80px}
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 6px}
 .qa button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--mut);padding:0}
 .qa .q{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--card2);color:var(--chiptx);border:1px solid var(--line);font-size:22px}
+.wae.fresh{border-left:3px solid var(--ok)}
+.wabar{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 0 4px;background:linear-gradient(transparent,var(--bg) 18%)}.wabar .btn{padding:13px 8px}
 .wae{cursor:pointer}.wae.on{border-color:var(--acc);background:var(--card2)}.wacb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;color:var(--onacc)}.wae.on .wacb{background:var(--acc);border-color:var(--acc)}
 .alert{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin-bottom:10px;font-size:13.5px}
 .alert b{display:block;font-size:14px}
@@ -1026,8 +1028,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '8.0';
+const APP_VER = '8.1';
 const CHANGES = [
+  ['8.1', ['WhatsApp emails: a cleaner screen with the buttons at the bottom', 'Emails that came in with the last sync are marked with a green line']],
   ['8.0', ['New: 📧 WhatsApp Emails (Home) - every email from LD Bot Studio, your own email groups, Send to WhatsApp through the PC bot', 'Link the PC once with its PIN: the app finds the PC on your Wi-Fi by itself, also after the address changes', 'No Wi-Fi link? Import the file exported by LD Bot Studio']],
   ['7.9', ['A "What\'s new" popup after every update, and Settings → About & updates', 'iPhone: "New version ready" bar — tap it to update right away']],
   ['7.8', ['Account photos: add them when you add or edit an account, or on the account page (up to 6) — they stay when you edit', 'Gaming themes no longer go back to Dark after a refresh']],
@@ -2701,7 +2704,9 @@ async function waSync(quiet) {
   try {
     UI.wa.busy = 'Getting emails from the PC...'; waDraw();
     const d = await waApi('/emails', null, 20000);
-    D.waEmails = { rows: d.rows || [], removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc };
+    const before = new Set(waE().rows.map(r => r.e));
+    const fresh = before.size ? (d.rows || []).filter(r => !before.has(r.e)).map(r => r.e) : (waE().fresh || []);
+    D.waEmails = { rows: d.rows || [], removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc, fresh };
     try { const n = await waApi('/names'); waL().names = (n.names || []).slice(0, 600); } catch (e) {}
     waL().synced = new Date().toISOString(); save();
     UI.wa.busy = ''; render(true);
@@ -2714,7 +2719,7 @@ function waItems() {
   if (t === 'Twice') return E.twice.map(r => ({ e: r.e, w: r.places, tag: 'twice', why: r.st }));
   let rows = E.rows;
   if (t !== 'All') { const s = new Set(waG()[t] || []); rows = rows.filter(r => s.has(r.e)); const known = new Set(rows.map(r => r.e)); (waG()[t] || []).forEach(e => { if (!known.has(e)) rows = rows.concat([{ e, s: 'group', w: 'only in this group', sent: '' }]); }); }
-  return rows.map(r => ({ e: r.e, w: r.s === 'bot' ? '🤖 Bot · ' + (r.w || '').replace(/^history\.csv · /, '') : (r.w || '').replace(/^WhatsApp · /, ''), tag: r.sent ? 'sent' : 'new', sent: r.sent }));
+  return rows.map(r => ({ e: r.e, w: r.s === 'bot' ? 'Bot · ' + (r.w || '').replace(/^history\.csv · /, '') : (r.w || '').replace(/^WhatsApp · /, ''), tag: r.sent ? 'sent' : 'new', sent: r.sent }));
 }
 function waShown() { const q = UI.wa.q.trim().toLowerCase(); return waItems().filter(r => !q || r.e.includes(q) || String(r.w).toLowerCase().includes(q)); }
 window.waDraw = () => {
@@ -2722,7 +2727,9 @@ window.waDraw = () => {
   const list = waShown(), sel = UI.wa.sel;
   $('#waCount').textContent = `${list.length} shown · ${sel.size} selected`;
   const st = $('#waBusy'); if (st) { st.textContent = UI.wa.busy; st.classList.toggle('hidden', !UI.wa.busy); }
-  el.innerHTML = list.length ? list.slice(0, 800).map(r => `<div class="row wae ${sel.has(r.e) ? 'on' : ''}" data-act="waTog" data-e="${esc(r.e)}">
+  const fresh = new Set(waE().fresh || []);
+  if (fresh.size && UI.wa.tab === 'All') $('#waCount').textContent += ` · ${fresh.size} new since last sync`;
+  el.innerHTML = list.length ? list.slice(0, 800).map(r => `<div class="row wae ${sel.has(r.e) ? 'on' : ''} ${fresh.has(r.e) ? 'fresh' : ''}" data-act="waTog" data-e="${esc(r.e)}">
       <span class="wacb">${sel.has(r.e) ? '✓' : ''}</span><div class="mid"><div class="t" style="word-break:break-all">${esc(r.e)}</div><div class="s">${esc(r.w || '')}${r.why ? ' · ' + esc(r.why) : ''}</div></div>
       <span class="bd ${r.tag === 'new' ? 'bg' : r.tag === 'sent' ? 'ba' : 'bb'}">${r.tag === 'sent' ? 'sent' : r.tag}</span></div>`).join('') + (list.length > 800 ? `<div class="hint" style="text-align:center">Showing 800 · search to find others</div>` : '')
     : emptyHtml(waE().rows.length ? 'Nothing here.' : (waCanLink() ? 'No emails yet.<br>Link your PC above, or <b>Import file</b>.' : 'No emails yet.<br>Tap <b>Import file</b> (exported from LD Bot Studio).'));
@@ -2730,23 +2737,26 @@ window.waDraw = () => {
 VIEWS.waemails = () => {
   const L = waL(), E = waE(), G = waG(), t = UI.wa.tab;
   const chips = [['All', E.rows.length], ...Object.keys(G).map(k => [k, G[k].length]), ...(E.twice.length ? [['Twice', E.twice.length]] : []), ['Removed', E.removed.length]];
+  const ago = d => { if (!d) return 'not synced yet'; const m = Math.round((Date.now() - new Date(d).getTime()) / 60000); return m < 1 ? 'synced just now' : m < 60 ? `synced ${m} min ago` : `synced ${fmtDate(String(d).slice(0, 10))}`; };
   let link;
-  if (!waCanLink()) link = `<div class="card"><b>🔗 Link with LD Bot Studio</b><p class="muted sm" style="line-height:1.5;margin:6px 0 0">On iPhone open <b>Safari</b> and go to the address shown on the PC (LD Bot Studio → 📱 Phone link, e.g. http://192.168.1.5:8787). Or export the file on the PC and tap <b>Import file</b> here.</p></div>`;
-  else if (L.token) link = `<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="color:var(--ok)">● Linked · ${esc(L.pc || 'PC')}</b><div class="muted xs">${esc(L.ip || '')} · ${E.time ? 'emails from ' + esc(E.time) : 'not synced yet'}</div></div>
-      <button class="btn sm" data-act="waSync">↻ Sync</button><button class="btn sm sec" data-act="waUnlink">Unlink</button></div>`;
-  else link = `<div class="card"><b>🔗 Link your PC (LD Bot Studio)</b><p class="muted sm" style="line-height:1.5;margin:6px 0 10px">On the PC: LD Bot Studio → 📱 Phone link → turn it on. Same Wi-Fi as this phone. Type the PIN shown there:</p>
+  if (!waCanLink()) link = `<div class="card"><b>Link with LD Bot Studio</b><p class="muted sm" style="line-height:1.5;margin:6px 0 0">On iPhone open Safari and go to the address shown on the PC (LD Bot Studio → Phone link, for example http://192.168.1.5:8787). Or export the file on the PC and tap Import.</p></div>`;
+  else if (L.token) link = `<div style="display:flex;align-items:center;gap:8px;margin:2px 2px 12px" class="sm"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none"></span><span class="muted">${esc(L.pc || 'PC')} · ${ago(L.synced)}</span>
+      <button class="link" style="margin-left:auto" data-act="waSync">Sync</button><button class="link muted" data-act="waUnlink">Unlink</button></div>`;
+  else link = `<div class="card"><b>Link your PC</b><p class="muted sm" style="line-height:1.5;margin:6px 0 10px">On the PC: LD Bot Studio → Phone link → turn it on. Use the same Wi-Fi as this phone, then type the PIN shown there.</p>
       <input id="waPin" inputmode="numeric" placeholder="PIN (6 numbers)" style="margin-bottom:8px"><input id="waIp" type="text" inputmode="url" autocapitalize="off" placeholder="PC address (optional, found by itself)" style="margin-bottom:10px">
-      <button class="btn" style="width:100%" data-act="waLink">🔎 Find my PC & link</button></div>`;
+      <button class="btn" style="width:100%" data-act="waLink">Find my PC and link</button></div>`;
+  const n = UI.wa.sel.size;
   return {
-    title: 'WhatsApp Emails',
+    title: 'WhatsApp emails',
     actions: `<button class="tb" data-act="waImport" aria-label="Import file">${ic('up')}</button>`,
     html: `${link}<div id="waBusy" class="alert warn hidden"></div>
-    <div class="chips">${chips.map(([k, n]) => `<button class="chip ${t === k ? 'on' : ''}" data-act="waTab" data-k="${esc(k)}">${k === 'Removed' ? '🗑 ' : k === 'Twice' ? '🔁 ' : ''}${esc(k)}<small>${n}</small></button>`).join('')}<button class="chip" data-act="waNewGroup">+ New group</button></div>
+    <div class="chips" style="margin-top:0">${chips.map(([k, c]) => `<button class="chip ${t === k ? 'on' : ''}" data-act="waTab" data-k="${esc(k)}">${esc(k)}<small>${c}</small></button>`).join('')}<button class="chip" data-act="waNewGroup">+</button></div>
     <div class="srch">${ic('search')}<input placeholder="Search email or chat" value="${esc(UI.wa.q)}" oninput="UI.wa.q=this.value;waDraw()" autocapitalize="off" autocomplete="off"></div>
-    <div class="tools" style="margin:10px 0"><span class="muted sm" id="waCount"></span><span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-act="waAll">Select all</button>${UI.wa.sel.size ? '<button class="chip" data-act="waNone">Clear</button>' : ''}</span></div>
-    <div class="two" style="margin-bottom:8px"><button class="btn sec sm" data-act="waToGroup">📁 Add to group</button><button class="btn sm" data-act="waSendOpen">📤 Send to WhatsApp</button></div>
-    <div class="two" style="margin-bottom:12px"><button class="btn sec sm" data-act="waCopy">📋 Copy</button>${G[t] ? `<button class="btn sec sm" data-act="waGroupMenu">⚙ Group</button>` : '<button class="btn sec sm" data-act="waImport">📥 Import file</button>'}</div>
-    <div id="waList"></div><input type="file" id="waFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="waImportFile(this)">`,
+    <div class="tools" style="margin:10px 2px;gap:14px"><span class="muted sm" id="waCount"></span><span style="margin-left:auto;display:flex;gap:14px" class="sm">
+      <button class="link" data-act="waAll">Select all</button>${n ? '<button class="link" data-act="waNone">Clear</button>' : ''}<button class="link" data-act="waCopy">Copy</button>${G[t] ? '<button class="link" data-act="waGroupMenu">Group</button>' : ''}</span></div>
+    <div id="waList"></div><div style="height:84px"></div>
+    <div class="wabar"><button class="btn sec" data-act="waToGroup">Add to group</button><button class="btn" data-act="waSendOpen" id="waSendBtn">${n ? `Send ${n} to WhatsApp` : 'Send to WhatsApp'}</button></div>
+    <input type="file" id="waFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="waImportFile(this)">`,
     after: waDraw
   };
 };
@@ -2769,13 +2779,13 @@ window.waImportFile = inp => {
 function waSendSheet() {
   const ems = waSel(), names = (waL().names || []);
   const last = waL().lastGroup || '';
-  openModal(`<h3>📤 Send ${ems.length} emails to WhatsApp</h3><p class="muted sm">The bot on your PC sends them, one message per email.</p>
+  openModal(`<h3>Send ${ems.length} emails to WhatsApp</h3><p class="muted sm">The bot on your PC sends them, one message per email.</p>
     <label class="lbl">WhatsApp group</label><input id="waGrp" list="waNames" value="${esc(last)}" placeholder="Start typing the group name"><datalist id="waNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
     <label class="lbl" style="margin-top:10px">Seconds between messages</label><input id="waDelay" value="${esc(waL().delay || '1-2')}">
     <label style="display:flex;gap:8px;align-items:center;margin-top:12px" class="sm"><input type="checkbox" id="waSkip" checked style="width:auto"> Skip emails already in that group</label>
     <div class="prog" style="height:8px;background:var(--input);border-radius:6px;margin-top:14px;overflow:hidden"><i id="waPi" style="display:block;height:100%;width:0;background:var(--grad)"></i></div>
     <div class="muted sm" id="waPm" style="margin-top:6px">${ems.length > 100 ? 'More than 100: the PC may ask you to allow it.' : ''}</div>
-    <div class="two" style="margin-top:14px"><button class="btn sec" data-act="waStop">■ Stop</button><button class="btn" id="waGo" data-act="waSend">📤 Send</button></div>`);
+    <div class="two" style="margin-top:14px"><button class="btn sec" data-act="waStop">Stop</button><button class="btn" id="waGo" data-act="waSend">Send</button></div>`);
   UI.wa.sending = ems;
 }
 async function waPoll() {
@@ -2791,7 +2801,7 @@ async function waPoll() {
 }
 Object.assign(A, {
   waTab: d => { UI.wa.tab = d.k; UI.wa.sel.clear(); render(); },
-  waTog: (d, el) => { const s = UI.wa.sel, on = !s.has(d.e); on ? s.add(d.e) : s.delete(d.e); if (el) { el.classList.toggle('on', on); const c = el.querySelector('.wacb'); if (c) c.textContent = on ? '✓' : ''; } const n = $('#waCount'); if (n) n.textContent = n.textContent.replace(/\d+ selected/, s.size + ' selected'); },
+  waTog: (d, el) => { const s = UI.wa.sel, on = !s.has(d.e); on ? s.add(d.e) : s.delete(d.e); if (el) { el.classList.toggle('on', on); const c = el.querySelector('.wacb'); if (c) c.textContent = on ? '✓' : ''; } const n = $('#waCount'); if (n) n.textContent = n.textContent.replace(/\d+ selected/, s.size + ' selected'); const b = $('#waSendBtn'); if (b) b.textContent = s.size ? `Send ${s.size} to WhatsApp` : 'Send to WhatsApp'; },
   waAll: () => { waShown().forEach(r => UI.wa.sel.add(r.e)); render(true); },
   waNone: () => { UI.wa.sel.clear(); render(true); },
   waSync: () => waSync(),
@@ -2823,9 +2833,9 @@ Object.assign(A, {
   },
   waGroupMenu: () => {
     const n = UI.wa.tab, sel = UI.wa.sel.size;
-    openModal(`<h3>⚙ ${esc(n)}</h3><div style="display:grid;gap:8px">
+    openModal(`<h3>${esc(n)}</h3><div style="display:grid;gap:8px">
       ${sel ? `<button class="btn sec" data-act="waGroupDrop">Remove ${sel} selected from this group</button>` : ''}
-      <button class="btn sec" data-act="waGroupRename">✏ Rename group</button><button class="btn bad" data-act="waGroupDel">🗑 Delete group (emails stay)</button>
+      <button class="btn sec" data-act="waGroupRename">Rename group</button><button class="btn bad" data-act="waGroupDel">Delete group (emails stay)</button>
       <button class="btn sec" data-act="closeModal">Close</button></div>`);
   },
   waGroupDrop: () => { const g = waG(), n = UI.wa.tab; g[n] = (g[n] || []).filter(e => !UI.wa.sel.has(e)); UI.wa.sel.clear(); save(); closeModal(); render(true); },
