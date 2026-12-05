@@ -183,6 +183,7 @@ textarea{resize:vertical;min-height:80px}
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 6px}
 .qa button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--mut);padding:0}
 .qa .q{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:var(--card2);color:var(--chiptx);border:1px solid var(--line);font-size:22px}
+.wae{cursor:pointer}.wae.on{border-color:var(--acc);background:var(--card2)}.wacb{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;color:var(--onacc)}.wae.on .wacb{background:var(--acc);border-color:var(--acc)}
 .alert{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin-bottom:10px;font-size:13.5px}
 .alert b{display:block;font-size:14px}
 .alert.warn{background:var(--warnbg);color:var(--warn)}
@@ -1025,8 +1026,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '7.9';
+const APP_VER = '8.0';
 const CHANGES = [
+  ['8.0', ['New: 📧 WhatsApp Emails (Home) - every email from LD Bot Studio, your own email groups, Send to WhatsApp through the PC bot', 'Link the PC once with its PIN: the app finds the PC on your Wi-Fi by itself, also after the address changes', 'No Wi-Fi link? Import the file exported by LD Bot Studio']],
   ['7.9', ['A "What\'s new" popup after every update, and Settings → About & updates', 'iPhone: "New version ready" bar — tap it to update right away']],
   ['7.8', ['Account photos: add them when you add or edit an account, or on the account page (up to 6) — they stay when you edit', 'Gaming themes no longer go back to Dark after a refresh']],
   ['7.7', ['3 gaming themes: Arena, Blaze, Toxic', 'New Neon SZ logo (app icon too)']],
@@ -1222,6 +1224,7 @@ VIEWS.home = () => {
       <button data-act="theirAcc"><i>📥</i>Their account</button>
       <button data-act="accSec" data-s="skin"><i>✨</i>Skins · ${skinStock.length}</button>
     </div>
+    <div class="alert" style="background:var(--card);border:1px solid var(--line)" data-act="go" data-v="waemails"><span class="ae">📧</span><div><b>WhatsApp Emails</b>${(D.waEmails && D.waEmails.rows ? D.waEmails.rows.length : 0)} emails from LD Bot Studio · groups · send</div><span class="go">${ic('right')}</span></div>
     <div class="sh"><h3>Recent sales</h3>${recent.length ? '<button class="link" data-act="tab" data-tab="reports">Income</button>' : ''}</div>
     ${recent.length ? rec : emptyHtml('No sales yet.<br>Start with <b>🛒 New sale</b> or <b>Add account</b> above.')}`
   };
@@ -2640,6 +2643,211 @@ function lpMenu(id) {
   window.addEventListener('click', e => { if (endAt && Date.now() - endAt < 400) { endAt = 0; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('contextmenu', e => { const el = e.target.closest('[data-lp]'); if (!el) return; e.preventDefault(); stop(); fired = false; open(el.dataset.lp); });
 })();
+
+/* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
+const WA_PORT = 8787;
+const WA_EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}/g;
+const waCanLink = () => isAndroid || location.protocol === 'http:';      /* an https page cannot call the PC */
+const waL = () => D.waLink || (D.waLink = {});
+const waE = () => D.waEmails || (D.waEmails = { rows: [], removed: [], twice: [], time: '', pc: '' });
+const waG = () => D.emailGroups || (D.emailGroups = {});
+UI.wa = UI.wa || { tab: 'All', q: '', sel: new Set(), job: null, busy: '' };
+
+function waFetch(ip, path, body, ms) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms || 6000);
+  return fetch(`http://${ip}:${waL().port || WA_PORT}${path}`, { method: body ? 'POST' : 'GET', signal: ctl.signal,
+    headers: { 'Content-Type': 'application/json', 'X-Token': waL().token || '' }, body: body ? JSON.stringify(body) : undefined })
+    .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.error || ('PC said ' + r.status)); e.code = r.status; throw e; } return j; })
+    .finally(() => clearTimeout(t));
+}
+/* find the PC on this Wi-Fi: ask every address of the network for /ping */
+async function waScan(wantId, onStep) {
+  const bases = [];
+  const me = isAndroid && Android.localIp ? (Android.localIp() || '') : '';
+  if (me) bases.push(me.split('.').slice(0, 3).join('.'));
+  const last = waL().ip; if (last) bases.unshift(last.split('.').slice(0, 3).join('.'));
+  ['192.168.1', '192.168.0', '192.168.8', '192.168.43', '172.20.10', '10.0.0'].forEach(b => bases.push(b));
+  const seen = new Set();
+  for (const b of bases) {
+    if (seen.has(b)) continue; seen.add(b);
+    if (onStep) onStep(`Looking for the PC on ${b}.x ...`);
+    const ips = []; for (let i = 1; i < 255; i++) ips.push(`${b}.${i}`);
+    if (last && last.startsWith(b + '.')) { ips.splice(ips.indexOf(last), 1); ips.unshift(last); }
+    let found = null;
+    for (let k = 0; k < ips.length && !found; k += 48) {
+      const part = ips.slice(k, k + 48);
+      const res = await Promise.all(part.map(ip => waFetch(ip, '/ping', null, 1200).then(j => j && j.app === 'LDBotStudio' && (!wantId || j.id === wantId) ? { ip, j } : null).catch(() => null)));
+      found = res.find(Boolean) || null;
+    }
+    if (found) return found;
+  }
+  return null;
+}
+/* call the PC; if it moved to a new address, find it again by its id */
+async function waApi(path, body, ms) {
+  const L = waL(); if (!L.token) throw new Error('Link your PC first');
+  try { return await waFetch(L.ip, path, body, ms); }
+  catch (e) {
+    if (e.code) throw e;                       /* the PC answered with an error */
+    UI.wa.busy = 'PC not answering · looking for it on the Wi-Fi...'; waDraw();
+    const f = await waScan(L.id);
+    UI.wa.busy = '';
+    if (!f) { waDraw(); throw new Error('PC not found: is LD Bot Studio open, Phone link on, same Wi-Fi?'); }
+    L.ip = f.ip; save();
+    return await waFetch(L.ip, path, body, ms);
+  }
+}
+async function waSync(quiet) {
+  try {
+    UI.wa.busy = 'Getting emails from the PC...'; waDraw();
+    const d = await waApi('/emails', null, 20000);
+    D.waEmails = { rows: d.rows || [], removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc };
+    try { const n = await waApi('/names'); waL().names = (n.names || []).slice(0, 600); } catch (e) {}
+    waL().synced = new Date().toISOString(); save();
+    UI.wa.busy = ''; render(true);
+    if (!quiet) toast(`✓ ${d.rows.length} emails from ${d.pc}`);
+  } catch (e) { UI.wa.busy = ''; render(true); toast('✖ ' + e.message); }
+}
+function waItems() {
+  const E = waE(), t = UI.wa.tab;
+  if (t === 'Removed') return E.removed.map(r => ({ e: r.e, w: r.w, tag: 'removed', why: r.why, sent: r.sent }));
+  if (t === 'Twice') return E.twice.map(r => ({ e: r.e, w: r.places, tag: 'twice', why: r.st }));
+  let rows = E.rows;
+  if (t !== 'All') { const s = new Set(waG()[t] || []); rows = rows.filter(r => s.has(r.e)); const known = new Set(rows.map(r => r.e)); (waG()[t] || []).forEach(e => { if (!known.has(e)) rows = rows.concat([{ e, s: 'group', w: 'only in this group', sent: '' }]); }); }
+  return rows.map(r => ({ e: r.e, w: r.s === 'bot' ? '🤖 Bot · ' + (r.w || '').replace(/^history\.csv · /, '') : (r.w || '').replace(/^WhatsApp · /, ''), tag: r.sent ? 'sent' : 'new', sent: r.sent }));
+}
+function waShown() { const q = UI.wa.q.trim().toLowerCase(); return waItems().filter(r => !q || r.e.includes(q) || String(r.w).toLowerCase().includes(q)); }
+window.waDraw = () => {
+  const el = $('#waList'); if (!el) return;
+  const list = waShown(), sel = UI.wa.sel;
+  $('#waCount').textContent = `${list.length} shown · ${sel.size} selected`;
+  const st = $('#waBusy'); if (st) { st.textContent = UI.wa.busy; st.classList.toggle('hidden', !UI.wa.busy); }
+  el.innerHTML = list.length ? list.slice(0, 800).map(r => `<div class="row wae ${sel.has(r.e) ? 'on' : ''}" data-act="waTog" data-e="${esc(r.e)}">
+      <span class="wacb">${sel.has(r.e) ? '✓' : ''}</span><div class="mid"><div class="t" style="word-break:break-all">${esc(r.e)}</div><div class="s">${esc(r.w || '')}${r.why ? ' · ' + esc(r.why) : ''}</div></div>
+      <span class="bd ${r.tag === 'new' ? 'bg' : r.tag === 'sent' ? 'ba' : 'bb'}">${r.tag === 'sent' ? 'sent' : r.tag}</span></div>`).join('') + (list.length > 800 ? `<div class="hint" style="text-align:center">Showing 800 · search to find others</div>` : '')
+    : emptyHtml(waE().rows.length ? 'Nothing here.' : (waCanLink() ? 'No emails yet.<br>Link your PC above, or <b>Import file</b>.' : 'No emails yet.<br>Tap <b>Import file</b> (exported from LD Bot Studio).'));
+};
+VIEWS.waemails = () => {
+  const L = waL(), E = waE(), G = waG(), t = UI.wa.tab;
+  const chips = [['All', E.rows.length], ...Object.keys(G).map(k => [k, G[k].length]), ...(E.twice.length ? [['Twice', E.twice.length]] : []), ['Removed', E.removed.length]];
+  let link;
+  if (!waCanLink()) link = `<div class="card"><b>🔗 Link with LD Bot Studio</b><p class="muted sm" style="line-height:1.5;margin:6px 0 0">On iPhone open <b>Safari</b> and go to the address shown on the PC (LD Bot Studio → 📱 Phone link, e.g. http://192.168.1.5:8787). Or export the file on the PC and tap <b>Import file</b> here.</p></div>`;
+  else if (L.token) link = `<div class="card" style="display:flex;align-items:center;gap:10px"><div style="flex:1"><b style="color:var(--ok)">● Linked · ${esc(L.pc || 'PC')}</b><div class="muted xs">${esc(L.ip || '')} · ${E.time ? 'emails from ' + esc(E.time) : 'not synced yet'}</div></div>
+      <button class="btn sm" data-act="waSync">↻ Sync</button><button class="btn sm sec" data-act="waUnlink">Unlink</button></div>`;
+  else link = `<div class="card"><b>🔗 Link your PC (LD Bot Studio)</b><p class="muted sm" style="line-height:1.5;margin:6px 0 10px">On the PC: LD Bot Studio → 📱 Phone link → turn it on. Same Wi-Fi as this phone. Type the PIN shown there:</p>
+      <input id="waPin" inputmode="numeric" placeholder="PIN (6 numbers)" style="margin-bottom:8px"><input id="waIp" type="text" inputmode="url" autocapitalize="off" placeholder="PC address (optional, found by itself)" style="margin-bottom:10px">
+      <button class="btn" style="width:100%" data-act="waLink">🔎 Find my PC & link</button></div>`;
+  return {
+    title: 'WhatsApp Emails',
+    actions: `<button class="tb" data-act="waImport" aria-label="Import file">${ic('up')}</button>`,
+    html: `${link}<div id="waBusy" class="alert warn hidden"></div>
+    <div class="chips">${chips.map(([k, n]) => `<button class="chip ${t === k ? 'on' : ''}" data-act="waTab" data-k="${esc(k)}">${k === 'Removed' ? '🗑 ' : k === 'Twice' ? '🔁 ' : ''}${esc(k)}<small>${n}</small></button>`).join('')}<button class="chip" data-act="waNewGroup">+ New group</button></div>
+    <div class="srch">${ic('search')}<input placeholder="Search email or chat" value="${esc(UI.wa.q)}" oninput="UI.wa.q=this.value;waDraw()" autocapitalize="off" autocomplete="off"></div>
+    <div class="tools" style="margin:10px 0"><span class="muted sm" id="waCount"></span><span style="margin-left:auto;display:flex;gap:6px"><button class="chip" data-act="waAll">Select all</button>${UI.wa.sel.size ? '<button class="chip" data-act="waNone">Clear</button>' : ''}</span></div>
+    <div class="two" style="margin-bottom:8px"><button class="btn sec sm" data-act="waToGroup">📁 Add to group</button><button class="btn sm" data-act="waSendOpen">📤 Send to WhatsApp</button></div>
+    <div class="two" style="margin-bottom:12px"><button class="btn sec sm" data-act="waCopy">📋 Copy</button>${G[t] ? `<button class="btn sec sm" data-act="waGroupMenu">⚙ Group</button>` : '<button class="btn sec sm" data-act="waImport">📥 Import file</button>'}</div>
+    <div id="waList"></div><input type="file" id="waFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="waImportFile(this)">`,
+    after: waDraw
+  };
+};
+const waSel = () => UI.wa.sel.size ? [...UI.wa.sel] : (UI.wa.tab === 'Removed' ? [] : waShown().map(r => r.e));
+window.waImportFile = inp => {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const txt = String(r.result || ''); let d = null;
+    try { d = JSON.parse(txt); } catch (e) {}
+    if (d && d.type === 'ldbot-emails') { D.waEmails = { rows: d.rows || [], removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc }; save(); render(true); return toast(`✓ ${D.waEmails.rows.length} emails imported`); }
+    const ems = [...new Set((txt.match(WA_EMAIL_RE) || []).map(x => x.toLowerCase()))];
+    if (!ems.length) return toast('No emails in that file');
+    const E = waE(), have = new Set(E.rows.map(x => x.e));
+    ems.forEach(e => { if (!have.has(e)) E.rows.push({ e, s: 'file', w: 'Imported · ' + f.name, f: today(), sent: '' }); });
+    save(); render(true); toast(`✓ ${ems.length} emails from ${f.name}`);
+  };
+  r.readAsText(f); inp.value = '';
+};
+function waSendSheet() {
+  const ems = waSel(), names = (waL().names || []);
+  const last = waL().lastGroup || '';
+  openModal(`<h3>📤 Send ${ems.length} emails to WhatsApp</h3><p class="muted sm">The bot on your PC sends them, one message per email.</p>
+    <label class="lbl">WhatsApp group</label><input id="waGrp" list="waNames" value="${esc(last)}" placeholder="Start typing the group name"><datalist id="waNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <label class="lbl" style="margin-top:10px">Seconds between messages</label><input id="waDelay" value="${esc(waL().delay || '1-2')}">
+    <label style="display:flex;gap:8px;align-items:center;margin-top:12px" class="sm"><input type="checkbox" id="waSkip" checked style="width:auto"> Skip emails already in that group</label>
+    <div class="prog" style="height:8px;background:var(--input);border-radius:6px;margin-top:14px;overflow:hidden"><i id="waPi" style="display:block;height:100%;width:0;background:var(--grad)"></i></div>
+    <div class="muted sm" id="waPm" style="margin-top:6px">${ems.length > 100 ? 'More than 100: the PC may ask you to allow it.' : ''}</div>
+    <div class="two" style="margin-top:14px"><button class="btn sec" data-act="waStop">■ Stop</button><button class="btn" id="waGo" data-act="waSend">📤 Send</button></div>`);
+  UI.wa.sending = ems;
+}
+async function waPoll() {
+  const id = UI.wa.job; if (!id) return;
+  try {
+    const j = await waApi('/job?id=' + id);
+    const pm = $('#waPm'), pi = $('#waPi');
+    if (pm) pm.textContent = j.msg || j.state;
+    if (pi) pi.style.width = (j.todo ? Math.round(j.sent / j.todo * 100) : (j.state === 'done' ? 100 : 6)) + '%';
+    if (['done', 'error', 'stopped'].includes(j.state)) { UI.wa.job = null; const g = $('#waGo'); if (g) g.disabled = false; toast(j.state === 'done' ? '✓ ' + j.msg : '✖ ' + j.msg); waSync(true); return; }
+  } catch (e) { const pm = $('#waPm'); if (pm) pm.textContent = '✖ ' + e.message; }
+  setTimeout(waPoll, 1500);
+}
+Object.assign(A, {
+  waTab: d => { UI.wa.tab = d.k; UI.wa.sel.clear(); render(); },
+  waTog: (d, el) => { const s = UI.wa.sel, on = !s.has(d.e); on ? s.add(d.e) : s.delete(d.e); if (el) { el.classList.toggle('on', on); const c = el.querySelector('.wacb'); if (c) c.textContent = on ? '✓' : ''; } const n = $('#waCount'); if (n) n.textContent = n.textContent.replace(/\d+ selected/, s.size + ' selected'); },
+  waAll: () => { waShown().forEach(r => UI.wa.sel.add(r.e)); render(true); },
+  waNone: () => { UI.wa.sel.clear(); render(true); },
+  waSync: () => waSync(),
+  waImport: () => { const f = $('#waFile'); if (f) f.click(); },
+  waCopy: () => { const e = waSel(); if (!e.length) return toast('Nothing to copy'); copyText(e.join('\n')); },
+  waUnlink: () => confirmBox('Unlink the PC?', 'The emails stay on this phone. You can link again with the PIN.', 'Unlink', () => { D.waLink = {}; save(); render(); }),
+  waLink: async () => {
+    const pin = ($('#waPin') || {}).value || '', ip = (($('#waIp') || {}).value || '').trim();
+    if (!/^\d{6}$/.test(pin.replace(/\s/g, ''))) return toast('Type the 6-number PIN from the PC');
+    const L = waL(); L.port = WA_PORT;
+    let found = null;
+    if (ip) { try { const j = await waFetch(ip, '/ping', null, 3000); if (j.app === 'LDBotStudio') found = { ip, j }; } catch (e) {} }
+    if (!found) { toast('Looking for the PC on this Wi-Fi...'); found = await waScan(null, m => { UI.wa.busy = m; waDraw(); }); UI.wa.busy = ''; }
+    if (!found) { waDraw(); return toast('PC not found. Is Phone link on? Same Wi-Fi? Type the PC address.'); }
+    L.ip = found.ip;
+    try {
+      const j = await waFetch(found.ip, '/pair', { pin: pin.replace(/\s/g, ''), name: 'Account Store (Android)' });
+      Object.assign(L, { token: j.token, id: j.id, pc: j.pc }); save(); toast('✓ Linked to ' + j.pc); await waSync(true);
+    } catch (e) { toast('✖ ' + e.message); }
+  },
+  waNewGroup: () => formModal('New email group', `<input id="waGn" placeholder="e.g. Batch A">`, 'Create', () => { const n = ($('#waGn').value || '').trim(); if (!n) return false; if (['All', 'Removed', 'Twice'].includes(n)) return toast('Pick another name'), false; waG()[n] = waG()[n] || []; save(); UI.wa.tab = n; UI.wa.sel.clear(); render(); }),
+  waToGroup: () => {
+    const ems = waSel(); if (!ems.length) return toast('Select emails first');
+    const ks = Object.keys(waG());
+    formModal(`Add ${ems.length} emails to a group`, `${ks.length ? `<div class="chips" style="flex-wrap:wrap">${ks.map(k => `<button class="chip" onclick="$('#waGn2').value=this.dataset.k" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>` : ''}<input id="waGn2" placeholder="Group name (new or existing)" value="${esc(ks[0] || '')}">`, 'Add', () => {
+      const n = ($('#waGn2').value || '').trim(); if (!n || ['All', 'Removed', 'Twice'].includes(n)) return false;
+      const g = waG(); g[n] = [...new Set([...(g[n] || []), ...ems])]; save(); UI.wa.sel.clear(); toast(`✓ ${ems.length} → ${n}`); render(true);
+    });
+  },
+  waGroupMenu: () => {
+    const n = UI.wa.tab, sel = UI.wa.sel.size;
+    openModal(`<h3>⚙ ${esc(n)}</h3><div style="display:grid;gap:8px">
+      ${sel ? `<button class="btn sec" data-act="waGroupDrop">Remove ${sel} selected from this group</button>` : ''}
+      <button class="btn sec" data-act="waGroupRename">✏ Rename group</button><button class="btn bad" data-act="waGroupDel">🗑 Delete group (emails stay)</button>
+      <button class="btn sec" data-act="closeModal">Close</button></div>`);
+  },
+  waGroupDrop: () => { const g = waG(), n = UI.wa.tab; g[n] = (g[n] || []).filter(e => !UI.wa.sel.has(e)); UI.wa.sel.clear(); save(); closeModal(); render(true); },
+  waGroupRename: () => { const o = UI.wa.tab; formModal('Rename group', `<input id="waGn3" value="${esc(o)}">`, 'Save', () => { const n = ($('#waGn3').value || '').trim(); if (!n || n === o) return; const g = waG(); g[n] = g[o]; delete g[o]; UI.wa.tab = n; save(); render(); }); },
+  waGroupDel: () => { const n = UI.wa.tab; confirmBox('Delete group?', `"${esc(n)}" is deleted. The emails are not.`, 'Delete', () => { delete waG()[n]; UI.wa.tab = 'All'; save(); render(); }, true); },
+  waSendOpen: () => {
+    const ems = waSel(); if (!ems.length) return toast('Nothing to send');
+    if (!waCanLink()) { copyText(ems.join('\n')); return toast('Copied - on the PC use "Paste emails" / "Send to a group"'); }
+    if (!waL().token) return toast('Link your PC first (top of this page)');
+    waSendSheet();
+  },
+  waSend: async () => {
+    const g = ($('#waGrp').value || '').trim(); if (!g) return toast('Type the WhatsApp group');
+    const L = waL(); L.lastGroup = g; L.delay = $('#waDelay').value; save();
+    const b = $('#waGo'); if (b) b.disabled = true;
+    $('#waPm').textContent = 'Asking the PC...';
+    try { const j = await waApi('/send', { emails: UI.wa.sending || [], group: g, delay: L.delay, skip_have: $('#waSkip').checked }, 130000); UI.wa.job = j.id; waPoll(); }
+    catch (e) { $('#waPm').textContent = '✖ ' + e.message; if (b) b.disabled = false; }
+  },
+  waStop: async () => { if (UI.wa.job) { try { await waApi('/stop', { id: UI.wa.job }); } catch (e) {} } else closeModal(); },
+});
+
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const fn = A[el.dataset.act]; if (!fn) return;
