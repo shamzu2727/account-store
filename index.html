@@ -691,6 +691,10 @@ img{-webkit-user-drag:none}
 .prgrp{background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:10px}
 .prh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.prh b{font-size:14px}.prh span{color:var(--mut);font-size:12px;margin-left:auto}
 .prgrp .photos img{width:72px;height:72px}
+.wn{margin:0 0 10px}.wn b{font-size:14px;color:var(--acc)}.wn ul{margin:4px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}.wn li{margin:2px 0}
+#abLogo .szl{width:52px;height:52px}
+#updBar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:var(--acc);color:var(--onacc);border-radius:16px;padding:12px 14px;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
+#updBar span{margin-left:auto;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -1020,6 +1024,33 @@ async function readClip() {
   return '';
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
+/* ---- version + what's new (shown once after each update) ---- */
+const APP_VER = '7.9';
+const CHANGES = [
+  ['7.9', ['A "What\'s new" popup after every update, and Settings → About & updates', 'iPhone: "New version ready" bar — tap it to update right away']],
+  ['7.8', ['Account photos: add them when you add or edit an account, or on the account page (up to 6) — they stay when you edit', 'Gaming themes no longer go back to Dark after a refresh']],
+  ['7.7', ['3 gaming themes: Arena, Blaze, Toxic', 'New Neon SZ logo (app icon too)']],
+  ['7.6', ['Customer → Photos tab: profile photo, their photos, payment proofs', 'Media → Payment proofs and Customer photos', 'Small fixes']],
+  ['7.5', ['Warranty check when adding items to a customer\'s account', 'Send to my other phone (full backup with photos)', 'iPhone version']]
+];
+const verNum = v => String(v || '0').split('.').map(Number).reduce((a, x, i) => a + x * Math.pow(1000, 2 - i), 0);
+function whatsNewHtml(from) {
+  const list = CHANGES.filter(([v]) => !from || verNum(v) > verNum(from));
+  return list.map(([v, items]) => `<div class="wn"><b>v${v}</b><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
+}
+function showUpdBar() {
+  if (document.getElementById('updBar')) return;
+  const b = document.createElement('div'); b.id = 'updBar'; b.innerHTML = '🎉 New version ready<span>Update</span>';
+  b.onclick = () => location.reload(); document.body.appendChild(b);
+}
+function checkWhatsNew() {
+  const seen = D.settings.seenVer || '';
+  if (seen === APP_VER) return;
+  const hasData = accts().length || D.customers.length || D.sales.length;
+  D.settings.seenVer = APP_VER; save();
+  if (!hasData && !seen) return;
+  setTimeout(() => openModal(`<div style="text-align:center;font-size:40px;line-height:1">🎉</div><h2 style="text-align:center;margin:8px 0 2px">Updated to v${APP_VER}</h2><div class="muted sm" style="text-align:center;margin-bottom:12px">Here is what's new</div>${whatsNewHtml(seen || '7.7')}<button class="btn pri full" style="margin-top:14px" data-act="closeModal">Got it</button>`, true), 600);
+}
 const THEMES = [['dark', 'Dark', '#17191D', '#4C8DFF', '#2A2E35'], ['light', 'Light', '#F2F4F7', '#2563EB', '#FFFFFF'],
   ['ocean', 'Ocean', '#0D1626', '#38BDF8', '#1F2F4A', false],
   ['purple', 'Purple', '#13101C', '#A78BFA', '#29223B', false],
@@ -1147,6 +1178,8 @@ function orderRow(o, noDate) {
     <div class="rt2">${due > 0 ? `<span class="bd ba">${money(due)} due</span>` : '<span class="bd bg">Paid</span>'}<b class="amt">${money(oTotal(o))}</b></div></div>`;
 }
 const SZ_LOGO = `<svg class="szl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient><radialGradient id="nbg" cx="70%" cy="10%" r="90%"><stop offset="0" stop-color="#2A1659"/><stop offset="1" stop-color="#0A0914"/></radialGradient><filter id="nglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="40" height="40" rx="12" fill="url(#nbg)"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="11.3" fill="none" stroke="url(#ng)" stroke-width="1.3"/><g filter="url(#nglow)"><path d="M19.01777777777778 13.082962962962961V13.314074074074073H15.03111111111111V13.237037037037036Q15.03111111111111 12.659259259259258 14.607407407407408 12.274074074074072Q14.183703703703705 11.888888888888888 13.317037037037037 11.888888888888888Q12.46962962962963 11.888888888888888 12.017037037037037 12.139259259259259Q11.564444444444444 12.389629629629628 11.564444444444444 12.755555555555555Q11.564444444444444 13.275555555555554 12.18074074074074 13.525925925925925Q12.797037037037036 13.776296296296294 14.164444444444445 14.045925925925925Q15.762962962962963 14.373333333333333 16.793333333333333 14.729629629629628Q17.823703703703703 15.085925925925924 18.594074074074072 15.894814814814813Q19.364444444444445 16.703703703703702 19.383703703703702 18.09037037037037Q19.383703703703702 20.439999999999998 17.794814814814814 21.576296296296295Q16.205925925925925 22.712592592592593 13.548148148148147 22.712592592592593Q10.447407407407407 22.712592592592593 8.723703703703704 21.672592592592594Q7.0 20.63259259259259 7.0 17.994074074074074H11.025185185185185Q11.025185185185185 18.995555555555555 11.545185185185186 19.33259259259259Q12.065185185185186 19.66962962962963 13.162962962962963 19.66962962962963Q13.971851851851852 19.66962962962963 14.50148148148148 19.496296296296293Q15.03111111111111 19.32296296296296 15.03111111111111 18.783703703703704Q15.03111111111111 18.30222222222222 14.443703703703704 18.06148148148148Q13.856296296296296 17.82074074074074 12.527407407407408 17.551111111111112Q10.909629629629631 17.204444444444444 9.85037037037037 16.82888888888889Q8.79111111111111 16.453333333333333 8.00148148148148 15.586666666666666Q7.2118518518518515 14.719999999999999 7.2118518518518515 13.237037037037036Q7.2118518518518515 11.060740740740739 8.897037037037036 10.030370370370369Q10.58222222222222 8.999999999999998 13.162962962962963 8.999999999999998Q15.705185185185185 8.999999999999998 17.342222222222222 10.030370370370369Q18.97925925925926 11.060740740740739 19.01777777777778 13.082962962962961Z" fill="#fff"/><path d="M26.702222222222222 19.303703703703704H33.0V22.48148148148148H20.154074074074074V21.114074074074075L26.297777777777778 12.408888888888887H20.616296296296294V9.23111111111111H32.845925925925926V10.598518518518517Z" fill="url(#ng)"/><path d="M7.00,25.11h26.00v2.4h-26.00z" fill="url(#ng)"/></g></svg>`;
+let szN = 0;
+const szLogo = () => { const k = 'z' + (++szN); return SZ_LOGO.replace(/id="(\w+)"/g, `id="$1${k}"`).replace(/url\(#(\w+)\)/g, `url(#$1${k})`); };
 
 /* ================= HOME ================= */
 VIEWS.home = () => {
@@ -2319,6 +2352,9 @@ function setItems() {
       <div class="about"><b>Move to iPhone (or back)</b>1. Tap <b>Send to my other phone</b> and send it to yourself (WhatsApp "Message yourself", Gmail or Drive).<br>2. On the other phone, save the file (iPhone: Share → <b>Save to Files</b>).<br>3. Open the app there → Settings → Backup file → <b>Import</b> and pick the file.</div></div>`; } },
     { k: 'pin', g: 'Safety', e: '🔒', t: 'PIN lock', sub: S.pinHash ? 'On' : 'Off', kw: 'pin lock password security', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">Security</label>
       <div class="setrow"><span>${ic('lock', 's')} PIN lock: <b>${S.pinHash ? 'ON' : 'OFF'}</b></span><span style="display:flex;gap:8px">${S.pinHash ? '<button class="btn sm bad" data-act="removePin">Remove</button>' : ''}<button class="btn sm" data-act="setPin">${S.pinHash ? 'Change' : 'Set PIN'}</button></span></div></div>`; } },
+    { k: 'about', g: 'Data', e: 'ℹ️', t: 'About & updates', sub: `Version ${APP_VER}`, kw: 'version update new about whats changes', html: () => `<div class="card"><div style="display:flex;align-items:center;gap:12px"><span id="abLogo" style="width:52px;height:52px;display:inline-block">${szLogo()}</span><div><b style="font-size:17px">Account Store</b><div class="muted sm">Version ${APP_VER}${isAndroid ? ' · Android' : ' · iPhone / web'}</div></div></div>
+      ${!isAndroid ? `<button class="btn sec full" style="margin-top:12px" data-act="checkUpd">${ic('down', 's')} Check for update</button>` : ''}</div>
+      <div class="card"><label class="lbl">What's new</label>${whatsNewHtml('')}</div>` },
     { k: 'data', g: 'Data', e: '🗂️', t: 'Data & history', sub: `${plural(accts().length, 'account')} · ${plural(D.customers.length, 'customer')}`, kw: 'history bin delete all data wipe count', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">Data</label><div class="lines"><div data-act="go" data-v="history"><span>🕘 History</span><span>${(D.log || []).length} ›</span></div><div><span>Accounts</span><span>${accts().length}</span></div><div data-act="go" data-v="bin"><span>🗑️ In bin</span><span>${D.accounts.filter(a => a.deleted).length} ›</span></div><div><span>Customers</span><span>${D.customers.length}</span></div><div><span>Sales</span><span>${D.sales.length}</span></div></div>
       <button class="btn bad sm full" data-act="wipe" style="margin-top:10px">${ic('trash', 's')} Delete ALL data</button></div>`; } }
   ];
@@ -2543,6 +2579,7 @@ const A = {
   incP: d => { UI.incP = d.k; UI.incOff = 0; render(true); },
   incOff: d => { UI.incOff = Math.min(0, UI.incOff + Number(d.d)); render(true); },
   incMonth: d => { const [y, m] = d.k.split('-').map(Number), n = new Date(); UI.incP = 'month'; UI.incOff = (y - n.getFullYear()) * 12 + (m - 1 - n.getMonth()); render(); },
+  checkUpd: () => { const r = UI.swReg; if (!r) return toast('Updates work in the installed app'); toast('Checking...'); r.update().then(() => setTimeout(() => { if (!document.getElementById('updBar')) toast(`You have the newest version (${APP_VER}) ✓`); }, 2500)).catch(() => toast('No internet — try again later')); },
   setTheme: d => { D.settings.theme = d.k; save(); applyTheme(); render(true); },
   addCat: d => { const k = d.k || 'cats', raw = $('#newCat_' + k).value.trim(); if (!validPrice(raw)) return toast('Enter a valid price'); const v = r2(num(raw)); const L = D.settings[k]; if (L.includes(v)) return toast('Already added'); L.push(v); L.sort((a, b) => a - b); save(); render(true); toast('Added ✓'); },
   delCat: d => { const k = d.k || 'cats'; D.settings[k] = D.settings[k].filter(c => String(c) !== d.c); if (String(UI.cat) === d.c) UI.cat = 'all'; save(); render(true); },
@@ -2614,12 +2651,20 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
 
 /* ================= init ================= */
 (async function init() {
-  $('#backBtn').innerHTML = ic('back'); $('#hlogo').innerHTML = SZ_LOGO; $('#lockIc').innerHTML = ic('lock');
+  $('#backBtn').innerHTML = ic('back'); $('#hlogo').innerHTML = szLogo(); $('#lockIc').innerHTML = ic('lock');
   const T = { home: ['home', 'Home'], accounts: ['game', 'Accounts'], items: ['box', 'Items'], unpaid: ['hour', 'Unpaid'], customers: ['users', 'Customers'], reports: ['chart', 'Income'] };
   $$('#tabs button').forEach(b => { const [i, l] = T[b.dataset.tab]; b.innerHTML = ic(i) + '<span>' + l + '</span>'; });
   if (!isAndroid) await webPrep();
   loadData(); refreshFolder(); applyTheme(); render();
-  if (!isAndroid && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  checkWhatsNew();
+  if (!isAndroid && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    const hadCtrl = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      UI.swReg = reg;
+      reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return; w.addEventListener('statechange', () => { if (w.state === 'activated' && hadCtrl) showUpdBar(); }); });
+      setInterval(() => reg.update().catch(() => {}), 30 * 60 * 1000);
+    }).catch(() => {});
+  }
   if (D.settings.pinHash) showLock();
   /* keyboard open: hide the bottom bar so it never covers what you tap */
   let kbT = null;
