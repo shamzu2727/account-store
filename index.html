@@ -905,6 +905,7 @@ function loadData() {
   migrate();
 }
 function save() {
+  if (D.syncMeta && D.syncMeta.on && !UI.syncApplying) { D.syncMeta.dirty = true; if (typeof syncSoon === 'function') syncSoon(); }
   try { const s = JSON.stringify(D); if (isAndroid) { if (Android.save(s) === false) throw 0; } else if (WEB.db) { WEB.raw = s; webQueue(() => idbDo('kv', 'readwrite', st => st.put(s, KEY))); } else localStorage.setItem(KEY, s); }
   catch (e) { toast('⚠ Save failed! Please make a backup.'); }
 }
@@ -1040,8 +1041,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '8.3';
+const APP_VER = '8.4';
 const CHANGES = [
+  ['8.4', ['Sync with PC: the same data on Android and iPhone (Settings → Advanced). The PC keeps the last 15 copies as a backup']],
   ['8.3', ['Accounts: hold one to select many - set the price ($100 / $140 ...), Skin or Normal, or move them to the bin', 'Customers: hold one to select many and delete them', 'An account needs Level, HP, Attack and price before it is saved (a message shows what is missing)', 'A payment without a screenshot asks you to add one (or skip)', 'Orders show the account photos (add more there) and Share sends them with the order', 'Media: Account photos and Customer photos are shown', 'Filter: type your own number, and edit the filter buttons', 'Sort: Price high to low / low to high', 'WhatsApp emails: Bot made / From chats / Added here, Select by chat, Delete, + Add emails (only emails are kept), hold a group to rename or delete it, WhatsApp group list when sending', 'WhatsApp emails is now in Settings → Advanced (off at first)', 'Link the PC with one code (iPhone too)', 'Taps on rows work on iPhone']],
   ['8.2', ['Accounts have a Level now (next to HP and Attack): add it, filter by it, sort by it, and it shows in messages and the stock photo', 'Stock alerts by Level, HP or Attack: e.g. warn when fewer than 5 Level 50+ accounts are in stock (Settings → Stock alert)']],
   ['8.1', ['WhatsApp emails: a cleaner screen with the buttons at the bottom', 'Emails that came in with the last sync are marked with a green line']],
@@ -1244,6 +1246,7 @@ VIEWS.home = () => {
       <button data-act="theirAcc"><i>📥</i>Their account</button>
       <button data-act="accSec" data-s="skin"><i>✨</i>Skins · ${skinStock.length}</button>
     </div>
+    ${D.syncMeta && D.syncMeta.on ? syncBarHtml() : ''}
     ${D.settings.waOn ? '' : '<!--'}<div class="alert" style="background:var(--card);border:1px solid var(--line)" data-act="go" data-v="waemails"><span class="ae">📧</span><div><b>WhatsApp Emails</b>${(D.waEmails && D.waEmails.rows ? D.waEmails.rows.length : 0)} emails from LD Bot Studio · groups · send</div><span class="go">${ic('right')}</span></div>${D.settings.waOn ? '' : '-->'}
     <div class="sh"><h3>Recent sales</h3>${recent.length ? '<button class="link" data-act="tab" data-tab="reports">Income</button>' : ''}</div>
     ${recent.length ? rec : emptyHtml('No sales yet.<br>Start with <b>🛒 New sale</b> or <b>Add account</b> above.')}`
@@ -2468,6 +2471,7 @@ function setItems() {
         ${fo.error ? `<div class="alert bad" style="margin:10px 0 0"><span class="ae">⚠️</span><div><b>Could not save to this folder</b>Tap <b>Change folder</b> and pick the same folder again to give the app permission.</div></div>` : ''}
         <div class="two" style="margin-top:10px"><button class="btn sm sec" data-act="pickFolder">Change folder</button><button class="btn sm sec" data-act="restoreFolder">Restore from folder</button></div>`
       : `<div class="hint" style="margin:0 0 10px">Pick a folder on your phone (e.g. Documents). All data is saved there, so it is safe even if you uninstall the app.</div><button class="btn full" data-act="pickFolder">${ic('folder', 's')} Choose folder</button>`}</div>` : ''}`; } }] : []),
+    { k: 'sync', g: 'Advanced', e: '🔄', t: 'Sync with PC', sub: D.syncMeta && D.syncMeta.on ? syncAgo() : 'Off', kw: 'sync pc android iphone same data share phones backup', html: () => syncCardHtml() },
     { k: 'adv', g: 'Advanced', e: '🧩', t: 'WhatsApp emails (LD Bot Studio)', sub: S.waOn ? 'On · shows on Home' : 'Off', kw: 'whatsapp emails ld bot studio pc link advanced option', html: () => `<div class="card"><label class="lbl">🧩 Advanced options</label>
       <label class="tick" style="margin-top:4px;color:var(--txt)"><input type="checkbox" ${D.settings.waOn ? 'checked' : ''} onchange="D.settings.waOn=this.checked;save();toast(this.checked?'WhatsApp emails on ✓':'WhatsApp emails off');render(true)"> 📧 WhatsApp emails (LD Bot Studio)</label>
       <div class="hint">Emails the PC bot collects, your email groups, and sending them to WhatsApp through the PC. When it is off it is hidden from Home. Your emails and groups are kept.</div>
@@ -2559,7 +2563,7 @@ function restoreFrom(obj, label) {
   const media = Array.isArray(obj._media) ? obj._media : [], from = obj._from;
   confirmBox('Restore backup?', `${esc(label)}${from ? `<br>From: <b>${from === 'android' ? 'Android phone' : 'iPhone'}</b>${obj._at ? ' · ' + fmtDate(String(obj._at).slice(0, 10)) : ''}` : ''}<br><br><b>${obj.accounts.length}</b> accounts, <b>${(obj.customers || []).length}</b> customers, <b>${obj.sales.length}</b> sales${media.length ? `, <b>${media.length}</b> Media photos` : ''}. Your current data will be replaced.`, 'Restore', () => {
     delete obj._media; delete obj._from; delete obj._at;
-    D = obj; migrate(); const mn = restoreMedia(media); logH('other', `Restored a backup${from ? ' from ' + (from === 'android' ? 'Android' : 'iPhone') : ''}${mn ? ` (+${plural(mn, 'photo')})` : ''}`); save(); applyTheme(); closeModal(); toast('Restored ✓'); setTab('home'); return 'keep'; }, true);
+    const keepS = D.syncMeta; D = obj; if (keepS) { D.syncMeta = keepS; keepS.dirty = true; } migrate(); const mn = restoreMedia(media); logH('other', `Restored a backup${from ? ' from ' + (from === 'android' ? 'Android' : 'iPhone') : ''}${mn ? ` (+${plural(mn, 'photo')})` : ''}`); save(); applyTheme(); closeModal(); toast('Restored ✓'); setTab('home'); return 'keep'; }, true);
 }
 window.importFile = inp => {
   const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
@@ -2579,7 +2583,7 @@ function pinKey(k) {
   }
 }
 window.onAppPause = () => { UI.pausedAt = Date.now(); };
-window.onAppResume = () => { refreshFolder(); if (D.settings.pinHash && UI.pausedAt && Date.now() - UI.pausedAt > 30000) showLock(); UI.pausedAt = 0; };
+window.onAppResume = () => { if (D.syncMeta && D.syncMeta.on && waCanLink()) setTimeout(() => syncNow(true), 800); refreshFolder(); if (D.settings.pinHash && UI.pausedAt && Date.now() - UI.pausedAt > 30000) showLock(); UI.pausedAt = 0; };
 document.addEventListener('visibilitychange', () => { if (isAndroid) return; if (document.hidden) window.onAppPause(); else window.onAppResume(); });
 
 /* ================= actions ================= */
@@ -2817,6 +2821,102 @@ function lpMenu(id) {
   window.addEventListener('click', e => { if (endAt && Date.now() - endAt < 400) { endAt = 0; e.preventDefault(); e.stopPropagation(); } }, true);
   document.addEventListener('contextmenu', e => { const el = e.target.closest(LP); if (!el) return; e.preventDefault(); stop(); fired = false; open(el); });
 })();
+
+/* ================= SYNC WITH PC (same data on Android and iPhone) =================
+   The PC (LD Bot Studio → Phone link) keeps one copy. Each phone pulls it, mixes in its own changes
+   record by record (by id) and sends the result back. iPhone talks to the PC through a small PC page
+   opened in a new tab (an https page can not call the PC directly). */
+const SYNC_LOCAL = ['waLink', 'syncMeta'];
+const syM = () => D.syncMeta || (D.syncMeta = { on: false, ver: 0, base: {}, dirty: false, last: '' });
+const syShared = d => { const o = {}; Object.keys(d).forEach(k => { if (!SYNC_LOCAL.includes(k)) o[k] = d[k]; }); return o; };
+const syIds = d => { const b = {}; Object.keys(d).forEach(k => { const v = d[k]; if (Array.isArray(v) && v.length && v.every(x => x && typeof x === 'object' && x.id)) b[k] = v.map(x => x.id); }); return b; };
+const syT = r => String(r.updatedAt || r.deletedAt || r.createdAt || r.t || '');
+function syncMerge(L, S, base, dirty) {
+  const out = {};
+  new Set([...Object.keys(L), ...Object.keys(S)]).forEach(k => {
+    const l = L[k], sv = S[k];
+    const idArr = v => Array.isArray(v) && v.every(x => x && typeof x === 'object' && x.id);
+    if (Array.isArray(l) || Array.isArray(sv)) {
+      if ((l === undefined || idArr(l)) && (sv === undefined || idArr(sv))) {
+        const lm = new Map((l || []).map(x => [x.id, x])), sm = new Map((sv || []).map(x => [x.id, x])), B = new Set(base[k] || []), res = [];
+        (sv || []).forEach(x => { const y = lm.get(x.id); if (y) res.push(!dirty ? x : syT(x) > syT(y) ? x : y); else if (!B.has(x.id)) res.push(x); });
+        (l || []).forEach(y => { if (!sm.has(y.id) && !B.has(y.id)) res.push(y); });
+        if (k === 'log') res.sort((a, b) => String(a.t || '').localeCompare(String(b.t || '')));
+        out[k] = res;
+      } else if ((l || []).every(x => typeof x !== 'object') && (sv || []).every(x => typeof x !== 'object')) out[k] = [...new Set([...(sv || []), ...(l || [])])];
+      else out[k] = dirty ? (l !== undefined ? l : sv) : (sv !== undefined ? sv : l);
+    } else if (k === 'emailGroups' && l && sv && typeof l === 'object') {
+      const g = {}; new Set([...Object.keys(sv), ...Object.keys(l)]).forEach(n => { g[n] = [...new Set([...(sv[n] || []), ...(l[n] || [])])]; }); out[k] = g;
+    } else if (k === 'settings' && l && sv) out[k] = dirty ? Object.assign({}, sv, l) : Object.assign({}, l, sv);
+    else out[k] = dirty ? (l !== undefined ? l : sv) : (sv !== undefined ? sv : l);
+  });
+  return out;
+}
+/* talking to the PC: Android straight, iPhone through the PC page in a new tab */
+function syDirect() { return { call: (path, body) => waApi(path, body, 90000), end: () => {} }; }
+function syBridge() {
+  const L = waL(); if (!L.ip) throw new Error('Type the link code first (Settings → Advanced → Sync with PC)');
+  const url = `http://${L.ip}:${L.port || WA_PORT}/bridge${L.pin ? '#pin=' + L.pin : ''}`;
+  const w = window.open(url, 'asbridge'); if (!w) throw new Error('Safari blocked the PC page - allow pop-ups and tap Sync again');
+  let n = 0; const wait = {};
+  const onMsg = e => { const d = e.data || {}; if (d.t === 'bridge-ready' && wait.ready) { wait.ready(); wait.ready = null; } if (d.t === 'reply' && wait[d.id]) { wait[d.id](d); delete wait[d.id]; } };
+  window.addEventListener('message', onMsg);
+  const ready = new Promise((res, rej) => { wait.ready = res; setTimeout(() => rej(new Error('The PC page did not answer - is the PC on, Phone link on, same Wi-Fi?')), 30000); });
+  return {
+    call: async (path, body) => { await ready; const id = 'c' + (++n); return new Promise((res, rej) => { wait[id] = d => d.status >= 200 && d.status < 300 ? res(d.j) : rej(Object.assign(new Error((d.j && d.j.error) || ('PC said ' + d.status)), { code: d.status })); w.postMessage({ t: 'call', id, path, body }, '*'); setTimeout(() => { if (wait[id]) { delete wait[id]; rej(new Error('The PC did not answer in time')); } }, 90000); }); },
+    end: () => { window.removeEventListener('message', onMsg); try { w.close(); } catch (e) { } }
+  };
+}
+async function syncNow(quiet) {
+  const M = syM(); if (!M.on) return;
+  if (UI.syncBusy) return; UI.syncBusy = true; syncDraw('Syncing...');
+  let tr = null;
+  try {
+    tr = waCanLink() ? syDirect() : syBridge();
+    for (let round = 0; round < 3; round++) {
+      const head = await tr.call('/store?head=1');
+      if (head.ver === M.ver && !M.dirty) { M.last = nowIso(); UI.syncApplying = true; save(); UI.syncApplying = false; if (!quiet) toast('✓ Up to date'); break; }
+      let merged = syShared(D), pulled = false;
+      if (head.ver && head.ver !== M.ver) { const full = await tr.call('/store'); let S = null; try { S = JSON.parse(full.data || 'null'); } catch (e) { } if (S && typeof S === 'object') { merged = syncMerge(syShared(D), syShared(S), M.base || {}, !!M.dirty); pulled = true; } }
+      let ver = head.ver;
+      if (M.dirty || !head.ver) {
+        try { const r = await tr.call('/store', { data: JSON.stringify(merged), base: head.ver, by: waCanLink() ? 'Android' : 'iPhone' }); ver = r.ver; }
+        catch (e) { if (e.code === 409) continue; throw e; }
+      }
+      const keep = {}; SYNC_LOCAL.forEach(k => { if (D[k] !== undefined) keep[k] = D[k]; });
+      D = Object.assign(merged, keep); migrate();
+      const m = syM(); m.ver = ver; m.base = syIds(merged); m.dirty = false; m.last = nowIso();
+      UI.syncApplying = true; save(); UI.syncApplying = false;
+      applyTheme(); render(true);
+      if (!quiet) toast(pulled ? '✓ Synced - this phone has the newest data' : '✓ Synced');
+      break;
+    }
+  } catch (e) {
+    syM().err = e.message; UI.syncApplying = true; save(); UI.syncApplying = false;
+    if (!quiet) toast('✖ Sync: ' + e.message);
+  } finally {
+    if (tr) setTimeout(() => tr.end(), 400);
+    UI.syncBusy = false; syncDraw();
+  }
+}
+let syTimer = null;
+function syncSoon() { if (!waCanLink() || !syM().on) return; clearTimeout(syTimer); syTimer = setTimeout(() => syncNow(true), 6000); }
+const syncAgo = () => { const M = syM(); if (!M.last) return 'Not synced yet'; const m = Math.round((Date.now() - new Date(M.last).getTime()) / 60000); return m < 1 ? 'Synced just now' : m < 60 ? `Synced ${m} min ago` : `Synced ${fmtDate(M.last.slice(0, 10))}`; };
+function syncBarHtml() {
+  const M = syM();
+  return `<div class="alert" id="syncBar" style="background:var(--card);border:1px solid var(--line)" data-act="syncNow"><span class="ae">🔄</span><div><b id="syncTxt">${UI.syncBusy ? 'Syncing...' : syncAgo()}</b>${M.dirty ? 'Changes waiting · ' : ''}${M.err && !UI.syncBusy ? '⚠ ' + esc(M.err) + ' · ' : ''}Tap to sync with the PC</div></div>`;
+}
+function syncDraw(t) { const el = $('#syncTxt'); if (el) el.textContent = t || syncAgo(); }
+function syncCardHtml() {
+  const M = syM(), L = waL(), linked = waCanLink() ? !!L.token : !!L.ip;
+  return `<div class="card"><label class="lbl">🔄 Sync with PC</label>
+    <label class="tick" style="margin-top:4px;color:var(--txt)"><input type="checkbox" ${M.on ? 'checked' : ''} onchange="syncToggle(this.checked)"> Keep the same data on every phone</label>
+    <div class="hint">Accounts, customers, sales, photos and settings go through the PC (LD Bot Studio → Phone link). ${waCanLink() ? 'This phone syncs by itself after every change.' : 'On iPhone tap <b>Sync</b> (Home or here): Safari opens the PC page for a moment, syncs and closes it.'} The PC also keeps the last 15 copies as a backup.</div>
+    ${linked ? `<div class="muted sm" style="margin-top:10px">Linked to ${esc(L.pc || L.ip || 'the PC')} · ${syncAgo()}${M.ver ? ` · copy ${M.ver}` : ''}</div>
+      <div class="two" style="margin-top:10px"><button class="btn" data-act="syncNow">🔄 Sync now</button><button class="btn sec" data-act="syncRelink">Change PC</button></div>`
+    : `<input id="syLink" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Link code from the PC, e.g. 30AG-0F4R-94R" style="margin-top:12px"><button class="btn full" style="margin-top:10px" data-act="syncLink">Link this phone</button>`}</div>`;
+}
+window.syncToggle = on => { const M = syM(); M.on = on; if (on) M.dirty = true; UI.syncApplying = true; save(); UI.syncApplying = false; render(true); toast(on ? 'Sync on - tap Sync now' : 'Sync off'); };
 
 /* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
 const WA_PORT = 8787;
@@ -3056,6 +3156,14 @@ Object.assign(A, {
   waSync: () => waSync(),
   waImport: () => { const f = $('#waFile'); if (f) f.click(); },
   waAdd: () => waAddSheet(),
+  syncNow: () => { if (!syM().on) return toast('Turn on Sync in Settings → Advanced'); syncNow(false); },
+  syncRelink: () => { const L = waL(); delete L.token; delete L.ip; delete L.pin; save(); render(true); },
+  syncLink: async () => {
+    const c = waCode(($('#syLink') || {}).value); if (!c) return toast('Type the 11-letter link code from the PC');
+    const L = waL(); L.ip = c.ip; L.port = c.port; L.pin = c.pin;
+    if (waCanLink()) { try { const j = await waFetch(c.ip, '/pair', { pin: c.pin, name: 'Account Store (Android)' }, 8000); Object.assign(L, { token: j.token, id: j.id, pc: j.pc }); } catch (e) { save(); return toast('✖ ' + e.message + ' - same Wi-Fi? Phone link on?'); } }
+    save(); render(true); toast('✓ Linked - tap Sync now');
+  },
   waTurnOn: () => { D.settings.waOn = true; save(); render(); toast('WhatsApp emails on ✓'); },
   waSrc: d => { UI.wa.src = d.k; UI.wa.sel.clear(); render(true); },
   waAddTo: d => { UI.wa.addTo = d.k; $$('[data-act="waAddTo"]').forEach(b => b.classList.toggle('on', b.dataset.k === d.k)); },
@@ -3143,6 +3251,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
   $$('#tabs button').forEach(b => { const [i, l] = T[b.dataset.tab]; b.innerHTML = ic(i) + '<span>' + l + '</span>'; });
   if (!isAndroid) await webPrep();
   loadData(); refreshFolder(); applyTheme(); render();
+  if (D.syncMeta && D.syncMeta.on && waCanLink()) setTimeout(() => syncNow(true), 1500);
   checkWhatsNew();
   if (!isAndroid && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const hadCtrl = !!navigator.serviceWorker.controller;
