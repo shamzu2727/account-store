@@ -81,7 +81,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:var(--font);font-size:15px;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,.sel{-webkit-user-select:text;user-select:text}
-button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}[data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #app{position:relative;height:100%;background:var(--bgfx),var(--bg);display:flex;flex-direction:column}
 header{display:flex;align-items:center;gap:10px;padding:12px 16px 8px;min-height:64px}
 header .ttl{flex:1;min-width:0}
@@ -163,7 +163,7 @@ textarea{resize:vertical;min-height:80px}
 .tile.skin{background:linear-gradient(145deg,#facc15,#f472b6)}
 .stl{display:flex;gap:12px;font-size:12.5px;color:var(--mut);margin-top:4px}
 .stl span{display:flex;align-items:center;gap:4px}
-.stl .hp{color:var(--c1)}.stl .at{color:var(--c2)}
+.stl .lv{color:var(--c3,#F5B942)}.stl .hp{color:var(--c1)}.stl .at{color:var(--c2)}
 .ac2{display:flex;justify-content:space-between;align-items:center;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;gap:8px}
 .ac2 .who{display:flex;align-items:center;gap:7px;min-width:0;color:var(--mut)}
 .ac2 .who b{color:var(--tx);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -274,7 +274,7 @@ button.addph{background:none;font-family:inherit}
 .chips{display:flex;gap:7px;overflow-x:auto;margin:12px 0;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:12.5px;font-weight:700;white-space:nowrap;flex:none}
-.chip small{opacity:.7;margin-left:3px}
+.chip small{opacity:.7;margin-left:3px}.chip[data-lpg]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .chip.on{background:var(--grad);color:var(--onacc);border-color:transparent}
 .chip.f{background:var(--card2);color:var(--chiptx);border-color:transparent;display:flex;align-items:center;gap:6px}
 .tools{display:flex;gap:8px;align-items:center;margin-top:12px}
@@ -353,7 +353,7 @@ nav#tabs button svg{width:22px;height:22px}
 .numf{background:var(--input);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .numf:focus-within{border-color:var(--acc)}
 .numf .nl{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;margin-bottom:4px}
-.numf .nl.hp{color:var(--c1)}.numf .nl.at{color:var(--c2)}
+.numf .nl.lv{color:var(--c3,#F5B942)}.numf.miss{box-shadow:0 0 0 2px var(--bad) inset}.money.miss,.yn.miss{box-shadow:0 0 0 2px var(--bad);border-radius:14px}.needl{display:grid;gap:6px;margin:4px 0 2px}.needl div{background:var(--input);border-radius:10px;padding:10px 12px;font-weight:700}.reqh{font-size:12px;color:var(--mut);margin:-4px 0 10px}.naerr{background:rgba(255,90,90,.12);color:var(--bad);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;margin:0 0 10px}.arow.pick{position:relative;padding-left:46px!important}.arow.pick::before{content:'';position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:7px;border:2px solid var(--line)}.arow.pick.on::before{background:var(--acc);border-color:var(--acc)}.arow.pick.on::after{content:'✓';position:absolute;left:17px;top:50%;margin-top:-10px;font-weight:900;font-size:13px;color:var(--onacc,#fff)}.row.pick{position:relative;padding-left:44px}.row.pick::before{content:'';position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:7px;border:2px solid var(--line)}.row.pick.on::before{background:var(--acc);border-color:var(--acc)}.row.pick.on::after{content:'✓';position:absolute;left:17px;top:50%;margin-top:-10px;font-weight:900;font-size:13px;color:var(--onacc,#fff)}.selbar{position:sticky;bottom:0;z-index:5;background:var(--card2,var(--card));border:1px solid var(--line);border-radius:18px;padding:10px;margin-top:10px;box-shadow:0 -8px 24px rgba(0,0,0,.35)}.selbar .st{display:flex;align-items:center;gap:10px;margin:0 2px 8px;font-weight:700}.selbar .st .link{margin-left:auto}.selbar .bb3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.selbar .bb3 .btn{padding:11px 6px;font-size:13.5px}.fcust{width:86px!important;padding:9px 10px!important;text-align:center}.srcrow{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line)}.srcrow input{width:20px;height:20px;flex:none}.srcrow .mid{flex:1;min-width:0}.srcrow b{display:block;font-size:14px;word-break:break-word}.srcrow span{font-size:12px;color:var(--mut)}.srcl{max-height:52vh;overflow:auto;margin:6px 0 4px}.namel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:150px;overflow:auto}.namel button{background:var(--input);border:1px solid var(--line);border-radius:16px;padding:6px 11px;font-size:12.5px;font-weight:600}.numf.lvf{grid-column:1/-1}.nbx.n4{grid-template-columns:repeat(2,1fr)}.salert{display:flex;align-items:center;gap:10px;background:var(--input);border-radius:12px;padding:10px 12px;margin-top:8px}.salert .mid{flex:1;min-width:0}.salert b{display:block;font-size:14px}.salert span{font-size:12.5px;color:var(--mut)}.numf .nl.hp{color:var(--c1)}.numf .nl.at{color:var(--c2)}
 .numf .nv{display:flex;align-items:center;gap:6px}
 .numf input{border:0;background:none;padding:2px 0;font-size:24px;font-weight:800;width:100%;min-width:0}
 .numf small{color:var(--mut);font-weight:600;white-space:nowrap}
@@ -570,7 +570,7 @@ input,select,textarea{border-radius:12px}
 .ar1 .skm{margin-right:5px}
 .ar1 .ap{font-weight:800;font-size:15.5px;flex:none;font-variant-numeric:tabular-nums}
 .ar2{display:flex;align-items:center;gap:10px;margin-top:5px;font-size:12.5px;color:var(--mut)}
-.ar2 .hpv{color:var(--c1);font-weight:700}.ar2 .atv{color:var(--c2);font-weight:700}
+.ar2 .lvv,.rpk .lvv{color:var(--c3,#F5B942);font-weight:700}.ar2 .hpv{color:var(--c1);font-weight:700}.ar2 .atv{color:var(--c2);font-weight:700}
 .ar2 .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ar2 .bd{margin-left:auto}
 .chips .chip{border-radius:12px}
@@ -761,6 +761,9 @@ function moneyK(n) { const v = Number(n) || 0; if (Math.abs(v) >= 1e6) return '$
 const fmtQty = n => (Number(n) || 0).toLocaleString('en-US');
 function hashPin(p) { let x = 5381; const s = 'gsm#' + p; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return 'h' + (x >>> 0).toString(36); }
 const clamp = v => Math.max(0, Math.min(MAX, Math.round(num(v))));
+const LVMAX = 999;
+const clampL = v => Math.max(0, Math.min(LVMAX, Math.round(num(v))));
+const hasV = v => v !== '' && v != null;
 
 const I = {
   home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
@@ -782,6 +785,7 @@ const I = {
   lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>', check: '<path d="M20 6L9 17l-5-5"/>',
   down: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', up: '<path d="M12 15V3M7 8l5-5 5 5M5 21h14"/>',
+  lvl: '<path d="M6 13l6-6 6 6"/><path d="M6 19l6-6 6 6"/>',
   sword: '<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/>',
   heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
   swap: '<path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/>',
@@ -839,7 +843,9 @@ function migrate() {
   if (!D.settings.cpFixAdded) { D.settings.cpFixAdded = true; if (!D.settings.itemTypes.some(t => t.k === 'cpfix')) D.settings.itemTypes.push({ k: 'cpfix', e: '🛠️', n: 'CP Fix', qty: false, price: '' }); }
   D.settings.itemTypes.forEach(t => { if (typeof t.qty !== 'boolean') t.qty = QTY_KEYS.includes(t.k); if (t.price === undefined || t.price === null) t.price = ''; });
   D.customers.forEach(c => { if (c.username === undefined) c.username = ''; if (c.note === undefined) c.note = ''; if (c.photo === undefined) c.photo = ''; if (c.photos !== undefined && !Array.isArray(c.photos)) c.photos = []; });
-  D.accounts.forEach(a => { if (a.photos !== undefined && !Array.isArray(a.photos)) a.photos = []; });
+  D.accounts.forEach(a => { if (a.photos !== undefined && !Array.isArray(a.photos)) a.photos = []; if (a.lvl === undefined) a.lvl = ''; });
+  if (!Array.isArray(D.settings.stockRules)) D.settings.stockRules = [];
+  if (D.settings.waOn === undefined) D.settings.waOn = false;
   D.orders.forEach(o => { if (!Array.isArray(o.proofs)) o.proofs = []; });
   if (!D.version || D.version < 2) {
     D.accounts.forEach(a => {
@@ -937,6 +943,11 @@ function allPays() { const r = []; liveOrders().forEach(o => (o.payments || []).
 function sumPays(f) { let inc = 0, n = 0; for (const { p, o } of allPays()) if (f(p.date || '', p, o)) { inc += num(p.amt); n++; } return { inc: r2(inc), n }; }
 const statusLabel = s => ({ available: 'In stock', sold: 'Sold', replaced: 'Replaced' }[s] || s);
 const stockList = () => accts().filter(a => a.status === 'available');
+/* stock alerts by Level / HP / Attack / skin: { skin: any|skin|normal, lv, hp, at, min } */
+const ruleHit = (a, r) => (r.skin === 'skin' ? a.skin : r.skin === 'normal' ? !a.skin : true) && (!r.lv || num(a.lvl) >= r.lv) && (!r.hp || num(a.hp) >= r.hp) && (!r.at || num(a.attack) >= r.at);
+const ruleName = r => [r.skin === 'skin' ? '✨ Skin' : r.skin === 'normal' ? 'Normal' : '', r.lv ? `Level ${r.lv}+` : '', r.hp ? `HP ${r.hp}+` : '', r.at ? `ATK ${r.at}+` : ''].filter(Boolean).join(' · ') || 'All accounts';
+const ruleCount = r => stockList().filter(a => ruleHit(a, r)).length;
+const ruleLow = () => (D.settings.stockRules || []).map((r, i) => ({ r, i, n: ruleCount(r) })).filter(x => x.r.min > 0 && x.n < x.r.min);
 const itemT = k => D.settings.itemTypes.find(t => t.k === k) || { k: k || 'other', e: '📦', n: 'Other' };
 function itemLabel(s) {
   if (!s.itemType) return s.item || 'Item';
@@ -973,8 +984,8 @@ window.taWarr = v => { const el = $('#taW'); if (el) el.innerHTML = warrBox(v); 
 const warrTxt = w => w.on ? (w.left === 0 ? 'Last day today' : `${plural(w.left, 'day')} left`) : `Ended ${plural(-w.left, 'day')} ago`;
 const catsFor = skin => skin ? D.settings.skinCats : D.settings.cats;
 const catOf = a => { const p = num(a.price); return a.price !== '' && a.price != null && catsFor(a.skin).includes(p) ? p : 'other'; };
-function acctText(a) { const s = saleOfAcct(a); return [a.email, a.note, a.skin ? 'skin' : '', s ? custName(s) : ''].join(' ').toLowerCase(); }
-const statsLine = a => { const p = []; if (a.hp !== '' && a.hp !== undefined) p.push(`<span class="hp">${ic('heart', 's')}${a.hp}</span>`); if (a.attack !== '' && a.attack !== undefined) p.push(`<span class="at">${ic('sword', 's')}${a.attack}</span>`); return p.join('') || '<span>No stats</span>'; };
+function acctText(a) { const s = saleOfAcct(a); return [a.email, a.note, a.skin ? 'skin' : '', hasV(a.lvl) ? `lv${a.lvl} lv ${a.lvl} level ${a.lvl}` : '', s ? custName(s) : ''].join(' ').toLowerCase(); }
+const statsLine = a => { const p = []; if (hasV(a.lvl)) p.push(`<span class="lv">${ic('lvl', 's')}Lv ${a.lvl}</span>`); if (a.hp !== '' && a.hp !== undefined) p.push(`<span class="hp">${ic('heart', 's')}${a.hp}</span>`); if (a.attack !== '' && a.attack !== undefined) p.push(`<span class="at">${ic('sword', 's')}${a.attack}</span>`); return p.join('') || '<span>No stats</span>'; };
 function resolveCustomer(name, platform, id) {
   let c = id ? custById(id) : null;
   if (c && c.name.trim().toLowerCase() !== name.trim().toLowerCase()) c = null;
@@ -1000,6 +1011,7 @@ function deleteOrder(o) { linesOf(o).forEach(releaseLine); D.orders = D.orders.f
 function acctMsg(a) {
   const L = [`🎮 ${D.settings.storeName} — Account details`, '', `📧 Email: ${a.email}`];
   if (a.password) L.push(`🔑 Password: ${a.password}`);
+  if (hasV(a.lvl)) L.push(`⭐ Level: ${a.lvl}`);
   if (a.hp !== '' && a.hp != null) L.push(`❤️ HP: ${a.hp}`);
   if (a.attack !== '' && a.attack != null) L.push(`⚔️ Attack: ${a.attack}`);
   if (a.skin) L.push('✨ Skin account');
@@ -1010,7 +1022,7 @@ function orderMsg(o) {
   const L = linesOf(o), out = [`🧾 ${D.settings.storeName}`, `Customer: ${oName(o)}`, `Date: ${fmtDate(o.date)}`, ''];
   L.forEach(s => {
     if (s.type === 'item') out.push(`• ${itemLabel(s)} — ${money(s.price)}`);
-    else { const a = acctById(s.accountId); out.push(`• 🎮 Account — ${money(s.price)}`, `   📧 ${s.email}`); if (a && a.password) out.push(`   🔑 ${a.password}`); if (a && (a.hp !== '' || a.attack !== '')) out.push(`   ❤️ ${a.hp || '-'}  ⚔️ ${a.attack || '-'}${a.skin ? '  ✨ Skin' : ''}`); }
+    else { const a = acctById(s.accountId); out.push(`• 🎮 Account — ${money(s.price)}`, `   📧 ${s.email}`); if (a && a.password) out.push(`   🔑 ${a.password}`); if (a && (hasV(a.lvl) || a.hp !== '' || a.attack !== '')) out.push(`   ${hasV(a.lvl) ? `⭐ ${a.lvl}  ` : ''}❤️ ${a.hp || '-'}  ⚔️ ${a.attack || '-'}${a.skin ? '  ✨ Skin' : ''}`); }
   });
   out.push('', `Total: ${money(oTotal(o))}`);
   if (oPaid(o) > 0) out.push(`Paid: ${money(oPaid(o))}`);
@@ -1028,8 +1040,10 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '8.1';
+const APP_VER = '8.3';
 const CHANGES = [
+  ['8.3', ['Accounts: hold one to select many - set the price ($100 / $140 ...), Skin or Normal, or move them to the bin', 'Customers: hold one to select many and delete them', 'An account needs Level, HP, Attack and price before it is saved (a message shows what is missing)', 'A payment without a screenshot asks you to add one (or skip)', 'Orders show the account photos (add more there) and Share sends them with the order', 'Media: Account photos and Customer photos are shown', 'Filter: type your own number, and edit the filter buttons', 'Sort: Price high to low / low to high', 'WhatsApp emails: Bot made / From chats / Added here, Select by chat, Delete, + Add emails (only emails are kept), hold a group to rename or delete it, WhatsApp group list when sending', 'WhatsApp emails is now in Settings → Advanced (off at first)', 'Link the PC with one code (iPhone too)', 'Taps on rows work on iPhone']],
+  ['8.2', ['Accounts have a Level now (next to HP and Attack): add it, filter by it, sort by it, and it shows in messages and the stock photo', 'Stock alerts by Level, HP or Attack: e.g. warn when fewer than 5 Level 50+ accounts are in stock (Settings → Stock alert)']],
   ['8.1', ['WhatsApp emails: a cleaner screen with the buttons at the bottom', 'Emails that came in with the last sync are marked with a green line']],
   ['8.0', ['New: 📧 WhatsApp Emails (Home) - every email from LD Bot Studio, your own email groups, Send to WhatsApp through the PC bot', 'Link the PC once with its PIN: the app finds the PC on your Wi-Fi by itself, also after the address changes', 'No Wi-Fi link? Import the file exported by LD Bot Studio']],
   ['7.9', ['A "What\'s new" popup after every update, and Settings → About & updates', 'iPhone: "New version ready" bar — tap it to update right away']],
@@ -1090,7 +1104,7 @@ window.onFolderPicked = ok => {
 };
 
 /* ================= UI infra ================= */
-const UI = { chk: '', accSec: 'all', accF: 'all', accSort: 'new', accQ: '', cat: 'all', fHp: 0, fAt: 0, custQ: '', itemF: 'all', incP: 'month', incOff: 0, f: {}, cb: null, pin: '', pausedAt: 0, folder: {} };
+const UI = { chk: '', accSec: 'all', accF: 'all', accSort: 'new', accQ: '', cat: 'all', fHp: 0, fAt: 0, fLv: 0, custQ: '', itemF: 'all', incP: 'month', incOff: 0, f: {}, cb: null, pin: '', pausedAt: 0, folder: {} };
 const NAV = { tab: 'home', stack: [{ v: 'home', p: {} }] };
 const ROOTS = { home: 'home', accounts: 'accounts', items: 'items', unpaid: 'unpaid', customers: 'customers', reports: 'reports' };
 const VIEWS = {};
@@ -1105,9 +1119,10 @@ function toast(m, act) {
 const cur = () => NAV.stack[NAV.stack.length - 1];
 function go(v, p) { const c = cur(); if (c) c.scroll = $('#view').scrollTop; NAV.stack.push({ v, p: p || {} }); render(); }
 function replace(v, p) { NAV.stack.pop(); NAV.stack.push({ v, p: p || {} }); render(); }
-function setTab(t, p) { NAV.tab = t; NAV.stack = [{ v: ROOTS[t], p: p || {} }]; render(); }
+function setTab(t, p) { UI.selA = null; UI.selC = null; NAV.tab = t; NAV.stack = [{ v: ROOTS[t], p: p || {} }]; render(); }
 function back() {
   if (closeModal()) return true;
+  if (UI.selA || UI.selC) { UI.selA = null; UI.selC = null; render(true); return true; }
   if (!$('#lock').classList.contains('hidden')) return false;
   if (NAV.stack.length > 1) { NAV.stack.pop(); render(); return true; }
   if (NAV.tab !== 'home') { setTab('home'); return true; }
@@ -1156,15 +1171,15 @@ function dueInfo(s) {
 }
 
 /* ================= rows ================= */
-function acctCard(a) {
+function acctCard(a, pick) {
   const s = a.status !== 'available' ? saleOfAcct(a) : null;
   let who = '';
   if (s) { const c = custById(s.customerId); who = `<span class="who">${esc(custName(s))}${isVip(c) ? ' ⭐' : ''}</span>`; }
   const pr = s ? (s.type === 'replace' ? 'Free' : money(s.price)) : (a.price !== '' && a.price != null ? money(a.price) : '–');
   const st = a.deleted ? ['bn', 'In bin'] : a.status === 'available' ? ['bg', 'In stock'] : a.status === 'replaced' ? ['bb', 'Replaced'] : s && !isPaid(s) ? ['ba', 'Unpaid'] : ['bn', 'Sold'];
-  return `<div class="arow st-${a.status}" data-act="go" data-v="acct" data-id="${a.id}"${a.deleted ? '' : ` data-lp="${a.id}"`}>
+  return `<div class="arow st-${a.status}${pick ? ' pick' + (pick.has(a.id) ? ' on' : '') : ''}" data-act="${pick ? 'aSel' : 'go'}" data-v="acct" data-id="${a.id}"${a.deleted ? '' : ` data-lp="${a.id}"`}>
     <div class="ar1"><b class="em">${a.skin ? '<span class="skm">✨</span>' : ''}${esc(a.email)}</b><b class="ap">${pr}</b></div>
-    <div class="ar2"><span class="hpv">HP ${a.hp === '' || a.hp == null ? '–' : a.hp}</span><span class="atv">ATK ${a.attack === '' || a.attack == null ? '–' : a.attack}</span>${a.password ? '<span>🔑</span>' : ''}${who}${s && s.type === 'account' && a.status === 'sold' ? (w => w && w.on ? `<span class="bd bb">🛡 ${w.left}d</span>` : '')(warrInfo(s)) : ''}<span class="bd ${st[0]}">${st[1]}</span></div></div>`;
+    <div class="ar2">${hasV(a.lvl) ? `<span class="lvv">Lv ${a.lvl}</span>` : ''}<span class="hpv">HP ${a.hp === '' || a.hp == null ? '–' : a.hp}</span><span class="atv">ATK ${a.attack === '' || a.attack == null ? '–' : a.attack}</span>${a.password ? '<span>🔑</span>' : ''}${who}${s && s.type === 'account' && a.status === 'sold' ? (w => w && w.on ? `<span class="bd bb">🛡 ${w.left}d</span>` : '')(warrInfo(s)) : ''}<span class="bd ${st[0]}">${st[1]}</span></div></div>`;
 }
 function saleRow(s, noDate) {
   const o = orderOf(s);
@@ -1205,7 +1220,9 @@ VIEWS.home = () => {
   const low = [];
   if (accts().length && D.settings.lowStock && stock.length < D.settings.lowStock) low.push(`Only ${plural(stock.length, 'account')} in stock`);
   if (accts().length && D.settings.lowSkin && skinStock.length < D.settings.lowSkin) low.push(`Only ${skinStock.length} ✨ skin in stock`);
-  if (low.length) alerts += `<div class="alert bad" data-act="tab" data-tab="accounts"><span class="ae">📦</span><div><b>Low stock!</b>${low.join(' · ')}</div><span class="go">${ic('right')}</span></div>`;
+  const rl = accts().length ? ruleLow() : [];
+  rl.forEach(x => low.push(`${esc(ruleName(x.r))}: only ${x.n} (want ${x.r.min})`));
+  if (low.length) alerts += `<div class="alert bad" data-act="stockGo"><span class="ae">📦</span><div><b>Low stock!</b>${low.join(' · ')}</div><span class="go">${ic('right')}</span></div>`;
   const recent = [...liveOrders().map(o => ({ d: o.date, c: o.createdAt, h: () => orderRow(o, true) })), ...D.sales.filter(s => s.type === 'replace').map(s => ({ d: s.date, c: s.createdAt, h: () => saleRow(s, true) }))]
     .sort((a, b) => (b.d || '').localeCompare(a.d || '') || (b.c || '').localeCompare(a.c || '')).slice(0, 8);
   let rec = '', day = '';
@@ -1227,7 +1244,7 @@ VIEWS.home = () => {
       <button data-act="theirAcc"><i>📥</i>Their account</button>
       <button data-act="accSec" data-s="skin"><i>✨</i>Skins · ${skinStock.length}</button>
     </div>
-    <div class="alert" style="background:var(--card);border:1px solid var(--line)" data-act="go" data-v="waemails"><span class="ae">📧</span><div><b>WhatsApp Emails</b>${(D.waEmails && D.waEmails.rows ? D.waEmails.rows.length : 0)} emails from LD Bot Studio · groups · send</div><span class="go">${ic('right')}</span></div>
+    ${D.settings.waOn ? '' : '<!--'}<div class="alert" style="background:var(--card);border:1px solid var(--line)" data-act="go" data-v="waemails"><span class="ae">📧</span><div><b>WhatsApp Emails</b>${(D.waEmails && D.waEmails.rows ? D.waEmails.rows.length : 0)} emails from LD Bot Studio · groups · send</div><span class="go">${ic('right')}</span></div>${D.settings.waOn ? '' : '-->'}
     <div class="sh"><h3>Recent sales</h3>${recent.length ? '<button class="link" data-act="tab" data-tab="reports">Income</button>' : ''}</div>
     ${recent.length ? rec : emptyHtml('No sales yet.<br>Start with <b>🛒 New sale</b> or <b>Add account</b> above.')}`
   };
@@ -1280,6 +1297,7 @@ VIEWS.accounts = () => {
   const cats = ['all', ...catList, ...(otherN ? ['other'] : [])];
   const binN = D.accounts.filter(a => a.deleted).length;
   const active = [];
+  if (UI.fLv) active.push(`<button class="chip f" data-act="clrF" data-k="fLv">${ic('lvl', 's')} Lv ${UI.fLv}+ ✕</button>`);
   if (UI.fHp) active.push(`<button class="chip f" data-act="clrF" data-k="fHp">${ic('heart', 's')} HP ${UI.fHp}+ ✕</button>`);
   if (UI.fAt) active.push(`<button class="chip f" data-act="clrF" data-k="fAt">${ic('sword', 's')} ATK ${UI.fAt}+ ✕</button>`);
   return {
@@ -1287,9 +1305,9 @@ VIEWS.accounts = () => {
     actions: `<button class="tb" data-act="go" data-v="bin" aria-label="Bin" style="position:relative">${ic('trash')}${binN ? `<span class="nbdg" style="top:-6px;left:auto;right:-6px;background:var(--bad);color:#fff">${binN}</span>` : ''}</button><button class="tb acc" data-act="go" data-v="add" aria-label="Add">${ic('plus')}</button>`,
     html: `<div class="sum3">${[['all', 'All', ''], ['skin', '✨ Skins', 'sk'], ['normal', 'Normal', 'nm']].map(([k, l, c]) => `<button class="${c} ${UI.accSec === k ? 'on' : ''}" data-act="accSec" data-s="${k}">${l}<b>${secCnt(k)}</b></button>`).join('')}</div>
     <div class="pchips">${cats.map(c => `<button class="${String(UI.cat) === String(c) ? 'on' : ''}" data-act="setCat" data-c="${c}">${c === 'all' ? 'All' : c === 'other' ? 'Other' : '$' + c} · ${catStock(c)}</button>`).join('')}</div>
-    <div class="srch">${ic('search')}<input id="accQ" placeholder="Search email, customer, note..." value="${esc(UI.accQ)}" oninput="UI.accQ=this.value;drawAccList()" autocapitalize="off" autocomplete="off"><button class="pbtn" data-act="filterSheet">${ic('filter', 's')}Filter${UI.fHp || UI.fAt ? ' •' : ''}</button></div>
+    <div class="srch">${ic('search')}<input id="accQ" placeholder="Search email, customer, note..." value="${esc(UI.accQ)}" oninput="UI.accQ=this.value;drawAccList()" autocapitalize="off" autocomplete="off"><button class="pbtn" data-act="filterSheet">${ic('filter', 's')}Filter${UI.fHp || UI.fAt || UI.fLv ? ' •' : ''}</button></div>
     <div class="chips">${fl.map(([k, l]) => `<button class="chip ${UI.accF === k ? 'on' : ''}" data-act="accF" data-f="${k}">${l}<small>${cnt(k)}</small></button>`).join('')}${active.join('')}</div>
-    <div class="tools" style="margin:0 0 10px"><span class="muted sm" id="accCount"></span><select class="mini" onchange="UI.accSort=this.value;drawAccList()">${[['new', 'Newest'], ['ph', 'Price ↓'], ['pl', 'Price ↑'], ['hp', 'HP ↓'], ['at', 'Attack ↓']].map(([k, l]) => `<option value="${k}" ${UI.accSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="tools" style="margin:0 0 10px"><span class="muted sm" id="accCount"></span><select class="mini" onchange="UI.accSort=this.value;drawAccList()">${[['new', 'Newest'], ['ph', 'Price: high to low'], ['pl', 'Price: low to high'], ['lv', 'Level: high to low'], ['hp', 'HP: high to low'], ['at', 'Attack: high to low']].map(([k, l]) => `<option value="${k}" ${UI.accSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div id="accList"></div>`,
     after: drawAccList
   };
@@ -1301,19 +1319,62 @@ window.drawAccList = () => {
     (UI.accSec === 'all' || (UI.accSec === 'skin' ? a.skin : !a.skin)) &&
     (UI.cat === 'all' || String(catOf(a)) === String(UI.cat)) &&
     (UI.accF === 'all' || (UI.accF === 'unpaid' ? unpIds.has(a.id) : a.status === UI.accF)) &&
-    (!UI.fHp || num(a.hp) >= UI.fHp) && (!UI.fAt || num(a.attack) >= UI.fAt) &&
+    (!UI.fLv || num(a.lvl) >= UI.fLv) && (!UI.fHp || num(a.hp) >= UI.fHp) && (!UI.fAt || num(a.attack) >= UI.fAt) &&
     (!q || acctText(a).includes(q)));
-  const S = { new: (a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''), ph: (a, b) => num(b.price) - num(a.price), pl: (a, b) => num(a.price) - num(b.price), hp: (a, b) => num(b.hp) - num(a.hp), at: (a, b) => num(b.attack) - num(a.attack) };
+  const S = { new: (a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''), ph: (a, b) => num(b.price) - num(a.price), pl: (a, b) => num(a.price) - num(b.price), lv: (a, b) => num(b.lvl) - num(a.lvl), hp: (a, b) => num(b.hp) - num(a.hp), at: (a, b) => num(b.attack) - num(a.attack) };
   arr.sort(S[UI.accSort] || S.new);
   const el = $('#accList'); if (!el) return;
   $('#accCount').textContent = plural(arr.length, 'account');
-  el.innerHTML = arr.length ? `<div class="lst">${arr.map(a => acctCard(a)).join('')}</div><div class="hint" style="text-align:center;margin-top:10px">Hold an account to delete it</div>` : emptyHtml(accts().length ? 'No matching accounts.' : 'No accounts yet.<br>Tap <b>+</b> above to add one.');
+  UI.accShown = arr.map(a => a.id);
+  const P = UI.selA;
+  el.innerHTML = arr.length ? `<div class="lst">${arr.map(a => acctCard(a, P)).join('')}</div>${P ? aSelBar() : `<div class="hint" style="text-align:center;margin-top:10px">Hold an account to select many (price, skin, bin)</div>`}` : emptyHtml(accts().length ? 'No matching accounts.' : 'No accounts yet.<br>Tap <b>+</b> above to add one.');
 };
+const F_PRE = { fLv: [10, 20, 30, 40, 50], fHp: [300, 500, 600, 700], fAt: [300, 500, 600, 700] };
+const fPre = k => { const p = (D.settings.fPre || {})[k]; return Array.isArray(p) && p.length ? p : F_PRE[k]; };
 function filterSheet() {
-  const pre = [0, 300, 500, 600, 700];
-  UI._fHp = UI.fHp; UI._fAt = UI.fAt;
-  const row = (k, label, icon) => `<label class="lbl" style="margin-top:6px">${ic(icon, 's')} ${label} minimum</label><div class="filt">${pre.map(v => `<button class="chipb ${UI['_' + k] === v ? 'on' : ''}" data-act="fPick" data-k="${k}" data-v="${v}">${v ? v + '+' : 'Any'}</button>`).join('')}</div>`;
-  formModal('Filter accounts', row('fHp', 'HP', 'heart') + row('fAt', 'Attack', 'sword'), 'Apply', () => { UI.fHp = UI._fHp; UI.fAt = UI._fAt; closeModal(); render(true); return 'keep'; });
+  UI._fHp = UI.fHp; UI._fAt = UI.fAt; UI._fLv = UI.fLv;
+  const row = (k, label, icon) => { const pre = [0, ...fPre(k)], v0 = UI['_' + k] || 0, own = v0 && !pre.includes(v0);
+    return `<label class="lbl" style="margin-top:6px">${ic(icon, 's')} ${label} minimum</label><div class="filt">${pre.map(v => `<button class="chipb ${v0 === v && !own ? 'on' : ''}" data-act="fPick" data-k="${k}" data-v="${v}">${v ? v + '+' : 'Any'}</button>`).join('')}<input class="fcust" id="fc_${k}" type="number" inputmode="numeric" placeholder="Type" value="${own ? v0 : ''}" oninput="fType('${k}',this.value)"></div>`; };
+  formModal('Filter accounts', row('fLv', 'Level', 'lvl') + row('fHp', 'HP', 'heart') + row('fAt', 'Attack', 'sword') + `<div style="display:flex;margin-top:10px"><span class="hint" style="margin:0">Tap a button or type your own number.</span><button class="link" style="margin-left:auto" data-act="fEdit">Edit buttons</button></div>`, 'Apply', () => { UI.fLv = UI._fLv; UI.fHp = UI._fHp; UI.fAt = UI._fAt; closeModal(); render(true); return 'keep'; });
+}
+window.fType = (k, v) => { UI['_' + k] = Math.max(0, parseInt(v, 10) || 0); $$(`.chipb[data-act="fPick"][data-k="${k}"]`).forEach(b => b.classList.toggle('on', !v && b.dataset.v === '0')); };
+function fEditSheet() {
+  const box = (k, l) => `<label class="lbl" style="margin-top:10px">${l}</label><input id="fe_${k}" inputmode="text" value="${fPre(k).join(', ')}" placeholder="e.g. 300, 500, 700">`;
+  formModal('Filter buttons', `<div class="hint" style="margin:0 0 4px">Type the numbers you want as buttons, with commas.</div>${box('fLv', 'Level')}${box('fHp', 'HP')}${box('fAt', 'Attack')}`, 'Save', () => {
+    const P = {}; for (const k of ['fLv', 'fHp', 'fAt']) { const L = [...new Set(($('#fe_' + k).value.match(/\d+/g) || []).map(Number).filter(n => n > 0))].sort((a, b) => a - b).slice(0, 8); P[k] = L; }
+    D.settings.fPre = P; save(); closeModal(); toast('Filter buttons saved ✓'); setTimeout(filterSheet, 250); return 'keep';
+  });
+}
+
+/* ---------- select many accounts ---------- */
+function aSelStart(id) { try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { } UI.selA = new Set(id ? [id] : []); drawAccList(); }
+function aSelBar() {
+  const n = UI.selA.size;
+  return `<div class="selbar"><div class="st"><span>${n} selected</span><button class="link" data-act="aSelAll">Select all</button><button class="link muted" data-act="aSelEnd">Done</button></div>
+    <div class="bb3"><button class="btn sec" data-act="aSelCat">💲 Price</button><button class="btn sec" data-act="aSelSkin">✨ Skin / Normal</button><button class="btn bad" data-act="aSelBin">${ic('trash', 's')} Bin</button></div></div>`;
+}
+const aSelList = () => [...(UI.selA || [])].map(acctById).filter(a => a && !a.deleted);
+function aSelCatSheet() {
+  const L = aSelList(); if (!L.length) return toast('Select accounts first');
+  const cats = [...new Set([...D.settings.cats, ...D.settings.skinCats])].sort((a, b) => a - b);
+  const sold = L.filter(a => a.status !== 'available').length;
+  formModal(`Price for ${plural(L.length, 'account')}`, `<div class="qchips">${cats.map(c => `<button data-act="aCatPick" data-v="${c}">$${c}</button>`).join('')}</div>
+    <div class="money" style="margin-top:10px"><span>$</span><input id="ac_price" inputmode="decimal" placeholder="Or type a price"></div>
+    ${sold ? `<div class="hint">${plural(sold, 'sold account')} keep the price they were sold for.</div>` : ''}`, 'Set price', () => {
+    const raw = $('#ac_price').value.trim(); if (!validPrice(raw)) { toast('Tap a price or type one'); return false; }
+    let n = 0; L.forEach(a => { if (a.status === 'available') { a.price = num(raw); a.updatedAt = nowIso(); n++; } });
+    logH('edit', `Set the price of ${plural(n, 'account')} to ${money(num(raw))}`); save(); UI.selA = null; closeModal(); render(true); toast(`✓ ${plural(n, 'account')} now ${money(num(raw))}`); return 'keep';
+  });
+}
+function aSelSkinSheet() {
+  const L = aSelList(); if (!L.length) return toast('Select accounts first');
+  openModal(`<h3>${plural(L.length, 'account')}</h3><div style="display:grid;gap:8px;margin-top:6px"><button class="btn" data-act="aSkinSet" data-v="1">✨ Make them Skin accounts</button><button class="btn sec" data-act="aSkinSet" data-v="0">Make them Normal</button><button class="btn sec" data-act="closeModal">Cancel</button></div>`);
+}
+/* ---------- select many customers ---------- */
+function cSelStart(id) { try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { } UI.selC = new Set(id ? [id] : []); drawCustList(); }
+function cSelBar() {
+  return `<div class="selbar"><div class="st"><span>${UI.selC.size} selected</span><button class="link" data-act="cSelAll">Select all</button><button class="link muted" data-act="cSelEnd">Done</button></div>
+    <button class="btn bad full" data-act="cSelDel">${ic('trash', 's')} Delete ${plural(UI.selC.size, 'customer')}</button></div>`;
 }
 
 /* ---------- bin ---------- */
@@ -1361,7 +1422,7 @@ VIEWS.acct = p => {
       ${a.password ? `<div style="display:flex;align-items:center;gap:8px;background:var(--input);border-radius:12px;padding:6px 6px 6px 12px;margin-top:10px"><span class="muted sm">🔑</span><span id="pw" class="pwshow sel" style="flex:1" data-shown="0">••••••••</span><button class="cb" data-act="togglePw" data-id="${a.id}">${ic('eye', 's')}</button><button class="cb" data-act="copyPw" data-id="${a.id}">${ic('copy', 's')}</button></div>` : ''}</div>
     ${to ? `<div class="rep" data-act="go" data-v="acct" data-id="${to.id}">🔁<div>Replaced with <b>${esc(to.email)}</b><div class="xs">${esc(a.replaceReason || '')} · ${fmtDate(a.replacedAt)}</div></div></div>` : ''}
     ${from ? `<div class="rep" data-act="go" data-v="acct" data-id="${from.id}">🔁<div>Replacement for <b>${esc(from.email)}</b><div class="xs">${esc(from.replaceReason || '')}</div></div></div>` : ''}
-    <div class="nbx">${ring(a.hp, 'HP', 'heart', 'var(--c1)')}${ring(a.attack, 'Attack', 'sword', 'var(--c2)')}<div class="nb"><span class="nl" style="color:var(--price)">💵 Price</span><b style="color:var(--price)">${s ? (s.type === 'replace' ? 'Free' : money(s.price)) : (a.price !== '' && a.price != null ? money(a.price) : '–')}</b><small>&nbsp;</small></div></div>
+    <div class="nbx n4"><div class="nb"><span class="nl" style="color:var(--c3,#F5B942)">${ic('lvl', 's')} Level</span><b>${hasV(a.lvl) ? num(a.lvl) : '–'}</b><small>&nbsp;</small></div>${ring(a.hp, 'HP', 'heart', 'var(--c1)')}${ring(a.attack, 'Attack', 'sword', 'var(--c2)')}<div class="nb"><span class="nl" style="color:var(--price)">💵 Price</span><b style="color:var(--price)">${s ? (s.type === 'replace' ? 'Free' : money(s.price)) : (a.price !== '' && a.price != null ? money(a.price) : '–')}</b><small>&nbsp;</small></div></div>
     ${s ? `<div class="card"><label class="lbl">${s.type === 'replace' ? 'Given as replacement to' : 'Sold to'}</label>
       <div class="row" data-act="go" data-v="${c ? 'cust' : 'sale'}" data-id="${c ? c.id : s.id}" style="margin:0 0 6px;background:var(--input)">${pIcon(custPlat(s), 'm')}<div class="mid"><div class="t">${esc(custName(s))} ${vipB(c)}</div><div class="s">${(PLAT[custPlat(s)] || PLAT.other).n} · ${fmtDate(s.date)}</div></div>${ic('right', 's')}</div>
       ${s.type === 'account' ? (() => { const w = warrInfo(s); return `<div class="wline ${w ? (w.on ? 'on' : 'off') : ''}" data-act="editWarr" data-id="${s.id}"><span>🛡 Warranty</span><b>${w ? `${warrTxt(w)} · until ${fmtDate(w.end)}` : 'No warranty'}</b>${ic('edit', 's')}</div>`; })() : ''}
@@ -1422,11 +1483,13 @@ function drawAPhotos() {
   el.innerHTML = L.map((p, i) => `<div class="ph"><img src="${p}" data-act="viewFormAPh" data-i="${i}"><button class="ph-x" data-act="rmAPhoto" data-i="${i}">×</button></div>`).join('') +
     (L.length < 6 ? `<button class="addph" data-act="pickImg" data-t="acctForm">${ic('img')}Add</button>` : '');
 }
-function numField(k, label, icon, cls, val) {
-  return `<div class="numf"><div class="nl ${cls}">${ic(icon, 's')} ${label}</div><div class="nv"><input id="f_${k}" type="number" inputmode="numeric" min="0" max="${MAX}" placeholder="0" value="${val === '' || val == null ? '' : clamp(val)}" oninput="statIn('${k}',this.value)" onblur="statFix('${k}')"><small>/ ${MAX}</small></div></div>`;
+function numField(k, label, icon, cls, val, mx = MAX) {
+  const cl = mx === MAX ? clamp : clampL;
+  return `<div class="numf ${k === 'lvl' ? 'lvf' : ''}"><div class="nl ${cls}">${ic(icon, 's')} ${label}</div><div class="nv"><input id="f_${k}" data-max="${mx}" type="number" inputmode="numeric" min="0" max="${mx}" placeholder="0" value="${val === '' || val == null ? '' : cl(val)}" oninput="statIn('${k}',this.value)" onblur="statFix('${k}')">${mx === MAX ? `<small>/ ${MAX}</small>` : ''}</div></div>`;
 }
-window.statIn = (k, v) => { const n = $('#f_' + k); if (num(v) > MAX) { n.style.color = 'var(--bad)'; toast(`⚠ Max is ${MAX}`); } else n.style.color = ''; };
-window.statFix = k => { const n = $('#f_' + k); if (n) n.style.color = n.value !== '' && (num(n.value) > MAX || num(n.value) < 0) ? 'var(--bad)' : ''; };
+const fMax = n => num(n && n.dataset.max) || MAX;
+window.statIn = (k, v) => { const n = $('#f_' + k), mx = fMax(n); if (num(v) > mx) { n.style.color = 'var(--bad)'; toast(`⚠ Max is ${mx}`); } else n.style.color = ''; };
+window.statFix = k => { const n = $('#f_' + k); if (n) n.style.color = n.value !== '' && (num(n.value) > fMax(n) || num(n.value) < 0) ? 'var(--bad)' : ''; };
 /* read customer + payment fields. needPay=false skips payment validation */
 function readPay(total) {
   const F = UI.f;
@@ -1461,8 +1524,8 @@ VIEWS.add = p => {
       <label class="tick"><input type="checkbox" id="f_pwon" ${a && a.password ? 'checked' : ''} onchange="$('#pwBox').classList.toggle('hidden',!this.checked);if(this.checked)$('#f_pw').focus()"> 🔑 Add password</label>
       <div id="pwBox" class="${a && a.password ? '' : 'hidden'}" style="margin-top:10px"><input id="f_pw" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Password" value="${esc(a ? a.password : '')}"></div></div>
     <div id="rest" class="${open || looksEmail(p.email) ? '' : 'hidden'}">
-      <div class="step"><div class="sh2">Stats</div>
-        <div class="nums">${numField('hp', 'HP', 'heart', 'hp', a ? a.hp : 1)}${numField('attack', 'Attack', 'sword', 'at', a ? a.attack : '')}</div></div>
+      <div class="step"><div class="sh2">Stats</div><div class="reqh">Level, HP, Attack and price are needed to save.</div>
+        <div class="nums">${numField('lvl', 'Level', 'lvl', 'lv', a ? a.lvl : '', LVMAX)}${numField('hp', 'HP', 'heart', 'hp', a ? a.hp : 1)}${numField('attack', 'Attack', 'sword', 'at', a ? a.attack : '')}</div></div>
       <div class="step"><div class="sh2">Type</div>
         <div class="yn"><button class="${F.skin === true ? 'on' : ''}" data-act="skinSet" data-v="1">✨ Skin account</button><button class="no ${F.skin === false ? 'on' : ''}" data-act="skinSet" data-v="0">Normal</button></div></div>
       <div class="step pstep"><div class="sh2">Price</div>
@@ -1567,6 +1630,12 @@ function gotImages(imgs, fail, extra) {
     UI.cPhoto = imgs[0]; const el = $('#cfPh'); if (el) el.innerHTML = `<img src="${imgs[0]}">`;
   }
 }
+/* an account can not be saved without its main details */
+function needDetails(miss) {
+  openModal(`<h3>Add the missing details</h3><p class="muted" style="line-height:1.5;margin:0 0 10px">The account needs these before it can be saved:</p>
+    <div class="needl">${miss.map(m => `<div>• ${esc(m)}</div>`).join('')}</div>
+    <button class="btn full" style="margin-top:16px" data-act="needOk">OK, add them</button>`, true);
+}
 function saveAdd() {
   const F = UI.f;
   const email = $('#f_email').value.trim();
@@ -1574,7 +1643,7 @@ function saveAdd() {
   const dup = acctByEmail(email); if (dup && dup.id !== F.id) return toast('This email is already in your store');
   const priceV = $('#f_price') ? $('#f_price').value.trim() : '';
   if (priceV !== '' && !validPrice(priceV)) { toast(`Wrong price — use a number like 25 or 25.06 (up to $${fmtQty(MAXP)})`); const el = $('#f_price'); if (el) el.scrollIntoView({ block: 'center' }); return; }
-  for (const [id, nm] of [['f_hp', 'HP'], ['f_attack', 'Attack']]) { const v = ($('#' + id) || {}).value; if (v !== '' && v != null && !(isFinite(v) && Number(v) >= 0 && Number(v) <= MAX)) { toast(`${nm} must be 0 – ${MAX}`); return; } }
+  for (const [id, nm, mx] of [['f_lvl', 'Level', LVMAX], ['f_hp', 'HP', MAX], ['f_attack', 'Attack', MAX]]) { const v = ($('#' + id) || {}).value; if (v !== '' && v != null && !(isFinite(v) && Number(v) >= 0 && Number(v) <= mx)) { toast(`${nm} must be 0 – ${mx}`); return; } }
   let P = { name: '' };
   if (!F.editSold) {
     P = readPay(num(priceV));
@@ -1582,10 +1651,16 @@ function saveAdd() {
     if (P.name && priceV === '') { toast('Enter the price'); const el = $('#f_price'); if (el) el.scrollIntoView({ block: 'center' }); return; }
   }
   if (F.skin === null) { toast('Choose if it is a skin account'); return; }
+  { const miss = [], mark = [];
+    [['f_lvl', 'Level'], ['f_hp', 'HP'], ['f_attack', 'Attack']].forEach(([id, nm]) => { const el = $('#' + id); if (el && el.value.trim() === '') { miss.push(nm); mark.push(el.closest('.numf')); } });
+    if (!F.replaceSale && $('#f_price') && priceV === '') { miss.push('Price'); mark.push($('#f_price').closest('.money')); }
+    $$('.miss').forEach(x => x.classList.remove('miss'));
+    if (miss.length) { mark.forEach(x => x && x.classList.add('miss')); needDetails(miss); return; } }
   let a = F.id ? acctById(F.id) : null; const isNew = !a;
   if (isNew) { a = { id: uid(), createdAt: nowIso(), status: 'available' }; D.accounts.push(a); }
   a.email = email;
   a.password = $('#f_pwon').checked ? $('#f_pw').value : '';
+  { const lv = $('#f_lvl'); a.lvl = !lv ? (hasV(a.lvl) ? a.lvl : '') : lv.value === '' ? '' : clampL(lv.value); }
   a.hp = $('#f_hp').value === '' ? '' : clamp($('#f_hp').value);
   a.attack = $('#f_attack').value === '' ? '' : clamp($('#f_attack').value);
   a.skin = !!F.skin;
@@ -1690,7 +1765,7 @@ function drawCart() {
     const icon = l.type === 'account' ? ((a && a.skin) || (l.newAcc && l.newAcc.skin) ? '✨' : '🎮') : t.e;
     const title = l.type === 'account' ? l.email : itemName(l);
     let sub = '';
-    if (l.type === 'account') sub = a ? statsLine(a) : l.newAcc ? `<span class="hp">${ic('heart', 's')}${l.newAcc.hp === '' ? '–' : l.newAcc.hp}</span><span class="at">${ic('sword', 's')}${l.newAcc.attack === '' ? '–' : l.newAcc.attack}</span><span>New</span>` : '';
+    if (l.type === 'account') sub = a ? statsLine(a) : l.newAcc ? `${hasV(l.newAcc.lvl) ? `<span class="lv">${ic('lvl', 's')}Lv ${l.newAcc.lvl}</span>` : ''}<span class="hp">${ic('heart', 's')}${l.newAcc.hp === '' ? '–' : l.newAcc.hp}</span><span class="at">${ic('sword', 's')}${l.newAcc.attack === '' ? '–' : l.newAcc.attack}</span><span>New</span>` : '';
     else if (t.qty || l.itemType === 'other') sub = `<span>Qty</span><input class="lq" type="number" inputmode="numeric" min="1" step="1" value="${esc(l.qty)}" oninput="cartQty(${i},this.value)">`;
     const mm = mismatch(l);
     return `<div class="cline" style="flex-wrap:wrap"><div class="av">${icon}</div><div class="mid"><div class="t">${esc(title)}</div><div class="stl">${sub}</div></div><input class="lp" inputmode="decimal" placeholder="$ price" value="${esc(l.price)}" oninput="cartPrice(${i},this.value)" onchange="cartPriceDone(${i})"><button class="xb" data-act="cartRm" data-i="${i}">${ic('x', 's')}</button>
@@ -1730,19 +1805,23 @@ window.cartAccFilter = v => {
 const naChips = skin => catsFor(skin).map(c => `<button data-act="naPrice" data-v="${c}">$${c}</button>`).join('');
 function cartNewAccModal() {
   UI.f._skin = false;
-  formModal('➕ New account', `<label class="lbl">Email</label><div class="srch" style="padding-left:14px;margin:0"><span style="font-size:15px">✉️</span><input id="na_email" type="email" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="name@gmail.com"><button class="pbtn" data-act="pasteTo" data-t="na_email">${ic('paste', 's')}Paste</button></div>
+  formModal('➕ New account', `<div id="naErr" class="naerr hidden"></div><label class="lbl">Email</label><div class="srch" style="padding-left:14px;margin:0"><span style="font-size:15px">✉️</span><input id="na_email" type="email" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="name@gmail.com"><button class="pbtn" data-act="pasteTo" data-t="na_email">${ic('paste', 's')}Paste</button></div>
     <label class="tick"><input type="checkbox" id="na_pwon" onchange="$('#na_pwBox').classList.toggle('hidden',!this.checked)"> 🔑 Add password</label>
     <div id="na_pwBox" class="hidden" style="margin-top:8px"><input id="na_pw" autocapitalize="off" autocomplete="off" placeholder="Password"></div>
-    <div class="nums" style="margin-top:12px"><div class="numf"><div class="nl hp">${ic('heart', 's')} HP</div><div class="nv"><input id="na_hp" type="number" inputmode="numeric" value="1"><small>/ ${MAX}</small></div></div><div class="numf"><div class="nl at">${ic('sword', 's')} Attack</div><div class="nv"><input id="na_at" type="number" inputmode="numeric" placeholder="0"><small>/ ${MAX}</small></div></div></div>
+    <div class="nums" style="margin-top:12px"><div class="numf lvf"><div class="nl lv">${ic('lvl', 's')} Level</div><div class="nv"><input id="na_lv" type="number" inputmode="numeric" placeholder="0"></div></div><div class="numf"><div class="nl hp">${ic('heart', 's')} HP</div><div class="nv"><input id="na_hp" type="number" inputmode="numeric" value="1"><small>/ ${MAX}</small></div></div><div class="numf"><div class="nl at">${ic('sword', 's')} Attack</div><div class="nv"><input id="na_at" type="number" inputmode="numeric" placeholder="0"><small>/ ${MAX}</small></div></div></div>
     <label class="lbl" style="margin-top:12px">Skin account?</label><div class="yn"><button data-act="naSkin" data-v="1">✨ Yes</button><button class="no on" data-act="naSkin" data-v="0">No</button></div>
     <label class="lbl" style="margin-top:12px">Price</label><div class="qchips" id="naChips">${naChips(false)}</div><div class="money"><span>$</span><input id="na_price" inputmode="decimal" placeholder="0"></div>`, 'Add to cart', () => {
     const em = $('#na_email').value.trim();
     if (!looksEmail(em)) { toast('Enter a valid email'); return false; }
     if (acctByEmail(em) || UI.f.lines.some(l => l.newAcc && normEmail(l.email) === normEmail(em))) { toast('This email is already in your store'); return false; }
-    const hp = $('#na_hp').value, at = $('#na_at').value, pr = $('#na_price').value.trim();
+    const hp = $('#na_hp').value, at = $('#na_at').value, pr = $('#na_price').value.trim(), lv = $('#na_lv').value;
+    { const miss = []; $$('#modal .miss').forEach(x => x.classList.remove('miss'));
+      [['na_lv', 'Level'], ['na_hp', 'HP'], ['na_at', 'Attack'], ['na_price', 'Price']].forEach(([id, nm]) => { const el = $('#' + id); if (el && el.value.trim() === '') { miss.push(nm); const b = el.closest('.numf') || el.closest('.money'); if (b) b.classList.add('miss'); } });
+      if (miss.length) { const er = $('#naErr'); er.textContent = 'Add these first: ' + miss.join(', '); er.classList.remove('hidden'); er.scrollIntoView({ block: 'nearest' }); return false; } }
+    if (lv !== '' && (num(lv) < 0 || num(lv) > LVMAX)) { toast(`Level must be 0 – ${LVMAX}`); return false; }
     if ((hp !== '' && (num(hp) < 0 || num(hp) > MAX)) || (at !== '' && (num(at) < 0 || num(at) > MAX))) { toast(`HP / Attack must be 0 – ${MAX}`); return false; }
     if (pr !== '' && !validPrice(pr)) { toast(`Wrong price — use a number like 25 or 25.06 (up to $${fmtQty(MAXP)})`); return false; }
-    UI.f.lines.push({ type: 'account', email: em, price: pr, newAcc: { email: em, password: $('#na_pwon').checked ? $('#na_pw').value : '', hp: hp === '' ? '' : clamp(hp), attack: at === '' ? '' : clamp(at), skin: !!UI.f._skin } });
+    UI.f.lines.push({ type: 'account', email: em, price: pr, newAcc: { email: em, password: $('#na_pwon').checked ? $('#na_pw').value : '', lvl: lv === '' ? '' : clampL(lv), hp: hp === '' ? '' : clamp(hp), attack: at === '' ? '' : clamp(at), skin: !!UI.f._skin } });
     closeModal(); drawCart(); return 'keep';
   });
 }
@@ -1817,6 +1896,11 @@ function saveCart() {
     P = readPay(total);
     if (P.err) return toast(P.err);
     if (!P.name) { toast('Enter the customer name'); $('#f_name').focus(); return; }
+    if (P.mode !== 'none' && !(F.proofs || []).length && !F.proofSkip) {
+      openModal(`<h3>📸 No payment proof</h3><p class="muted" style="line-height:1.5">This sale has a payment but no screenshot. Add one so you can check it later.</p>
+        <div class="two" style="margin-top:16px"><button class="btn sec" data-act="proofSkipSave">Skip and save</button><button class="btn" data-act="proofAddCart">${ic('img', 's')} Add photo</button></div>`, true);
+      return;
+    }
   }
   const c = resolveCustomer(P.name, F.platform, F.customerId);
   let o = editing;
@@ -1872,7 +1956,8 @@ VIEWS.order = p => {
       ${due > 0 ? `<div class="odue ${du.late ? 'late' : ''}" data-act="setDue" data-id="${o.id}">${du.txt} · tap to change</div>${pd > 0 ? `<div class="olast">Last payment: ${fmtDate(lastPay(o))}</div>` : ''}` : o.payments.length ? `<div class="odone">✓ Fully paid on ${fmtDate(fullPaidOn(o))}</div>` : ''}</div>
     ${o.toAcc ? `<div class="toacc"><span class="e">📥</span><div class="mid"><div class="xs muted">Items added to their account</div><b class="sel">${esc(o.toAcc)}</b></div><button class="cb" data-act="copy" data-text="${esc(o.toAcc)}">${ic('copy', 's')}</button></div>${warrBox(o.toAcc)}` : ''}
     <div class="card"><span class="lbl">Bought</span>
-      ${L.map(s => { const a = s.accountId && acctById(s.accountId), w = s.type === 'account' && warrInfo(s); return `<div class="oli" ${a ? `data-act="go" data-v="acct" data-id="${a.id}"` : ''}><span class="oe">${saleIcon(s)}</span><div class="mid"><b>${esc(saleTitle(s))}</b><span>${s.type === 'account' ? `<span class="tag">${accTag(s)}</span>${a ? `HP ${a.hp === '' ? '–' : a.hp} · ATK ${a.attack === '' ? '–' : a.attack}` : ''}${w ? ` · 🛡 ${warrTxt(w)}` : ''}` : s.type === 'item' ? `Qty ${fmtQty(s.qty)}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}` : ''}</span></div><b class="op">${money(s.price)}</b></div>`; }).join('')}</div>
+      ${L.map(s => { const a = s.accountId && acctById(s.accountId), w = s.type === 'account' && warrInfo(s); return `<div class="oli" ${a ? `data-act="go" data-v="acct" data-id="${a.id}"` : ''}><span class="oe">${saleIcon(s)}</span><div class="mid"><b>${esc(saleTitle(s))}</b><span>${s.type === 'account' ? `<span class="tag">${accTag(s)}</span>${a ? `${hasV(a.lvl) ? `Lv ${a.lvl} · ` : ''}HP ${a.hp === '' ? '–' : a.hp} · ATK ${a.attack === '' ? '–' : a.attack}` : ''}${w ? ` · 🛡 ${warrTxt(w)}` : ''}` : s.type === 'item' ? `Qty ${fmtQty(s.qty)}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}` : ''}</span></div><b class="op">${money(s.price)}</b></div>`; }).join('')}</div>
+    ${(() => { const acs = L.map(s => s.accountId && acctById(s.accountId)).filter(Boolean); return acs.length ? `<div class="card"><span class="lbl">📸 Account photos</span>${acs.map(a => `<div class="prgrp"><div class="xs muted" style="margin:0 0 6px;word-break:break-all">${esc(a.email)}</div><div class="photos">${(a.photos || []).map((ph, i) => `<img src="${ph}" data-act="viewAPh" data-id="${a.id}" data-i="${i}">`).join('')}${(a.photos || []).length < 6 ? `<button class="addph" data-act="pickImg" data-t="acct:${a.id}">${ic('img')}Add</button>` : ''}</div></div>`).join('')}<div class="hint" style="margin-top:6px">Share sends these photos with the order.</div></div>` : ''; })()}
     <div class="card"><span class="lbl">Payments (${o.payments.length})</span>
       ${o.payments.length ? o.payments.slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')).map(py => `<div class="opay"><span class="pdot" style="background:${(PAY[py.method] || PAY.other).c}"></span><div class="mid"><b>${money(py.amt)}</b><span>${fmtDate(py.date)} · ${(PAY[py.method] || { n: '—' }).n}</span></div><button class="xb" data-act="delPay" data-id="${o.id}" data-p="${py.id}">${ic('x', 's')}</button></div>`).join('') : '<div class="muted sm">No payments yet</div>'}</div>
     <div class="card"><span class="lbl">What happened</span><div class="otl">${tl.map(e => `<div class="otle k-${e.k}"><i></i><div><b>${esc(e.txt)}</b><span>${when(e)}</span></div></div>`).join('')}</div></div>
@@ -1903,8 +1988,14 @@ function payRestModal(o) {
     const amt = oDue(o); if (amt <= 0) { closeModal(); return 'keep'; }
     o.payments.push({ id: uid(), amt, date: dt, method: UI.apMethod || o.method || 'other' }); o.dueDate = '';
     logH('pay', `${oName(o)} paid the rest ${money(amt)} on ${fmtDate(dt)} (${(PAY[UI.apMethod] || PAY.other).n}) · fully paid`, 'order', o.id);
-    save(); closeModal(); render(true); toast(`✓ Fully paid · ${fmtDate(dt)}`); return 'keep';
+    save(); closeModal(); render(true); toast(`✓ Fully paid · ${fmtDate(dt)}`); setTimeout(() => proofAsk(o), 350); return 'keep';
   });
+}
+/* a payment without a screenshot: ask for one (or skip) */
+function proofAsk(o) {
+  if (!o || (o.proofs || []).length) return;
+  openModal(`<h3>📸 No payment proof</h3><p class="muted" style="line-height:1.5">Add a screenshot of the payment so you can check it later.</p>
+    <div class="two" style="margin-top:16px"><button class="btn sec" data-act="closeModal">Skip</button><button class="btn" data-act="proofAdd" data-id="${o.id}">${ic('img', 's')} Add photo</button></div>`, true);
 }
 function addPayModal(o) {
   const due = oDue(o);
@@ -1922,13 +2013,29 @@ function addPayModal(o) {
     o.payments.push({ id: uid(), amt, date: pdt, method: UI.apMethod || o.method || 'other' });
     logH('pay', `${oName(o)} paid ${money(amt)} on ${fmtDate(pdt)} (${(PAY[UI.apMethod || o.method] || PAY.other).n})${oDue(o) <= 0 ? ' · fully paid' : ` · ${money(oDue(o))} left`}`, 'order', o.id);
     if (oDue(o) <= 0) o.dueDate = '';
-    save(); closeModal(); render(true); toast(oDue(o) <= 0 ? '✓ Fully paid!' : `✓ ${money(amt)} added · ${money(oDue(o))} left`); return 'keep';
+    save(); closeModal(); render(true); toast(oDue(o) <= 0 ? '✓ Fully paid!' : `✓ ${money(amt)} added · ${money(oDue(o))} left`); setTimeout(() => proofAsk(o), 350); return 'keep';
   });
   UI.apMethod = o.method || 'paypal';
 }
 function receiptText(s) { const o = orderOf(s); return o ? orderMsg(o) : ''; }
+/* photos of the accounts in an order */
+const orderAcctPhotos = o => linesOf(o).map(s => s.accountId && acctById(s.accountId)).filter(a => a && (a.photos || []).length).flatMap(a => a.photos);
+/* share text together with photos (falls back to text only) */
+async function shareWithPhotos(text, photos) {
+  photos = (photos || []).slice(0, 10);
+  if (!photos.length) return shareText(text);
+  if (isAndroid) {
+    if (typeof Android.shareImages === 'function') { try { Android.copy(text); } catch (e) { } Android.shareImages(text, JSON.stringify(photos)); toast('Text copied too - paste it if the app drops it'); return; }
+    return shareText(text);
+  }
+  try {
+    const files = photos.map((u, i) => dataUrlFile(u, `photo-${i + 1}.jpg`));
+    if (navigator.canShare && navigator.share && navigator.canShare({ files })) { try { await navigator.clipboard.writeText(text); } catch (e) { } await navigator.share({ files, text }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  shareText(text);
+}
 function adText(a) {
-  return `🔥 ACCOUNT FOR SALE 🔥\n\n${a.hp !== '' ? `❤️ HP: ${a.hp}\n` : ''}${a.attack !== '' ? `⚔️ Attack: ${a.attack}\n` : ''}${a.skin ? '✨ Skin account\n' : ''}${a.price !== '' && a.price != null ? `\n💰 Price: ${money(a.price)}\n` : ''}📩 DM to buy - ${D.settings.storeName}`;
+  return `🔥 ACCOUNT FOR SALE 🔥\n\n${hasV(a.lvl) ? `⭐ Level: ${a.lvl}\n` : ''}${a.hp !== '' ? `❤️ HP: ${a.hp}\n` : ''}${a.attack !== '' ? `⚔️ Attack: ${a.attack}\n` : ''}${a.skin ? '✨ Skin account\n' : ''}${a.price !== '' && a.price != null ? `\n💰 Price: ${money(a.price)}\n` : ''}📩 DM to buy - ${D.settings.storeName}`;
 }
 /* replacement record view */
 VIEWS.sale = p => {
@@ -1987,7 +2094,7 @@ window.repSearch = v => {
   const q = v.trim().toLowerCase(), el = $('#repList'); if (!el) return;
   const arr = stockList().filter(a => !q || a.email.toLowerCase().includes(q)).slice(0, 8);
   const sel = UI.rep && UI.rep.newId;
-  let h = arr.map(a => `<div class="rpk ${sel === a.id ? 'on' : ''}" data-act="repPick" data-id="${a.id}"><span class="rad"></span><div class="mid"><b>${a.skin ? '✨ ' : ''}${esc(a.email)}</b><span><span class="hpv">HP ${a.hp === '' ? '–' : a.hp}</span> <span class="atv">ATK ${a.attack === '' ? '–' : a.attack}</span></span></div><b class="pr">${a.price !== '' && a.price != null ? money(a.price) : ''}</b></div>`).join('');
+  let h = arr.map(a => `<div class="rpk ${sel === a.id ? 'on' : ''}" data-act="repPick" data-id="${a.id}"><span class="rad"></span><div class="mid"><b>${a.skin ? '✨ ' : ''}${esc(a.email)}</b><span>${hasV(a.lvl) ? `<span class="lvv">Lv ${a.lvl}</span> ` : ''}<span class="hpv">HP ${a.hp === '' ? '–' : a.hp}</span> <span class="atv">ATK ${a.attack === '' ? '–' : a.attack}</span></span></div><b class="pr">${a.price !== '' && a.price != null ? money(a.price) : ''}</b></div>`).join('');
   if (looksEmail(v) && !acctByEmail(v)) h = `<div class="row" style="margin:8px 0 0" data-act="repNew"><div class="av">${ic('plus')}</div><div class="mid"><div class="t">Use new email</div><div class="s">${esc(v.trim())}</div></div></div>` + h;
   if (!h) h = q ? '<div class="hint">No match in stock. Type the full new email.</div>' : '<div class="hint">No accounts in stock — type the new email.</div>';
   el.innerHTML = h;
@@ -1996,7 +2103,7 @@ function setRepPick(html) { $('#repPick').innerHTML = html ? `<div class="res r-
 function saveReplace(id) {
   const a = acctById(id), s = a && saleOfAcct(a); if (!a || !s) return;
   let n = UI.rep.newId ? acctById(UI.rep.newId) : null;
-  if (!n && UI.rep.newEmail) { if (acctByEmail(UI.rep.newEmail)) return toast('This email is already in your store'); n = { id: uid(), email: UI.rep.newEmail, password: '', hp: a.hp, attack: a.attack, skin: a.skin, price: '', note: '', status: 'available', createdAt: nowIso() }; D.accounts.push(n); }
+  if (!n && UI.rep.newEmail) { if (acctByEmail(UI.rep.newEmail)) return toast('This email is already in your store'); n = { id: uid(), email: UI.rep.newEmail, password: '', lvl: hasV(a.lvl) ? a.lvl : '', hp: a.hp, attack: a.attack, skin: a.skin, price: '', note: '', status: 'available', createdAt: nowIso() }; D.accounts.push(n); }
   if (!n) return toast('Choose the new account');
   if (n.status !== 'available') return toast('This account is not in stock');
   a.status = 'replaced'; a.replacedBy = n.id; a.replaceReason = UI.rep.reason; a.replacedAt = nowIso();
@@ -2020,7 +2127,7 @@ const daysAgo = d => { if (!d) return ''; const n = Math.round((new Date(today()
 function custRow(c, x) {
   x = x || custAgg()[c.id] || { n: 0, total: 0, unpaid: 0, last: '' };
   const sub = `${c.username ? '@' + c.username.replace(/^@/, '') + ' · ' : ''}${plural(x.n, 'order')}${x.last ? ' · ' + shortDate(x.last) : ''}`;
-  return `<div class="row" data-act="go" data-v="cust" data-id="${c.id}">${custAv(c, 'm')}<div class="mid"><div class="t">${esc(c.name)} ${vipB(c)}</div><div class="s">${esc(sub)}</div></div><div class="rt"><div class="amt">${money(x.spent || 0)}</div>${x.unpaid ? `<span class="badge b-unpaid">${money(x.unpaid)} due</span>` : ''}</div></div>`;
+  return `<div class="row" data-act="go" data-v="cust" data-id="${c.id}" data-lpc="${c.id}">${custAv(c, 'm')}<div class="mid"><div class="t">${esc(c.name)} ${vipB(c)}</div><div class="s">${esc(sub)}</div></div><div class="rt"><div class="amt">${money(x.spent || 0)}</div>${x.unpaid ? `<span class="badge b-unpaid">${money(x.unpaid)} due</span>` : ''}</div></div>`;
 }
 VIEWS.customers = () => ({
   title: 'Customers',
@@ -2037,10 +2144,12 @@ window.drawCustList = () => {
     .filter(({ c, x }) => (!UI.custP || UI.custP === 'all' || (UI.custP === 'vip' ? isVip(c) : (c.platform || 'other') === UI.custP)) && (!q || custHit(c, q) || (c.note || '').toLowerCase().includes(q) || x.text.toLowerCase().includes(q)))
     .sort((a, b) => (b.x.last || '').localeCompare(a.x.last || '') || a.c.name.localeCompare(b.c.name));
   const el = $('#custList'); if (!el) return;
-  el.innerHTML = arr.length ? `<div class="muted sm" style="margin:0 2px 8px">${plural(arr.length, 'customer')}</div>` + arr.map(({ c, x }) => {
-    if (q && !custHit(c, q)) { const hit = D.sales.find(s => s.customerId === c.id && ((s.email || '') + ' ' + (s.type === 'item' ? itemLabel(s) : '')).toLowerCase().includes(q)); if (hit) return custRow(c, x).replace(/<div class="s">[^<]*<\/div>/, `<div class="s">Bought: ${esc(saleTitle(hit))}</div>`); }
-    return custRow(c, x);
-  }).join('') : emptyHtml(D.customers.length ? 'No customer found.' : 'No customers yet.<br>They are saved when you make a sale, or tap <b>+</b> above.');
+  UI.custShown = arr.map(({ c }) => c.id);
+  const P = UI.selC, pick = (h, c) => P ? h.replace('class="row" data-act="go" data-v="cust"', `class="row pick${P.has(c.id) ? ' on' : ''}" data-act="cSel" data-v="cust"`) : h;
+  el.innerHTML = arr.length ? `<div class="muted sm" style="margin:0 2px 8px">${plural(arr.length, 'customer')}${P ? '' : ' · hold one to select many'}</div>` + arr.map(({ c, x }) => {
+    if (q && !custHit(c, q)) { const hit = D.sales.find(s => s.customerId === c.id && ((s.email || '') + ' ' + (s.type === 'item' ? itemLabel(s) : '')).toLowerCase().includes(q)); if (hit) return pick(custRow(c, x).replace(/<div class="s">[^<]*<\/div>/, `<div class="s">Bought: ${esc(saleTitle(hit))}</div>`), c); }
+    return pick(custRow(c, x), c);
+  }).join('') + (P ? cSelBar() : '') : emptyHtml(D.customers.length ? 'No customer found.' : 'No customers yet.<br>They are saved when you make a sale, or tap <b>+</b> above.');
 };
 /* everything this customer owns, item totals per type */
 function custOwns(c) {
@@ -2141,10 +2250,10 @@ VIEWS.media = () => {
   const L = mediaList();
   return {
     title: 'Media',
-    html: `<div class="mkcard" data-act="stockPhoto"><span class="e">🖼️</span><div class="mid"><b>Make stock list photo</b><span>Your in-stock accounts with HP, Attack and price, ready to post on Snapchat, Instagram, Telegram or Discord. Emails are not shown.</span></div>${ic('right')}</div>
-    ${(() => { const pN = liveOrders().reduce((n, o) => n + (o.proofs || []).length, 0), cN = D.customers.reduce((n, c) => n + (c.photos || []).length, 0), mt = UI.mediaTab || 'stock';
-      return `<div class="segm small" style="margin:4px 0 12px">${[['stock', `Stock photos ${L.length}`], ['proofs', `Payment proofs ${pN}`], ['cust', `Customer photos ${cN}`]].map(([k, l]) => `<button class="${mt === k ? 'on' : ''}" data-act="mediaTab" data-k="${k}">${l}</button>`).join('')}</div>`; })()}
-    ${(UI.mediaTab || 'stock') === 'proofs' ? mediaProofsHtml() : (UI.mediaTab || 'stock') === 'cust' ? mediaCustHtml() : L.length ? `<div class="mgrid">${L.map(m => `<button class="mth" data-act="mediaOpen" data-n="${esc(m.name)}"><img data-src="${esc(m.name)}" alt=""><span>${new Date(m.time).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${m.gallery ? ' · 📱' : ''}</span></button>`).join('')}</div>` : emptyHtml('No photos yet.<br>Tap <b>Make stock list photo</b> above.')}`,
+    html: `<div class="mkcard" data-act="stockPhoto"><span class="e">🖼️</span><div class="mid"><b>Make stock list photo</b><span>Your in-stock accounts with Level, HP, Attack and price, ready to post on Snapchat, Instagram, Telegram or Discord. Emails are not shown.</span></div>${ic('right')}</div>
+    ${(() => { const pN = liveOrders().reduce((n, o) => n + (o.proofs || []).length, 0), cN = D.customers.reduce((n, c) => n + (c.photos || []).length + (c.photo ? 1 : 0), 0), aN = accts().reduce((n, a) => n + (a.photos || []).length, 0), mt = UI.mediaTab || 'accts';
+      return `<div class="chips" style="margin:4px 0 12px">${[['accts', 'Account photos', aN], ['cust', 'Customer photos', cN], ['proofs', 'Payment proofs', pN], ['stock', 'Stock lists', L.length]].map(([k, l, n]) => `<button class="chip ${mt === k ? 'on' : ''}" data-act="mediaTab" data-k="${k}">${l}<small>${n}</small></button>`).join('')}</div>`; })()}
+    ${(UI.mediaTab || 'accts') === 'accts' ? mediaAcctHtml() : UI.mediaTab === 'proofs' ? mediaProofsHtml() : UI.mediaTab === 'cust' ? mediaCustHtml() : L.length ? `<div class="mgrid">${L.map(m => `<button class="mth" data-act="mediaOpen" data-n="${esc(m.name)}"><img data-src="${esc(m.name)}" alt=""><span>${new Date(m.time).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${m.gallery ? ' · 📱' : ''}</span></button>`).join('')}</div>` : emptyHtml('No photos yet.<br>Tap <b>Make stock list photo</b> above.')}`,
     after: () => { $$('.mth img[data-src]').forEach(im => { im.src = mediaSrc(im.dataset.src); }); }
   };
 };
@@ -2153,8 +2262,12 @@ function mediaProofsHtml() {
   return os.length ? os.map(o => `<div class="prgrp"><div class="prh" data-act="go" data-v="order" data-id="${o.id}">${pIcon(oPlat(o))}<b>${esc(oName(o))}</b><span>${fmtDate(o.date)} · ${money(oTotal(o))}</span>${ic('right', 's')}</div><div class="photos">${o.proofs.map((ph, i) => `<img src="${ph}" data-act="viewProof" data-id="${o.id}" data-i="${i}">`).join('')}</div></div>`).join('') : emptyHtml('No payment proofs yet.<br>Add them when you make a sale.');
 }
 function mediaCustHtml() {
-  const cs = D.customers.filter(c => (c.photos || []).length);
-  return cs.length ? cs.map(c => `<div class="prgrp"><div class="prh" data-act="go" data-v="cust" data-id="${c.id}">${pIcon(c.platform || 'other')}<b>${esc(c.name)}</b><span>${plural(c.photos.length, 'photo')}</span>${ic('right', 's')}</div><div class="photos">${c.photos.map(p => `<img src="${p.src}" data-act="viewCPhoto" data-id="${c.id}" data-p="${p.id}">`).join('')}</div></div>`).join('') : emptyHtml('No customer photos yet.<br>Open a customer → Photos → Add photos.');
+  const cs = D.customers.filter(c => (c.photos || []).length || c.photo);
+  return cs.length ? cs.map(c => `<div class="prgrp"><div class="prh" data-act="go" data-v="cust" data-id="${c.id}">${pIcon(c.platform || 'other')}<b>${esc(c.name)}</b><span>${plural((c.photos || []).length + (c.photo ? 1 : 0), 'photo')}</span>${ic('right', 's')}</div><div class="photos">${c.photo ? `<img src="${c.photo}" data-act="viewCustPh" data-id="${c.id}">` : ''}${(c.photos || []).map(p => `<img src="${p.src}" data-act="viewCPhoto" data-id="${c.id}" data-p="${p.id}">`).join('')}</div></div>`).join('') : emptyHtml('No customer photos yet.<br>Open a customer → Photos → Add photos.');
+}
+function mediaAcctHtml() {
+  const as = accts().filter(a => (a.photos || []).length).sort((a, b) => (b.updatedAt || b.createdAt || '').localeCompare(a.updatedAt || a.createdAt || ''));
+  return as.length ? as.map(a => `<div class="prgrp"><div class="prh" data-act="go" data-v="acct" data-id="${a.id}"><span>${a.skin ? '✨' : '🎮'}</span><b style="word-break:break-all">${esc(a.email)}</b><span>${statusLabel(a.status)} · ${plural(a.photos.length, 'photo')}</span>${ic('right', 's')}</div><div class="photos">${a.photos.map((ph, i) => `<img src="${ph}" data-act="viewAPh" data-id="${a.id}" data-i="${i}">`).join('')}</div></div>`).join('') : emptyHtml('No account photos yet.<br>Add them when you add an account, on the account page or in an order.');
 }
 function stockPhotoModal() {
   UI.sp = UI.sp || { sec: 'all', cat: 'all', title: D.settings.storeName || 'Account Store', note: 'DM to buy' };
@@ -2201,8 +2314,10 @@ async function makeStockPhoto(arr, sp) {
       rr(60, y, W - 120, rowH, 30, a.skin ? '#241F3A' : '#202329');
       if (a.skin) { x.strokeStyle = '#B48CFF'; x.lineWidth = 3; x.beginPath(); x.roundRect(61.5, y + 1.5, W - 123, rowH - 3, 29); x.stroke(); }
       x.fillStyle = '#EEF1F5'; x.font = F(800, 40); x.fillText(`${a.skin ? '✨ ' : ''}Account ${i + 1}`, 100, y + 62);
-      x.font = F(700, 34); x.fillStyle = '#FF6B7F'; x.fillText(`HP ${a.hp === '' || a.hp == null ? '–' : a.hp}`, 100, y + 112);
-      x.fillStyle = '#5BA8FF'; x.fillText(`ATK ${a.attack === '' || a.attack == null ? '–' : a.attack}`, 300, y + 112);
+      x.font = F(700, 34); let sx = 100;
+      if (hasV(a.lvl)) { x.fillStyle = '#F5B942'; x.fillText(`LV ${a.lvl}`, sx, y + 112); sx += 170; }
+      x.fillStyle = '#FF6B7F'; x.fillText(`HP ${a.hp === '' || a.hp == null ? '–' : a.hp}`, sx, y + 112);
+      x.fillStyle = '#5BA8FF'; x.fillText(`ATK ${a.attack === '' || a.attack == null ? '–' : a.attack}`, sx + 200, y + 112);
       const pr = a.price !== '' && a.price != null ? money(a.price) : 'Ask';
       x.font = F(800, 54); x.fillStyle = '#EEF1F5'; x.textAlign = 'right'; x.fillText(pr, W - 100, y + 92); x.textAlign = 'left';
       y += rowH + gap;
@@ -2339,16 +2454,24 @@ function setItems() {
       <button class="btn sm sec full" style="margin:10px 0 4px" data-act="resetITypes">${ic('undo', 's')} Restore default items</button>
       <div class="addrow"><input id="newITe" class="emo" placeholder="🎁" maxlength="4"><input id="newITn" placeholder="Name (e.g. Diamonds)"><button class="btn sm" data-act="addIType">${ic('plus', 's')}</button></div></div>`; } },
     { k: 'warranty', g: 'Selling', e: '🛡', t: 'Warranty', sub: num(S.warrantyDays) ? plural(num(S.warrantyDays), 'day') : 'Off', kw: 'warranty replace ban days', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">🛡 Warranty for account sales</label><div class="hint" style="margin:0 0 8px">Days after a sale that you replace a banned account. You can change it on each sale too.</div><div class="wch big">${[0, 3, 7, 14, 30].map(n => `<button class="${num(S.warrantyDays) === n ? 'on' : ''}" data-act="defWarr" data-v="${n}">${n ? n + ' days' : 'None'}</button>`).join('')}</div></div>`; } },
-    { k: 'stock', g: 'Selling', e: '📦', t: 'Stock alert', sub: S.lowStock || S.lowSkin ? `Below ${S.lowStock} · skins below ${S.lowSkin}` : 'Off', kw: 'low stock alert warn', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">📦 Stock alert</label>
+    { k: 'stock', g: 'Selling', e: '📦', t: 'Stock alert', sub: [S.lowStock || S.lowSkin ? `Below ${S.lowStock} · skins below ${S.lowSkin}` : '', (S.stockRules || []).length ? plural(S.stockRules.length, 'more alert') : ''].filter(Boolean).join(' · ') || 'Off', kw: 'low stock alert warn', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">📦 Stock alert</label>
       <div class="setrow"><span>Warn when stock below</span><input type="number" inputmode="numeric" value="${S.lowStock}" onchange="D.settings.lowStock=Math.max(0,parseInt(this.value)||0);save();toast('Saved ✓')"></div>
       <div class="setrow"><span>✨ Skin accounts below</span><input type="number" inputmode="numeric" value="${S.lowSkin}" onchange="D.settings.lowSkin=Math.max(0,parseInt(this.value)||0);save();toast('Saved ✓')"></div>
-      <div class="hint">Set 0 to turn the alert off.</div></div>`; } },
+      <div class="hint">Set 0 to turn the alert off.</div></div>
+      <div class="card"><label class="lbl">📦 Alerts by Level, HP or Attack</label>
+      <div class="hint" style="margin:0 0 4px">Example: warn when fewer than 5 accounts with Level 50+ are in stock.</div>
+      ${(S.stockRules || []).map((r, i) => { const n = ruleCount(r), lo = n < r.min; return `<div class="salert"><div class="mid"><b>${esc(ruleName(r))}</b><span${lo ? ' style="color:var(--bad)"' : ''}>Warn below ${r.min} · ${n} in stock now${lo ? ' · low' : ''}</span></div><button class="cb" data-act="ruleEdit" data-i="${i}" aria-label="Edit">${ic('edit', 's')}</button><button class="cb" data-act="ruleDel" data-i="${i}" aria-label="Delete">${ic('trash', 's')}</button></div>`; }).join('')}
+      <button class="btn sec sm full" style="margin-top:10px" data-act="ruleEdit" data-i="-1">${ic('plus', 's')} Add alert</button></div>`; } },
     ...(r ? [{ k: 'notif', g: 'Notifications', e: '🔔', t: 'Reminders & summary', sub: [r.on ? 'Money 3 a day' : '', r.summary !== false ? 'night ' + hr(r.summaryHour || 22) : '', r.stock !== false ? 'low stock' : ''].filter(Boolean).join(' · ') || 'All off', kw: 'notification reminder summary night due money alert test', html: () => remCard() }] : []),
     ...(hasFolderApi() ? [{ k: 'folder', g: 'Safety', e: '📁', t: 'Phone folder backup', sub: fo.set ? (fo.error ? '⚠ Not saving — tap to fix' : `✓ Saved ${setTimeTxt(fo.last)}`) : 'Not set — tap to choose', warn: !fo.set || fo.error, kw: 'folder backup save restore uninstall', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `${hasFolderApi() ? `<div class="card"><label class="lbl">📁 Phone folder save</label>
       ${fo.set ? `<div class="lines"><div><span>Folder</span><span>${esc(fo.name || 'Selected')}</span></div><div><span>File</span><span>GameStore-data.json</span></div><div><span>Last saved</span><span>${fo.last ? new Date(fo.last).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '—'}</span></div></div>
         ${fo.error ? `<div class="alert bad" style="margin:10px 0 0"><span class="ae">⚠️</span><div><b>Could not save to this folder</b>Tap <b>Change folder</b> and pick the same folder again to give the app permission.</div></div>` : ''}
         <div class="two" style="margin-top:10px"><button class="btn sm sec" data-act="pickFolder">Change folder</button><button class="btn sm sec" data-act="restoreFolder">Restore from folder</button></div>`
       : `<div class="hint" style="margin:0 0 10px">Pick a folder on your phone (e.g. Documents). All data is saved there, so it is safe even if you uninstall the app.</div><button class="btn full" data-act="pickFolder">${ic('folder', 's')} Choose folder</button>`}</div>` : ''}`; } }] : []),
+    { k: 'adv', g: 'Advanced', e: '🧩', t: 'WhatsApp emails (LD Bot Studio)', sub: S.waOn ? 'On · shows on Home' : 'Off', kw: 'whatsapp emails ld bot studio pc link advanced option', html: () => `<div class="card"><label class="lbl">🧩 Advanced options</label>
+      <label class="tick" style="margin-top:4px;color:var(--txt)"><input type="checkbox" ${D.settings.waOn ? 'checked' : ''} onchange="D.settings.waOn=this.checked;save();toast(this.checked?'WhatsApp emails on ✓':'WhatsApp emails off');render(true)"> 📧 WhatsApp emails (LD Bot Studio)</label>
+      <div class="hint">Emails the PC bot collects, your email groups, and sending them to WhatsApp through the PC. When it is off it is hidden from Home. Your emails and groups are kept.</div>
+      ${D.settings.waOn ? `<button class="btn sec full sm" style="margin-top:10px" data-act="go" data-v="waemails">Open WhatsApp emails</button>` : ''}</div>` },
     { k: 'backup', g: 'Safety', e: '💾', t: 'Backup file', sub: `Last export: ${S.lastBackup ? fmtDate(S.lastBackup) : 'never'}`, kw: 'backup export import restore file auto', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">Backup file</label>
       <div class="hint" style="margin:0 0 12px">Last export: <b>${S.lastBackup ? fmtDate(S.lastBackup) : 'Never'}</b><br>Full backup: all data, payment proofs, customer photos, Media photos, theme and PIN.</div>
       <button class="btn full" style="margin-bottom:10px" data-act="sendBackup">${ic('share', 's')} Send to my other phone</button>
@@ -2372,7 +2495,7 @@ VIEWS.settings = () => {
     title: 'Settings',
     html: `<div class="srch">${ic('search')}<input id="setQ" placeholder="Search settings" value="${esc(UI.setQ || '')}" oninput="UI.setQ=this.value;drawSetList()" autocomplete="off"></div>
     <div id="setList"></div>
-    <div class="ver">Account Store v7.4</div>`,
+    <div class="ver">Account Store v${APP_VER}</div>`,
     after: drawSetList
   };
 };
@@ -2385,6 +2508,22 @@ window.drawSetList = () => {
   const groups = [...new Set(L.map(it => it.g))];
   el.innerHTML = groups.map(g => `<div class="grp">${g}</div><div class="grpc">${L.filter(it => it.g === g).map(row).join('')}</div>`).join('');
 };
+function ruleModal(i) {
+  const R = D.settings.stockRules, r = i >= 0 && R[i] ? R[i] : { skin: 'any', lv: 0, hp: 0, at: 0, min: 5 };
+  UI._rs = r.skin || 'any';
+  const box = (id, lbl, icon, cls, v, mx, full) => `<div class="numf ${full ? 'lvf' : ''}"><div class="nl ${cls}">${ic(icon, 's')} ${lbl} minimum</div><div class="nv"><input id="${id}" type="number" inputmode="numeric" min="0" max="${mx}" placeholder="Any" value="${v || ''}"></div></div>`;
+  formModal(i >= 0 ? 'Edit stock alert' : 'New stock alert', `<label class="lbl">Which accounts</label>
+    <div class="filt">${[['any', 'All'], ['skin', '✨ Skin'], ['normal', 'Normal']].map(([k, l]) => `<button class="chipb ${UI._rs === k ? 'on' : ''}" data-act="ruleSkin" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="nums" style="margin-top:12px">${box('r_lv', 'Level', 'lvl', 'lv', r.lv, LVMAX, true)}${box('r_hp', 'HP', 'heart', 'hp', r.hp, MAX)}${box('r_at', 'Attack', 'sword', 'at', r.at, MAX)}</div>
+    <div class="hint">Leave a box empty for any value.</div>
+    <label class="lbl" style="margin-top:12px">Warn when fewer than</label><input id="r_min" type="number" inputmode="numeric" min="1" value="${r.min || 5}">`, 'Save alert', () => {
+    const v = id => Math.max(0, parseInt($('#' + id).value, 10) || 0);
+    const nr = { skin: UI._rs, lv: Math.min(v('r_lv'), LVMAX), hp: Math.min(v('r_hp'), MAX), at: Math.min(v('r_at'), MAX), min: v('r_min') };
+    if (!nr.min) { toast('Warn when fewer than: enter 1 or more'); return false; }
+    if (i >= 0 && R[i]) R[i] = nr; else R.push(nr);
+    save(); closeModal(); render(true); toast('Alert saved ✓'); return 'keep';
+  });
+}
 VIEWS.setsub = p => {
   if (p.k === 'folder') refreshFolder();
   const it = setItems().find(x => x.k === p.k); if (!it) return notFound();
@@ -2492,9 +2631,31 @@ const A = {
   setCat: d => { UI.cat = d.c === 'all' || d.c === 'other' ? d.c : Number(d.c); render(true); },
   accSec: d => { UI.accSec = d.s; UI.cat = 'all'; if (NAV.tab !== 'accounts') setTab('accounts'); else render(true); },
   accF: d => { UI.accF = d.f; render(true); },
+  aSel: d => { const S = UI.selA; if (!S) return go('acct', { id: d.id }); S.has(d.id) ? S.delete(d.id) : S.add(d.id); drawAccList(); },
+  aSelAll: () => { (UI.accShown || []).forEach(id => UI.selA.add(id)); drawAccList(); },
+  aSelEnd: () => { UI.selA = null; drawAccList(); },
+  aSelCat: () => aSelCatSheet(),
+  aCatPick: d => { const i = $('#ac_price'); if (i) i.value = d.v; $$('[data-act="aCatPick"]').forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); },
+  aSelSkin: () => aSelSkinSheet(),
+  aSkinSet: d => { const L = aSelList(), on = d.v === '1'; L.forEach(a => { a.skin = on; a.updatedAt = nowIso(); }); logH('edit', `Made ${plural(L.length, 'account')} ${on ? 'Skin' : 'Normal'}`); save(); UI.selA = null; closeModal(); render(true); toast(`✓ ${plural(L.length, 'account')} → ${on ? '✨ Skin' : 'Normal'}`); },
+  aSelBin: () => { const L = aSelList(); if (!L.length) return toast('Select accounts first'); const sold = L.filter(a => a.status !== 'available').length;
+    confirmBox(`Move ${plural(L.length, 'account')} to the bin?`, `You can bring them back from the bin.${sold ? ` ${plural(sold, 'sold account')} keep their sales in your income.` : ''}`, 'Move to bin', () => {
+      const t = nowIso(); L.forEach(a => { a.deleted = true; a.deletedAt = t; }); logH('del', `Moved ${plural(L.length, 'account')} to bin`); save(); UI.selA = null; closeModal(); render(true);
+      toast(`🗑️ ${plural(L.length, 'account')} moved to bin`, { label: 'Undo', fn: () => { L.forEach(a => { a.deleted = false; delete a.deletedAt; }); save(); render(true); } }); return 'keep'; }, true); },
+  cSel: d => { const S = UI.selC; if (!S) return go('cust', { id: d.id }); S.has(d.id) ? S.delete(d.id) : S.add(d.id); drawCustList(); },
+  cSelAll: () => { (UI.custShown || []).forEach(id => UI.selC.add(id)); drawCustList(); },
+  cSelEnd: () => { UI.selC = null; drawCustList(); },
+  cSelDel: () => { const L = [...(UI.selC || [])].map(custById).filter(Boolean); if (!L.length) return toast('Select customers first');
+    confirmBox(`Delete ${plural(L.length, 'customer')}?`, `${L.slice(0, 5).map(c => '<b>' + esc(c.name) + '</b>').join(', ')}${L.length > 5 ? ' …' : ''} will be deleted. Their sales stay in your income.`, 'Delete', () => {
+      const ids = new Set(L.map(c => c.id)); D.customers = D.customers.filter(c => !ids.has(c.id)); logH('del', `Deleted ${plural(L.length, 'customer')}`); save(); UI.selC = null; closeModal(); render(true); toast(`Deleted ${plural(L.length, 'customer')}`); return 'keep'; }, true); },
+  stockGo: () => { const x = ruleLow()[0]; if (x) { UI.fLv = x.r.lv || 0; UI.fHp = x.r.hp || 0; UI.fAt = x.r.at || 0; UI.accSec = x.r.skin === 'skin' ? 'skin' : x.r.skin === 'normal' ? 'normal' : 'all'; UI.cat = 'all'; UI.accF = 'available'; } setTab('accounts'); },
+  ruleEdit: d => ruleModal(parseInt(d.i, 10)),
+  ruleSkin: d => { UI._rs = d.v; $$('.chipb[data-act="ruleSkin"]').forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); },
+  ruleDel: d => { const i = parseInt(d.i, 10), r = D.settings.stockRules[i]; if (!r) return; confirmBox('Delete this alert?', esc(ruleName(r)), 'Delete', () => { D.settings.stockRules.splice(i, 1); save(); render(true); toast('Alert deleted'); }, true); },
   clrF: d => { UI[d.k] = 0; render(true); },
   filterSheet: () => filterSheet(),
-  fPick: d => { UI['_' + d.k] = num(d.v); $$(`.chipb[data-k="${d.k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); },
+  fPick: d => { UI['_' + d.k] = num(d.v); $$(`.chipb[data-k="${d.k}"]`).forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); const i = $('#fc_' + d.k); if (i) i.value = ''; },
+  fEdit: () => { closeModal(); setTimeout(fEditSheet, 200); },
   custP: d => { UI.custP = d.k; drawCustList(); },
   itemF: d => { UI.itemF = d.k; render(true); },
   itypeSet: d => { UI.f.itemType = d.k; $$('.itypes button').forEach(b => b.classList.toggle('on', b.dataset.k === d.k)); $('#otherBox').classList.toggle('hidden', d.k !== 'other'); if (d.k === 'other') $('#f_item').focus(); },
@@ -2525,7 +2686,7 @@ const A = {
   delOrder: d => { const o = orderById(d.id); if (!o) return; confirmBox('Delete order?', `This removes ${plural(linesOf(o).length, 'item')}. Accounts go back <b>In stock</b>${oPaid(o) ? ` and ${money(oPaid(o))} of payments is removed from income` : ''}.`, 'Delete order', () => { logH('del', `Deleted order of ${oName(o)} · ${oTitle(o).replace('🛒 ', '')} · ${money(oTotal(o))}`, 'cust', o.customerId); deleteOrder(o); save(); closeModal(); toast('Order deleted'); back(); return 'keep'; }, true); },
   copyAcctMsg: d => { const a = acctById(d.id); if (a) copyMsg(acctMsg(a)); },
   copyOrderMsg: d => { const o = orderById(d.id); if (o) copyMsg(orderMsg(o)); },
-  shareOrder: d => { const o = orderById(d.id); if (o) shareText(orderMsg(o)); },
+  shareOrder: d => { const o = orderById(d.id); if (o) shareWithPhotos(orderMsg(o), orderAcctPhotos(o)); },
   cartFor: d => go('cart', { cust: d.id }),
   cartAddAcc: () => cartAccModal(),
   cartNewAcc: () => cartNewAccModal(),
@@ -2557,7 +2718,7 @@ const A = {
   dueModal: d => { $('#m_due').value = addDays(today(), Number(d.n)); },
   editSale: d => { const s = saleById(d.id); if (!s) return; const o = orderOf(s); if (o) go('cart', { id: o.id }); },
   shareReceipt: d => { const s = saleById(d.id); if (s) shareText(receiptText(s)); },
-  shareAd: d => { const a = acctById(d.id); if (a) shareText(adText(a)); },
+  shareAd: d => { const a = acctById(d.id); if (a) shareWithPhotos(adText(a), a.photos || []); },
   unsell: d => {
     const s = saleById(d.id); if (!s) return;
     const o = orderOf(s), isAcc = s.type !== 'item';
@@ -2572,7 +2733,7 @@ const A = {
   },
   repReason: d => { UI.rep.reason = d.r; $$('[data-act=repReason]').forEach(b => b.classList.toggle('on', b.dataset.r === d.r)); },
   repPick: d => { const a = acctById(d.id); if (!a) return; UI.rep.newId = a.id; UI.rep.newEmail = ''; setRepPick(''); repSearch(($('#repQ') || {}).value || ''); },
-  repNew: () => { const v = $('#repQ').value.trim(); UI.rep.newId = ''; UI.rep.newEmail = v; setRepPick(`<div class="re">${esc(v)}</div><div class="hint" style="margin-top:4px">Will be added as a new account (with the old account's HP/Attack).</div>`); },
+  repNew: () => { const v = $('#repQ').value.trim(); UI.rep.newId = ''; UI.rep.newEmail = v; setRepPick(`<div class="re">${esc(v)}</div><div class="hint" style="margin-top:4px">Will be added as a new account (with the old account's Level/HP/Attack).</div>`); },
   repClear: () => { UI.rep.newId = ''; UI.rep.newEmail = ''; setRepPick(''); },
   saveReplace: d => saveReplace(d.id),
   addFor: d => go('add', { cust: d.id }),
@@ -2621,8 +2782,13 @@ const A = {
   wipe: () => confirmBox('Delete ALL data?', 'All accounts, customers, sales and orders will be deleted. Only your settings stay.', 'Delete all', () => {
     const keep = D.settings; D = defaultData(); D.settings = keep; logH('del', 'Deleted ALL data'); save(); closeModal(); toast('All data deleted'); setTab('home'); return 'keep';
   }),
-  pk: d => pinKey(d.k)
+  pk: d => pinKey(d.k),
+  proofAdd: d => { closeModal(); pickImages('order:' + d.id, 4, 1280, false); },
+  proofAddCart: () => { closeModal(); pickImages('form', 4, 1280, false); const el = $('#proofs') || $('.addph'); if (el) el.scrollIntoView({ block: 'center' }); },
+  proofSkipSave: () => { closeModal(); UI.f.proofSkip = true; saveCart(); },
+  needOk: () => { closeModal(); const m = $('.miss'); if (m) { m.scrollIntoView({ block: 'center' }); const i = m.querySelector('input'); if (i) setTimeout(() => i.focus(), 300); } }
 };
+document.addEventListener('input', e => { const m = e.target && e.target.closest && e.target.closest('.miss'); if (m && e.target.value !== '') m.classList.remove('miss'); }, true);
 
 /* long press an account = delete menu */
 function lpMenu(id) {
@@ -2637,14 +2803,19 @@ function lpMenu(id) {
 (() => {
   let tm = null, sx = 0, sy = 0, fired = false, menuAt = 0, endAt = 0;
   const stop = () => { if (tm) { clearTimeout(tm); tm = null; } };
-  const open = id => { if (Date.now() - menuAt < 1000) return; menuAt = Date.now(); lpMenu(id); };
-  document.addEventListener('touchstart', e => { const el = e.target.closest('[data-lp]'); stop(); fired = false; if (!el || e.touches.length > 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; tm = setTimeout(() => { tm = null; fired = true; open(el.dataset.lp); }, 550); }, { passive: true });
+  const open = el => { if (Date.now() - menuAt < 1000) return; menuAt = Date.now();
+    if (el.dataset.lpg !== undefined) return waGroupLp(el.dataset.lpg);
+    if (el.dataset.lpc !== undefined) return el.closest('#custList') ? cSelStart(el.dataset.lpc) : null;
+    if (el.closest('#accList')) return aSelStart(el.dataset.lp);
+    lpMenu(el.dataset.lp); };
+  const LP = '[data-lp],[data-lpg],[data-lpc]';
+  document.addEventListener('touchstart', e => { const el = e.target.closest(LP); stop(); fired = false; if (!el || e.touches.length > 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; tm = setTimeout(() => { tm = null; fired = true; open(el); }, 550); }, { passive: true });
   document.addEventListener('touchmove', e => { if (tm && (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10)) stop(); }, { passive: true });
   const end = () => { stop(); if (fired) { endAt = Date.now(); fired = false; } };
   document.addEventListener('touchend', end, { passive: true }); document.addEventListener('touchcancel', end, { passive: true });
   /* the tap that ends a long press must not open the card or close the menu */
   window.addEventListener('click', e => { if (endAt && Date.now() - endAt < 400) { endAt = 0; e.preventDefault(); e.stopPropagation(); } }, true);
-  document.addEventListener('contextmenu', e => { const el = e.target.closest('[data-lp]'); if (!el) return; e.preventDefault(); stop(); fired = false; open(el.dataset.lp); });
+  document.addEventListener('contextmenu', e => { const el = e.target.closest(LP); if (!el) return; e.preventDefault(); stop(); fired = false; open(el); });
 })();
 
 /* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
@@ -2706,11 +2877,12 @@ async function waSync(quiet) {
     const d = await waApi('/emails', null, 20000);
     const before = new Set(waE().rows.map(r => r.e));
     const fresh = before.size ? (d.rows || []).filter(r => !before.has(r.e)).map(r => r.e) : (waE().fresh || []);
-    D.waEmails = { rows: d.rows || [], removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc, fresh };
+    const keep = waKeepMine(d.rows || []);
+    D.waEmails = { rows: keep, removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc, fresh: fresh.filter(e => !waHid().has(e)) };
     try { const n = await waApi('/names'); waL().names = (n.names || []).slice(0, 600); } catch (e) {}
     waL().synced = new Date().toISOString(); save();
     UI.wa.busy = ''; render(true);
-    if (!quiet) toast(`✓ ${d.rows.length} emails from ${d.pc}`);
+    if (!quiet) toast(`✓ ${keep.length} emails from ${d.pc}`);
   } catch (e) { UI.wa.busy = ''; render(true); toast('✖ ' + e.message); }
 }
 function waItems() {
@@ -2719,9 +2891,9 @@ function waItems() {
   if (t === 'Twice') return E.twice.map(r => ({ e: r.e, w: r.places, tag: 'twice', why: r.st }));
   let rows = E.rows;
   if (t !== 'All') { const s = new Set(waG()[t] || []); rows = rows.filter(r => s.has(r.e)); const known = new Set(rows.map(r => r.e)); (waG()[t] || []).forEach(e => { if (!known.has(e)) rows = rows.concat([{ e, s: 'group', w: 'only in this group', sent: '' }]); }); }
-  return rows.map(r => ({ e: r.e, w: r.s === 'bot' ? 'Bot · ' + (r.w || '').replace(/^history\.csv · /, '') : (r.w || '').replace(/^WhatsApp · /, ''), tag: r.sent ? 'sent' : 'new', sent: r.sent }));
+  return rows.map(r => ({ e: r.e, s: r.s, src: waSrcName(r), w: r.s === 'bot' ? 'Bot · ' + (r.w || '').replace(/^history\.csv · /, '') : (r.w || '').replace(/^WhatsApp · /, ''), tag: r.sent ? 'sent' : 'new', sent: r.sent }));
 }
-function waShown() { const q = UI.wa.q.trim().toLowerCase(); return waItems().filter(r => !q || r.e.includes(q) || String(r.w).toLowerCase().includes(q)); }
+function waShown() { const q = UI.wa.q.trim().toLowerCase(), k = UI.wa.src || 'all'; return waItems().filter(r => (k === 'all' || !r.s || waSrcKind(r.s) === k) && (!q || r.e.includes(q) || String(r.w).toLowerCase().includes(q))); }
 window.waDraw = () => {
   const el = $('#waList'); if (!el) return;
   const list = waShown(), sel = UI.wa.sel;
@@ -2732,34 +2904,107 @@ window.waDraw = () => {
   el.innerHTML = list.length ? list.slice(0, 800).map(r => `<div class="row wae ${sel.has(r.e) ? 'on' : ''} ${fresh.has(r.e) ? 'fresh' : ''}" data-act="waTog" data-e="${esc(r.e)}">
       <span class="wacb">${sel.has(r.e) ? '✓' : ''}</span><div class="mid"><div class="t" style="word-break:break-all">${esc(r.e)}</div><div class="s">${esc(r.w || '')}${r.why ? ' · ' + esc(r.why) : ''}</div></div>
       <span class="bd ${r.tag === 'new' ? 'bg' : r.tag === 'sent' ? 'ba' : 'bb'}">${r.tag === 'sent' ? 'sent' : r.tag}</span></div>`).join('') + (list.length > 800 ? `<div class="hint" style="text-align:center">Showing 800 · search to find others</div>` : '')
-    : emptyHtml(waE().rows.length ? 'Nothing here.' : (waCanLink() ? 'No emails yet.<br>Link your PC above, or <b>Import file</b>.' : 'No emails yet.<br>Tap <b>Import file</b> (exported from LD Bot Studio).'));
+    : emptyHtml((waG()[UI.wa.tab] ? 'No emails in this group yet.' : waE().rows.length ? 'Nothing here.' : 'No emails yet.') + (['Removed', 'Twice'].includes(UI.wa.tab) ? '' : `<br><button class="btn" style="margin-top:12px;width:auto;padding:11px 22px" data-act="waAdd">${ic('plus', 's')} Add emails</button>`));
 };
 VIEWS.waemails = () => {
+  if (!D.settings.waOn) return { title: 'WhatsApp emails', html: `<div class="card"><b>WhatsApp emails is off</b><p class="muted sm" style="line-height:1.5;margin:6px 0 12px">It is an advanced option for LD Bot Studio on your PC. Turn it on in Settings → Advanced.</p><button class="btn full" data-act="waTurnOn">Turn it on</button></div>` };
   const L = waL(), E = waE(), G = waG(), t = UI.wa.tab;
   const chips = [['All', E.rows.length], ...Object.keys(G).map(k => [k, G[k].length]), ...(E.twice.length ? [['Twice', E.twice.length]] : []), ['Removed', E.removed.length]];
   const ago = d => { if (!d) return 'not synced yet'; const m = Math.round((Date.now() - new Date(d).getTime()) / 60000); return m < 1 ? 'synced just now' : m < 60 ? `synced ${m} min ago` : `synced ${fmtDate(String(d).slice(0, 10))}`; };
   let link;
-  if (!waCanLink()) link = `<div class="card"><b>Link with LD Bot Studio</b><p class="muted sm" style="line-height:1.5;margin:6px 0 0">On iPhone open Safari and go to the address shown on the PC (LD Bot Studio → Phone link, for example http://192.168.1.5:8787). Or export the file on the PC and tap Import.</p></div>`;
+  if (!waCanLink()) link = `<div class="card"><b>Link with LD Bot Studio</b><p class="muted sm" style="line-height:1.5;margin:6px 0 10px">Type the <b>link code</b> shown on the PC (LD Bot Studio → Phone link). Safari opens the PC page and links by itself - then Share → Add to Home Screen. Same Wi-Fi as the PC.</p>
+      <input id="waCodeIn" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Link code, e.g. 6B0R-2MXQ-7KD" style="margin-bottom:10px"><button class="btn" style="width:100%" data-act="waCodeGo">Open the PC page</button>
+      <p class="muted xs" style="margin:8px 0 0">No Wi-Fi link? Export the file on the PC and tap the Import button at the top.</p></div>`;
   else if (L.token) link = `<div style="display:flex;align-items:center;gap:8px;margin:2px 2px 12px" class="sm"><span style="width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none"></span><span class="muted">${esc(L.pc || 'PC')} · ${ago(L.synced)}</span>
       <button class="link" style="margin-left:auto" data-act="waSync">Sync</button><button class="link muted" data-act="waUnlink">Unlink</button></div>`;
-  else link = `<div class="card"><b>Link your PC</b><p class="muted sm" style="line-height:1.5;margin:6px 0 10px">On the PC: LD Bot Studio → Phone link → turn it on. Use the same Wi-Fi as this phone, then type the PIN shown there.</p>
-      <input id="waPin" inputmode="numeric" placeholder="PIN (6 numbers)" style="margin-bottom:8px"><input id="waIp" type="text" inputmode="url" autocapitalize="off" placeholder="PC address (optional, found by itself)" style="margin-bottom:10px">
-      <button class="btn" style="width:100%" data-act="waLink">Find my PC and link</button></div>`;
+  else link = `<div class="card"><b>Link your PC</b><p class="muted sm" style="line-height:1.5;margin:6px 0 10px">On the PC: LD Bot Studio → Phone link → turn it on. Same Wi-Fi as this phone. Type the <b>link code</b> (or only the 6-number PIN).</p>
+      <input id="waPin" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Link code or PIN" style="margin-bottom:10px">
+      <button class="btn" style="width:100%" data-act="waLink">Link</button></div>`;
   const n = UI.wa.sel.size;
   return {
     title: 'WhatsApp emails',
-    actions: `<button class="tb" data-act="waImport" aria-label="Import file">${ic('up')}</button>`,
+    actions: `<button class="tb" data-act="waAdd" aria-label="Add emails">${ic('plus')}</button><button class="tb" data-act="waImport" aria-label="Import file">${ic('up')}</button>`,
     html: `${link}<div id="waBusy" class="alert warn hidden"></div>
-    <div class="chips" style="margin-top:0">${chips.map(([k, c]) => `<button class="chip ${t === k ? 'on' : ''}" data-act="waTab" data-k="${esc(k)}">${esc(k)}<small>${c}</small></button>`).join('')}<button class="chip" data-act="waNewGroup">+</button></div>
+    <div class="chips" style="margin-top:0">${chips.map(([k, c]) => `<button class="chip ${t === k ? 'on' : ''}" data-act="waTab" data-k="${esc(k)}"${G[k] ? ` data-lpg="${esc(k)}"` : ''}>${esc(k)}<small>${c}</small></button>`).join('')}<button class="chip" data-act="waNewGroup">+</button></div>
+    ${Object.keys(G).length ? `<div class="muted" style="font-size:11.5px;margin:-6px 2px 10px">Hold a group to rename or delete it.</div>` : ''}
+    ${['Removed', 'Twice'].includes(t) ? '' : (() => { const it = waItems(), c = k => k === 'all' ? it.length : it.filter(r => r.s && waSrcKind(r.s) === k).length, sk = UI.wa.src || 'all';
+      return `<div class="segm small" style="margin:0 0 10px">${[['all', 'All'], ['bot', 'Bot made'], ['chats', 'From chats'], ['phone', 'Added here']].map(([k, l]) => `<button class="${sk === k ? 'on' : ''}" data-act="waSrc" data-k="${k}">${l} ${c(k)}</button>`).join('')}</div>`; })()}
     <div class="srch">${ic('search')}<input placeholder="Search email or chat" value="${esc(UI.wa.q)}" oninput="UI.wa.q=this.value;waDraw()" autocapitalize="off" autocomplete="off"></div>
-    <div class="tools" style="margin:10px 2px;gap:14px"><span class="muted sm" id="waCount"></span><span style="margin-left:auto;display:flex;gap:14px" class="sm">
-      <button class="link" data-act="waAll">Select all</button>${n ? '<button class="link" data-act="waNone">Clear</button>' : ''}<button class="link" data-act="waCopy">Copy</button>${G[t] ? '<button class="link" data-act="waGroupMenu">Group</button>' : ''}</span></div>
+    <div class="tools" style="margin:10px 2px;gap:8px;flex-wrap:wrap"><span class="muted sm" id="waCount"></span><span style="margin-left:auto;display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end" class="sm">
+      <button class="link" data-act="waAll">Select all</button><button class="link" data-act="waByChat">By chat</button>${n ? '<button class="link" data-act="waNone">Clear</button>' : ''}<button class="link" data-act="waCopy">Copy</button>${n && t !== 'Removed' && t !== 'Twice' ? `<button class="link" style="color:var(--bad)" data-act="waDel">Delete</button>` : ''}${G[t] ? '<button class="link" data-act="waGroupMenu">Group</button>' : ''}</span></div>
     <div id="waList"></div>
     <div class="wabar"><button class="btn sec" data-act="waToGroup">Add to group</button><button class="btn" data-act="waSendOpen" id="waSendBtn">${waSendLabel(n)}</button></div>
     <input type="file" id="waFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="waImportFile(this)">`,
     after: waDraw
   };
 };
+/* add emails by hand: paste anything, only the emails are kept */
+const waFind = txt => [...new Set((String(txt || '').match(WA_EMAIL_RE) || []).map(x => x.toLowerCase()))];
+const WA_ONE_RE = new RegExp(WA_EMAIL_RE.source);
+/* emails added on this phone (by hand / from a file) stay when the PC list comes in */
+const waHid = () => new Set(D.waHidden || []);
+const waKeepMine = rows => { const pc = new Set(rows.map(r => r.e)), hid = waHid(); return rows.filter(r => !hid.has(r.e)).concat(waE().rows.filter(r => (r.s === 'phone' || r.s === 'file') && !pc.has(r.e))); };
+/* where an email came from: the bot, a WhatsApp chat / group, or added on this phone */
+const waSrcKind = s => s === 'bot' ? 'bot' : (s === 'phone' || s === 'file') ? 'phone' : s === 'group' ? 'group' : 'chats';
+const waSrcName = r => r.s === 'bot' ? 'Made by the bot' : r.s === 'phone' ? 'Added on this phone' : String(r.w || '').replace(/^WhatsApp · /, '').replace(/^Imported · /, 'File: ') || 'Unknown';
+/* PC link code: PC address + PIN in 11 letters (made by LD Bot Studio → Phone link) */
+const WA_B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function waCode(txt) {
+  let t = String(txt || '').toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  let port = WA_PORT; const m = t.match(/^(.*?)[.:](\d{2,5})$/); if (m) { t = m[1]; port = +m[2]; }
+  if (!/^[0-9A-Z]{11}$/.test(t)) return null;
+  let n = 0; for (const ch of t) { const v = WA_B32.indexOf(ch); if (v < 0) return null; n = n * 32 + v; }
+  const pin = n % 1048576, ip32 = Math.floor(n / 1048576); if (pin > 999999 || ip32 >= 4294967296) return null;
+  return { ip: [ip32 >>> 24 & 255, ip32 >>> 16 & 255, ip32 >>> 8 & 255, ip32 & 255].join('.'), pin: String(pin).padStart(6, '0'), port };
+}
+window.waAddCount = () => {
+  const t = ($('#waAddT') || {}).value || '', ems = waFind(t), have = new Set(waE().rows.map(r => r.e));
+  const other = t.split(/\n/).filter(l => l.trim() && !WA_ONE_RE.test(l)).length;
+  const old = ems.filter(e => have.has(e)).length, el = $('#waAddN'); if (!el) return;
+  el.innerHTML = ems.length ? `<b style="color:var(--ok)">${ems.length} email${ems.length === 1 ? '' : 's'}</b>${old ? ` · ${old} already in the list` : ''}${other ? ` · ${other} line${other === 1 ? '' : 's'} without an email left out` : ''}` : (t.trim() ? 'No email found yet' : '0 emails');
+};
+function waAddSheet() {
+  const t = UI.wa.tab; UI.wa.addTo = waG()[t] ? t : '';
+  const ks = Object.keys(waG());
+  formModal('Add emails', `<p class="muted sm" style="margin:0 0 10px;line-height:1.5">Paste or type them. Only the emails are kept - names, numbers and other words are left out.</p>
+    <label class="lbl">Put them in</label><div class="chips" style="flex-wrap:wrap;margin:0 0 10px">${[['', 'All only'], ...ks.map(k => [k, k])].map(([k, l]) => `<button class="chip ${UI.wa.addTo === k ? 'on' : ''}" data-act="waAddTo" data-k="${esc(k)}">${esc(l)}</button>`).join('')}</div>
+    <input id="waAddNG" placeholder="Or type a new group name" autocomplete="off" style="margin:0 0 12px" oninput="if(this.value.trim())$$('[data-act=waAddTo]').forEach(b=>b.classList.remove('on'))">
+    <textarea id="waAddT" rows="7" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="one@gmail.com&#10;two@gmail.com" oninput="waAddCount()"></textarea>
+    <div style="display:flex;align-items:center;margin-top:8px" class="sm"><span class="muted" id="waAddN">0 emails</span><button class="link" style="margin-left:auto" data-act="waPaste">Paste</button></div>`, 'Add emails', () => {
+    const ems = waFind($('#waAddT').value); if (!ems.length) { toast('No emails found - paste or type some'); return false; }
+    const ng = ($('#waAddNG').value || '').trim();
+    if (ng && ['All', 'Removed', 'Twice'].includes(ng)) { toast('Pick another group name'); return false; }
+    if (ng) { waG()[ng] = waG()[ng] || []; UI.wa.addTo = ng; }
+    const E = waE(), have = new Set(E.rows.map(r => r.e)), grp = UI.wa.addTo && waG()[UI.wa.addTo] ? UI.wa.addTo : ''; let added = 0;
+    if (D.waHidden) { const nw = new Set(ems); D.waHidden = D.waHidden.filter(e => !nw.has(e)); }
+    ems.forEach(e => { if (!have.has(e)) { E.rows.push({ e, s: 'phone', w: 'Added on this phone', f: today(), sent: '' }); added++; } });
+    if (grp) { const g = waG(); g[grp] = [...new Set([...(g[grp] || []), ...ems])]; UI.wa.tab = grp; }
+    UI.wa.src = 'all'; UI.wa.sel.clear();
+    save(); render(true); const t = grp;
+    toast(grp ? `✓ ${ems.length} email${ems.length === 1 ? '' : 's'} in ${t}` : `✓ ${added} added${ems.length - added ? ` · ${ems.length - added} ${ems.length - added === 1 ? 'was' : 'were'} already there` : ''}`);
+  });
+  setTimeout(() => { const a = $('#waAddT'); if (a) a.focus(); }, 250);
+}
+/* select all emails of whole chats / groups at once */
+function waByChatSheet() {
+  const it = waShown(), by = {};
+  it.forEach(r => { const k = r.src || 'Unknown'; (by[k] = by[k] || []).push(r.e); });
+  const ks = Object.keys(by).sort((a, b) => by[b].length - by[a].length), sel = UI.wa.sel;
+  if (!ks.length) return toast('No emails here');
+  UI.wa.byChat = by; UI.wa.byChatKeys = ks;
+  openModal(`<h3>Select by chat</h3><p class="muted sm" style="margin:0 0 4px">Tick a chat or group to select all its emails. Untick to leave them out.</p>
+    <div class="srcl">${ks.map((k, i) => { const n = by[k].length, on = by[k].filter(e => sel.has(e)).length; return `<label class="srcrow"><input type="checkbox" data-i="${i}" ${on === n ? 'checked' : ''} onchange="this.dataset.ch=1"><div class="mid"><b>${esc(k)}</b><span>${n} email${n === 1 ? '' : 's'}${on && on < n ? ` · ${on} selected` : ''}</span></div></label>`; }).join('')}</div>
+    <div class="two" style="margin-top:12px"><button class="btn sec" data-act="closeModal">Cancel</button><button class="btn" data-act="waByChatOk">Select</button></div>`);
+}
+/* hold a group chip */
+function waGroupLp(name) {
+  const g = waG(); if (!g[name]) return;
+  try { if (navigator.vibrate) navigator.vibrate(25); } catch (e) { }
+  UI.wa.lp = name;
+  openModal(`<h3>${esc(name)}</h3><div class="muted sm" style="margin-bottom:14px">${g[name].length} email${g[name].length === 1 ? '' : 's'} in this group</div>
+    <div style="display:grid;gap:8px"><button class="btn sec" data-act="waLpRename">Rename group</button>
+    <button class="btn bad" data-act="waLpDel">${ic('trash', 's')} Delete group</button><button class="btn sec" data-act="closeModal">Cancel</button></div>`);
+}
 const waSendLabel = n => waCanLink() ? (n ? `Send ${n} to WhatsApp` : 'Send to WhatsApp') : (n ? `Copy ${n} for the PC` : 'Copy for the PC');
 const waSel = () => UI.wa.sel.size ? [...UI.wa.sel] : (UI.wa.tab === 'Removed' ? [] : waShown().map(r => r.e));
 window.waImportFile = inp => {
@@ -2768,7 +3013,7 @@ window.waImportFile = inp => {
   r.onload = () => {
     const txt = String(r.result || ''); let d = null;
     try { d = JSON.parse(txt); } catch (e) {}
-    if (d && d.type === 'ldbot-emails') { D.waEmails = { rows: d.rows || [], removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc }; save(); render(true); return toast(`✓ ${D.waEmails.rows.length} emails imported`); }
+    if (d && d.type === 'ldbot-emails') { D.waEmails = { rows: waKeepMine(d.rows || []), removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc }; save(); render(true); return toast(`✓ ${D.waEmails.rows.length} emails imported`); }
     const ems = [...new Set((txt.match(WA_EMAIL_RE) || []).map(x => x.toLowerCase()))];
     if (!ems.length) return toast('No emails in that file');
     const E = waE(), have = new Set(E.rows.map(x => x.e));
@@ -2777,17 +3022,20 @@ window.waImportFile = inp => {
   };
   r.readAsText(f); inp.value = '';
 };
+window.waNames = () => { const q = (($('#waGrp') || {}).value || '').trim().toLowerCase(), el = $('#waNameList'); if (!el) return;
+  const L = (waL().names || []).filter(n => !q || n.toLowerCase().includes(q)).slice(0, 40);
+  el.innerHTML = L.length ? L.map(n => `<button data-act="waPickName" data-n="${esc(n)}">${esc(n)}</button>`).join('') : `<span class="muted xs">${(waL().names || []).length ? 'No group with that name' : 'Tap Sync to load your WhatsApp groups'}</span>`; };
 function waSendSheet() {
-  const ems = waSel(), names = (waL().names || []);
+  const ems = waSel();
   const last = waL().lastGroup || '';
   openModal(`<h3>Send ${ems.length} emails to WhatsApp</h3><p class="muted sm">The bot on your PC sends them, one message per email.</p>
-    <label class="lbl">WhatsApp group</label><input id="waGrp" list="waNames" value="${esc(last)}" placeholder="Start typing the group name"><datalist id="waNames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <label class="lbl">WhatsApp group</label><input id="waGrp" value="${esc(last)}" placeholder="Search or tap a group below" oninput="waNames()" autocomplete="off"><div class="namel" id="waNameList"></div>
     <label class="lbl" style="margin-top:10px">Seconds between messages</label><input id="waDelay" value="${esc(waL().delay || '1-2')}">
     <label style="display:flex;gap:8px;align-items:center;margin-top:12px" class="sm"><input type="checkbox" id="waSkip" checked style="width:auto"> Skip emails already in that group</label>
     <div class="prog" style="height:8px;background:var(--input);border-radius:6px;margin-top:14px;overflow:hidden"><i id="waPi" style="display:block;height:100%;width:0;background:var(--grad)"></i></div>
     <div class="muted sm" id="waPm" style="margin-top:6px">${ems.length > 100 ? 'More than 100: the PC may ask you to allow it.' : ''}</div>
     <div class="two" style="margin-top:14px"><button class="btn sec" data-act="waStop">Stop</button><button class="btn" id="waGo" data-act="waSend">Send</button></div>`);
-  UI.wa.sending = ems;
+  UI.wa.sending = ems; waNames();
 }
 async function waPoll() {
   const id = UI.wa.job; if (!id) return;
@@ -2802,17 +3050,37 @@ async function waPoll() {
 }
 Object.assign(A, {
   waTab: d => { UI.wa.tab = d.k; UI.wa.sel.clear(); render(); },
-  waTog: (d, el) => { const s = UI.wa.sel, on = !s.has(d.e); on ? s.add(d.e) : s.delete(d.e); if (el) { el.classList.toggle('on', on); const c = el.querySelector('.wacb'); if (c) c.textContent = on ? '✓' : ''; } const n = $('#waCount'); if (n) n.textContent = n.textContent.replace(/\d+ selected/, s.size + ' selected'); const b = $('#waSendBtn'); if (b) b.textContent = waSendLabel(s.size); },
+  waTog: (d, el) => { const s = UI.wa.sel, on = !s.has(d.e); on ? s.add(d.e) : s.delete(d.e); if (el) { el.classList.toggle('on', on); const c = el.querySelector('.wacb'); if (c) c.textContent = on ? '✓' : ''; } const n = $('#waCount'); if (n) n.textContent = n.textContent.replace(/\d+ selected/, s.size + ' selected'); const b = $('#waSendBtn'); if (b) b.textContent = waSendLabel(s.size); if (s.size <= 1) render(true); },
   waAll: () => { waShown().forEach(r => UI.wa.sel.add(r.e)); render(true); },
   waNone: () => { UI.wa.sel.clear(); render(true); },
   waSync: () => waSync(),
   waImport: () => { const f = $('#waFile'); if (f) f.click(); },
+  waAdd: () => waAddSheet(),
+  waTurnOn: () => { D.settings.waOn = true; save(); render(); toast('WhatsApp emails on ✓'); },
+  waSrc: d => { UI.wa.src = d.k; UI.wa.sel.clear(); render(true); },
+  waAddTo: d => { UI.wa.addTo = d.k; $$('[data-act="waAddTo"]').forEach(b => b.classList.toggle('on', b.dataset.k === d.k)); },
+  waByChat: () => waByChatSheet(),
+  waByChatOk: () => { const by = UI.wa.byChat || {}, ks = UI.wa.byChatKeys || [], sel = UI.wa.sel; let n = 0;
+    $$('#modal input[data-i]').forEach(cb => { if (!cb.dataset.ch) return; const ems = by[ks[+cb.dataset.i]] || []; ems.forEach(e => cb.checked ? sel.add(e) : sel.delete(e)); n++; });
+    closeModal(); render(true); if (n) toast(`${sel.size} selected`); },
+  waDel: () => { const ems = [...UI.wa.sel]; if (!ems.length) return toast('Select emails first'); const t = UI.wa.tab, g = waG();
+    if (g[t]) return confirmBox(`Remove ${ems.length} from ${esc(t)}?`, 'They are taken out of this group only. They stay in All.', 'Remove', () => { const S = new Set(ems); g[t] = g[t].filter(e => !S.has(e)); UI.wa.sel.clear(); save(); closeModal(); render(true); toast(`Removed ${ems.length} from ${t}`); return 'keep'; }, true);
+    confirmBox(`Delete ${ems.length} email${ems.length === 1 ? '' : 's'}?`, 'They are deleted from this phone and from your groups. A sync with the PC does not bring them back.', 'Delete', () => {
+      const S = new Set(ems), E = waE(); E.rows = E.rows.filter(r => !S.has(r.e)); E.fresh = (E.fresh || []).filter(e => !S.has(e));
+      Object.keys(g).forEach(k => { g[k] = g[k].filter(e => !S.has(e)); }); D.waHidden = [...new Set([...(D.waHidden || []), ...ems])].slice(-20000);
+      UI.wa.sel.clear(); save(); closeModal(); render(true); toast(`Deleted ${ems.length} email${ems.length === 1 ? '' : 's'}`); return 'keep'; }, true); },
+  waPickName: d => { const i = $('#waGrp'); if (i) i.value = d.n; $$('#waNameList button').forEach(b => b.classList.toggle('on', b.dataset.n === d.n)); },
+  waCodeGo: () => { const c = waCode(($('#waCodeIn') || {}).value); if (!c) return toast('Type the 11-letter link code from the PC'); location.href = `http://${c.ip}:${c.port}/#pin=${c.pin}`; },
+  waPaste: async () => { const t = await readClip(); if (!t) return toast('Clipboard is empty'); const a = $('#waAddT'); if (!a) return; a.value = (a.value.trim() ? a.value.trim() + '\n' : '') + t; waAddCount(); },
+  waLpRename: () => { const o = UI.wa.lp; formModal('Rename group', `<input id="waGn4" value="${esc(o)}">`, 'Save', () => { const n = ($('#waGn4').value || '').trim(); if (!n || n === o) return; if (['All', 'Removed', 'Twice'].includes(n) || waG()[n]) { toast('That name is used - pick another'); return false; } const g = waG(); g[n] = g[o]; delete g[o]; if (UI.wa.tab === o) UI.wa.tab = n; save(); render(); }); },
+  waLpDel: () => { const n = UI.wa.lp, c = (waG()[n] || []).length; confirmBox('Delete this group?', `"${esc(n)}" is deleted. Its ${c} email${c === 1 ? '' : 's'} stay in All.`, 'Delete group', () => { delete waG()[n]; if (UI.wa.tab === n) UI.wa.tab = 'All'; UI.wa.sel.clear(); save(); render(); toast('Group deleted'); }, true); },
   waCopy: () => { const e = waSel(); if (!e.length) return toast('Nothing to copy'); copyText(e.join('\n')); },
   waUnlink: () => confirmBox('Unlink the PC?', 'The emails stay on this phone. You can link again with the PIN.', 'Unlink', () => { D.waLink = {}; save(); render(); }),
   waLink: async () => {
-    const pin = ($('#waPin') || {}).value || '', ip = (($('#waIp') || {}).value || '').trim();
-    if (!/^\d{6}$/.test(pin.replace(/\s/g, ''))) return toast('Type the 6-number PIN from the PC');
-    const L = waL(); L.port = WA_PORT;
+    const raw = ($('#waPin') || {}).value || '', code = waCode(raw);
+    let pin = code ? code.pin : raw.replace(/\s/g, ''), ip = code ? code.ip : (($('#waIp') || {}).value || '').trim();
+    if (!/^\d{6}$/.test(pin)) return toast('Type the link code (or the 6-number PIN) from the PC');
+    const L = waL(); L.port = code ? code.port : WA_PORT;
     let found = null;
     if (ip) { try { const j = await waFetch(ip, '/ping', null, 3000); if (j.app === 'LDBotStudio') found = { ip, j }; } catch (e) {} }
     if (!found) { toast('Looking for the PC on this Wi-Fi...'); found = await waScan(null, m => { UI.wa.busy = m; waDraw(); }); UI.wa.busy = ''; }
