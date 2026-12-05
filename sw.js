@@ -1,5 +1,5 @@
 /* Account Store offline cache. Your data is NOT here (it lives in the phone's IndexedDB). */
-const CACHE = 'accountstore-v7.7';
+const CACHE = 'accountstore-v7.8';
 const FILES = ['./', 'index.html', 'manifest.json', 'fonts/DMSans.ttf',
   'icons/app-180.png', 'icons/app-192.png', 'icons/app-512.png', 'icons/app-mask-512.png',
   'icons/snapchat.png', 'icons/instagram.png', 'icons/discord.png', 'icons/telegram.png'];

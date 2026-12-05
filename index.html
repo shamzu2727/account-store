@@ -822,7 +822,7 @@ function migrate() {
   if (D.settings && Array.isArray(D.settings.cats) && !Array.isArray(D.settings.skinCats)) D.settings.skinCats = D.settings.cats.slice();
   ['accounts', 'customers', 'sales', 'orders', 'log'].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
   ['customers', 'sales', 'orders'].forEach(k => D[k].forEach(x => { if (x.platform === 'facebook') x.platform = 'other'; }));
-  if (D.settings) { D.settings.platIcons = {}; if (!D.settings.storeName || /^my game store$/i.test(D.settings.storeName.trim())) D.settings.storeName = 'Account Store'; if (!['dark', 'light', 'ocean', 'purple', 'emerald', 'gold', 'ice'].includes(D.settings.theme)) D.settings.theme = 'dark'; }
+  if (D.settings) { D.settings.platIcons = {}; if (!D.settings.storeName || /^my game store$/i.test(D.settings.storeName.trim())) D.settings.storeName = 'Account Store'; if (!THEMES.some(x => x[0] === D.settings.theme)) D.settings.theme = 'dark'; }
   D.settings = Object.assign(d.settings, D.settings || {});
   if (!Array.isArray(D.settings.cats)) D.settings.cats = d.settings.cats;
   if (!Array.isArray(D.settings.skinCats)) D.settings.skinCats = D.settings.cats.slice();
@@ -1327,6 +1327,7 @@ VIEWS.acct = p => {
       ${o ? `<div class="lines"><div><span>Payment</span><span>${payChip(o.method)}</span></div><div><span>Status</span><span>${payStatusHtml(o)}</span></div>${linesOf(o).length > 1 ? `<div><span>Order</span><span>🛒 ${plural(linesOf(o).length, 'item')} · ${money(oTotal(o))}</span></div>` : ''}</div>
       ${o.proofs.length ? `<div class="photos" style="margin-top:8px">${o.proofs.map((ph, i) => `<img src="${ph}" data-act="viewProof" data-id="${o.id}" data-i="${i}">`).join('')}</div>` : ''}
       <div class="two" style="margin-top:12px">${oDue(o) > 0 ? `<button class="btn sm ok" data-act="addPay" data-id="${o.id}">${ic('plus', 's')} Add payment</button>` : ''}<button class="btn sm sec" data-act="go" data-v="order" data-id="${o.id}">Order details</button></div>` : ''}</div>` : ''}
+    ${(a.photos || []).length || !a.deleted ? `<div class="card"><label class="lbl">📸 Account photos</label><div class="photos">${(a.photos || []).map((ph, i) => `<img src="${ph}" data-act="viewAPh" data-id="${a.id}" data-i="${i}">`).join('')}${!a.deleted && (a.photos || []).length < 6 ? `<button class="addph" data-act="pickImg" data-t="acct:${a.id}">${ic('img')}Add</button>` : ''}</div></div>` : ''}
     ${a.note ? `<div class="card"><label class="lbl">📝 Special note</label><div class="sel" style="white-space:pre-wrap;line-height:1.5">${esc(a.note)}</div></div>` : ''}
     ${a.deleted ? '' : `<div class="btns">
       ${a.status === 'available' ? `<button class="btn pri span2" data-act="sellAcct" data-id="${a.id}">${ic('tag', 's')} Sell this account</button>` : ''}
@@ -1374,6 +1375,12 @@ function drawProofs() {
   el.innerHTML = UI.f.proofs.map((p, i) => `<div class="ph"><img src="${p}" data-act="viewFormProof" data-i="${i}"><button class="ph-x" data-act="rmProof" data-i="${i}">×</button></div>`).join('') +
     (UI.f.proofs.length < 4 ? `<button class="addph" data-act="pickImg" data-t="form">${ic('img')}Add</button>` : '');
 }
+function drawAPhotos() {
+  const el = $('#aphotos'); if (!el || !UI.f) return;
+  const L = UI.f.aPhotos || (UI.f.aPhotos = []);
+  el.innerHTML = L.map((p, i) => `<div class="ph"><img src="${p}" data-act="viewFormAPh" data-i="${i}"><button class="ph-x" data-act="rmAPhoto" data-i="${i}">×</button></div>`).join('') +
+    (L.length < 6 ? `<button class="addph" data-act="pickImg" data-t="acctForm">${ic('img')}Add</button>` : '');
+}
 function numField(k, label, icon, cls, val) {
   return `<div class="numf"><div class="nl ${cls}">${ic(icon, 's')} ${label}</div><div class="nv"><input id="f_${k}" type="number" inputmode="numeric" min="0" max="${MAX}" placeholder="0" value="${val === '' || val == null ? '' : clamp(val)}" oninput="statIn('${k}',this.value)" onblur="statFix('${k}')"><small>/ ${MAX}</small></div></div>`;
 }
@@ -1399,7 +1406,7 @@ VIEWS.add = p => {
   const pc = p.cust ? custById(p.cust) : null;
   UI.f = { id: a ? a.id : '', editSold: !!s, skin: a ? a.skin : null, platform: pc ? pc.platform || '' : '', customerId: pc ? pc.id : '', name: pc ? pc.name : '',
     payment: '', payMode: 'full', part: '', dueDate: '', proofs: [], price: s ? s.price : (a && a.price !== '' && a.price != null ? a.price : ''), date: today(),
-    noteOpen: !!(a && a.note), replaceSale: s && s.type === 'replace' };
+    noteOpen: !!(a && a.note), replaceSale: s && s.type === 'replace', aPhotos: a && Array.isArray(a.photos) ? a.photos.slice() : [] };
   const F = UI.f, open = !!a;
   const soldInfo = s ? `<div class="step"><div class="sh2">${s.type === 'replace' ? 'Replacement' : 'Sold to'}</div>
       <div class="row" style="margin:0;background:var(--input)" data-act="go" data-v="${o ? 'order' : 'cust'}" data-id="${o ? o.id : s.customerId}">${pIcon(custPlat(s), 'm')}<div class="mid"><div class="t">${esc(custName(s))}</div><div class="s">${fmtDate(s.date)}${o ? ' · ' + (oDue(o) > 0 ? money(oDue(o)) + ' due' : 'Paid') : ''}</div></div>${ic('right', 's')}</div>
@@ -1420,13 +1427,15 @@ VIEWS.add = p => {
       <div class="step pstep"><div class="sh2">Price</div>
         ${F.replaceSale ? '<div class="muted sm">This account was given free as a replacement.</div>' : priceBlock(F)}</div>
       ${s ? soldInfo : `<div class="step" id="stCust"><div class="sh2">Sell it now?<span class="opt">Optional · leave the name empty to keep it in stock</span></div>${custBlock(F)}<div id="payWrap" style="margin-top:14px">${payBlock(F)}</div></div>`}
+      <div class="step"><div class="sh2">📸 Account photos<span class="opt">Optional · up to 6 · kept with this account</span></div>
+        <div class="photos" id="aphotos"></div></div>
       <div class="step"><div class="sh2">Special note<span class="opt">Optional</span></div>
         <div id="noteBox" class="${F.noteOpen ? '' : 'hidden'}"><textarea id="f_note" rows="3" placeholder="A note only for this account...">${esc(a ? a.note : '')}</textarea></div>
         <button class="btn sec sm full ${F.noteOpen ? 'hidden' : ''}" id="noteBtn" data-act="openNote">${ic('note', 's')} Add special note</button></div>
       <button class="btn pri full big" data-act="saveAdd">${ic('check')} ${a ? 'Save changes' : 'Save account'}</button>
       ${!a ? `<button class="link" style="display:block;margin:16px auto 0" data-act="go" data-v="cart">🛒 Selling an account and items together? Use New sale</button>` : ''}
     </div></div>`,
-    after: () => { drawProofs(); const e = $('#f_email').value; if (e) emailIn(e, true); }
+    after: () => { drawProofs(); drawAPhotos(); const e = $('#f_email').value; if (e) emailIn(e, true); }
   };
 };
 window.emailIn = (v, initial) => {
@@ -1483,6 +1492,18 @@ function gotImages(imgs, fail, extra) {
   const t = UI.pickT || ''; UI.pickT = '';
   if (fail) toast(`⚠ ${plural(fail, 'image')} could not be loaded (format not supported)`);
   if (!imgs.length) return;
+  if (t === 'acctForm') {
+    if (!UI.f) return; const L = UI.f.aPhotos || (UI.f.aPhotos = []);
+    const room = 6 - L.length; L.push(...imgs.slice(0, Math.max(0, room)));
+    if (imgs.length > room || extra) toast('Max 6 photos per account');
+    drawAPhotos(); return;
+  }
+  if (t.startsWith('acct:')) {
+    const a = acctById(t.slice(5)); if (!a) return; a.photos = Array.isArray(a.photos) ? a.photos : [];
+    const room = 6 - a.photos.length; a.photos.push(...imgs.slice(0, Math.max(0, room)));
+    logH('edit', `Added ${plural(Math.min(imgs.length, Math.max(0, room)), 'photo')} to ${a.email}`, 'acct', a.id);
+    save(); render(true); toast(imgs.length > room || extra ? 'Max 6 photos per account' : 'Photo saved ✓'); return;
+  }
   if (t === 'form') {
     if (!UI.f || !UI.f.proofs) return;
     const room = 4 - UI.f.proofs.length; UI.f.proofs.push(...imgs.slice(0, Math.max(0, room)));
@@ -1529,6 +1550,8 @@ function saveAdd() {
   a.skin = !!F.skin;
   a.note = $('#f_note') ? $('#f_note').value.trim() : (a.note || '');
   if (!F.replaceSale) a.price = priceV === '' ? '' : num(priceV);
+  a.photos = (F.aPhotos || []).slice(0, 6);
+  if (!F.editSold && !P.name && F.proofs && F.proofs.length) a.photos = [...a.photos, ...F.proofs].slice(0, 6);
   a.updatedAt = nowIso();
   if (F.editSold) {
     const s = saleOfAcct(a); if (s) { s.email = a.email; if (!F.replaceSale) s.price = num(priceV); const so = orderOf(s); if (so && F.proofs && F.proofs.length) so.proofs = [...so.proofs, ...F.proofs].slice(0, 4); }
@@ -2035,15 +2058,16 @@ VIEWS.cust = p => {
   };
 };
 /* every photo that belongs to a customer: their own photos + payment proofs of their orders */
-const custPhotoCount = (c, os) => (c.photo ? 1 : 0) + (c.photos || []).length + os.reduce((n, o) => n + (o.proofs || []).length, 0);
+const custPhotoCount = (c, os) => (c.photo ? 1 : 0) + (c.photos || []).length + os.reduce((n, o) => n + (o.proofs || []).length, 0) + D.sales.filter(s => s.customerId === c.id && s.accountId).reduce((n, s) => { const a = acctById(s.accountId); return n + (a && a.photos ? a.photos.length : 0); }, 0);
 function custPhotosHtml(c, os) {
   const pr = os.filter(o => (o.proofs || []).length);
   const own = c.photos || [];
   return `<button class="btn full sec" style="margin-bottom:12px" data-act="pickImg" data-t="custPh:${c.id}">${ic('img', 's')} Add photos to ${esc(c.name)}</button>
     ${c.photo ? `<div class="sh"><h3>Profile photo</h3></div><div class="photos"><img src="${c.photo}" data-act="viewCustPh" data-id="${c.id}"></div>` : ''}
     ${own.length ? `<div class="sh"><h3>Photos</h3><span class="muted sm">${own.length}</span></div><div class="photos">${own.map(p => `<img src="${p.src}" data-act="viewCPhoto" data-id="${c.id}" data-p="${p.id}">`).join('')}</div>` : ''}
+    ${(() => { const acs = D.sales.filter(s => s.customerId === c.id && s.accountId).map(s => acctById(s.accountId)).filter(a => a && (a.photos || []).length); return acs.length ? `<div class="sh"><h3>Account photos</h3><span class="muted sm">${acs.reduce((n, a) => n + a.photos.length, 0)}</span></div>${acs.map(a => `<div class="prgrp"><div class="prh" data-act="go" data-v="acct" data-id="${a.id}"><b style="font-size:13px">${esc(a.email)}</b>${ic('right', 's')}</div><div class="photos">${a.photos.map((ph, i) => `<img src="${ph}" data-act="viewAPh" data-id="${a.id}" data-i="${i}">`).join('')}</div></div>`).join('')}` : ''; })()}
     ${pr.length ? `<div class="sh"><h3>Payment proofs</h3><span class="muted sm">${pr.reduce((n, o) => n + o.proofs.length, 0)}</span></div>${pr.map(o => `<div class="prgrp"><div class="xs muted" style="margin:0 0 6px">${fmtDate(o.date)} · ${money(oTotal(o))} · ${esc(oTitle(o).replace('🛒 ', ''))}</div><div class="photos">${o.proofs.map((ph, i) => `<img src="${ph}" data-act="viewProof" data-id="${o.id}" data-i="${i}">`).join('')}</div></div>`).join('')}` : ''}
-    ${!c.photo && !own.length && !pr.length ? emptyHtml('No photos yet.<br>Payment proofs you add to a sale show here too.') : ''}`;
+    ${!custPhotoCount(c, os) ? emptyHtml('No photos yet.<br>Payment proofs you add to a sale show here too.') : ''}`;
 }
 /* create / edit customer profile */
 function custModal(c) {
@@ -2440,6 +2464,10 @@ const A = {
   pickCust: d => { const c = custById(d.id); if (!c) return; $('#f_name').value = c.name; UI.f.name = c.name; UI.f.customerId = c.id; $('#nameSugg').classList.add('hidden'); if (c.platform) A.platSet({ k: c.platform }); },
   openNote: () => { $('#noteBox').classList.remove('hidden'); $('#noteBtn').classList.add('hidden'); $('#f_note').focus(); },
   rmProof: d => { UI.f.proofs.splice(+d.i, 1); drawProofs(); },
+  rmAPhoto: d => { UI.f.aPhotos.splice(+d.i, 1); drawAPhotos(); },
+  viewFormAPh: d => openModal(`<img class="full" src="${UI.f.aPhotos[+d.i]}"><button class="btn sec full" style="margin-top:12px" data-act="closeModal">Close</button>`),
+  viewAPh: d => { const a = acctById(d.id), p = a && (a.photos || [])[+d.i]; if (!p) return; openModal(`<img class="full" src="${p}"><div class="two" style="margin-top:12px"><button class="btn bad" data-act="delAPh" data-id="${a.id}" data-i="${d.i}">${ic('trash', 's')} Delete</button><button class="btn sec" data-act="closeModal">Close</button></div>`); },
+  delAPh: d => { const a = acctById(d.id); if (!a) return; confirmBox('Delete this photo?', 'It is removed from this account.', 'Delete', () => { a.photos.splice(+d.i, 1); a.updatedAt = nowIso(); save(); closeModal(); render(true); toast('Deleted'); }, true); },
   viewFormProof: d => openModal(`<img class="full" src="${UI.f.proofs[+d.i]}"><button class="btn sec full" style="margin-top:12px" data-act="closeModal">Close</button>`),
   viewProof: d => { const o = orderById(d.id); if (!o) return; openModal(`<img class="full" src="${o.proofs[+d.i]}"><div class="two" style="margin-top:12px"><button class="btn bad" data-act="delProof" data-id="${o.id}" data-i="${d.i}">${ic('trash', 's')} Remove</button><button class="btn sec" data-act="closeModal">Close</button></div>${cur().v !== 'order' ? `<button class="btn sec full sm" style="margin-top:10px" data-act="go" data-v="order" data-id="${o.id}">Open order</button>` : ''}`); },
   delProof: d => { const o = orderById(d.id); if (!o) return; o.proofs.splice(+d.i, 1); save(); closeModal(); render(true); toast('Removed'); },
