@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Account Store">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="store-manifest.json">
 <link rel="apple-touch-icon" href="icons/app-180.png">
 <link rel="icon" type="image/png" href="icons/app-192.png">
 <style>
@@ -1034,14 +1034,15 @@ function orderMsg(o) {
 function copyMsg(t) { try { if (isAndroid) Android.copy(String(t)); else navigator.clipboard.writeText(String(t)).catch(() => {}); toast('📋 Copied! paste it in Snapchat / Discord'); } catch (e) { toast('Copy failed'); } }
 
 /* ================= bridge ================= */
-function copyText(t) { try { if (isAndroid) Android.copy(String(t)); else navigator.clipboard.writeText(String(t)).catch(() => {}); toast('Copied ✓'); } catch (e) { toast('Copy failed'); } }
+function copyOld(t) { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px'; document.body.appendChild(ta); ta.focus(); ta.setSelectionRange(0, t.length); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); return ok; }
+function copyText(t) { t = String(t); try { if (isAndroid) { Android.copy(t); return toast('Copied ✓'); } if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(() => toast('Copied ✓'), () => toast(copyOld(t) ? 'Copied ✓' : 'Copy failed')); return; } toast(copyOld(t) ? 'Copied ✓' : 'Copy failed'); } catch (e) { toast('Copy failed'); } }   /* iPhone web app over http: no navigator.clipboard */
 async function readClip() {
   try { if (isAndroid && typeof Android.paste === 'function') return Android.paste() || ''; if (navigator.clipboard && navigator.clipboard.readText) return await navigator.clipboard.readText(); } catch (e) {}
   return '';
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '8.4';
+const APP_VER = '1.0';
 const CHANGES = [
   ['8.4', ['Sync with PC: the same data on Android and iPhone (Settings → Advanced). The PC keeps the last 15 copies as a backup']],
   ['8.3', ['Accounts: hold one to select many - set the price ($100 / $140 ...), Skin or Normal, or move them to the bin', 'Customers: hold one to select many and delete them', 'An account needs Level, HP, Attack and price before it is saved (a message shows what is missing)', 'A payment without a screenshot asks you to add one (or skip)', 'Orders show the account photos (add more there) and Share sends them with the order', 'Media: Account photos and Customer photos are shown', 'Filter: type your own number, and edit the filter buttons', 'Sort: Price high to low / low to high', 'WhatsApp emails: Bot made / From chats / Added here, Select by chat, Delete, + Add emails (only emails are kept), hold a group to rename or delete it, WhatsApp group list when sending', 'WhatsApp emails is now in Settings → Advanced (off at first)', 'Link the PC with one code (iPhone too)', 'Taps on rows work on iPhone']],
@@ -1070,6 +1071,7 @@ function checkWhatsNew() {
   const hasData = accts().length || D.customers.length || D.sales.length;
   D.settings.seenVer = APP_VER; save();
   if (!hasData && !seen) return;
+  if (!CHANGES.some(([v]) => verNum(v) > verNum(seen || '0'))) return;   /* nothing newer than what he saw: no empty popup */
   setTimeout(() => openModal(`<div style="text-align:center;font-size:40px;line-height:1">🎉</div><h2 style="text-align:center;margin:8px 0 2px">Updated to v${APP_VER}</h2><div class="muted sm" style="text-align:center;margin-bottom:12px">Here is what's new</div>${whatsNewHtml(seen || '7.7')}<button class="btn pri full" style="margin-top:14px" data-act="closeModal">Got it</button>`, true), 600);
 }
 const THEMES = [['dark', 'Dark', '#17191D', '#4C8DFF', '#2A2E35'], ['light', 'Light', '#F2F4F7', '#2563EB', '#FFFFFF'],
@@ -1217,7 +1219,7 @@ VIEWS.home = () => {
   let alerts = '';
   if (!isAndroid && isIOS && !isStandalone()) alerts += `<div class="alert warn" data-act="iosHow"><span class="ae">📲</span><div><b>Add to Home Screen</b>Tap Share ⬆ then "Add to Home Screen". Always open the app from that icon.</div><span class="go">${ic('right')}</span></div>`;
   if (!isAndroid && !isEmpty()) { const lb = D.settings.lastBackup, dd = lb ? Math.floor((Date.now() - new Date(lb).getTime()) / 864e5) : 999; if (dd >= 7) alerts += `<div class="alert warn" data-act="setOpen" data-k="backup"><span class="ae">💾</span><div><b>Time for a backup</b>${lb ? `Last backup ${plural(dd, 'day')} ago` : 'No backup yet'}. Tap to save a copy in Files.</div><span class="go">${ic('right')}</span></div>`; }
-  if (hasFolderApi() && !UI.folder.set) alerts += `<div class="folder" data-act="pickFolder"><span class="ae">📁</span><div><b>${isEmpty() ? 'Have old data?' : 'Save to a phone folder'}</b>${isEmpty() ? 'Pick the folder to restore your data' : 'Keeps your data safe even if you uninstall'}</div><span class="go" style="margin-left:auto">${ic('right')}</span></div>`;
+  if (hasFolderApi() && !UI.folder.set && !D.settings.folderHide) alerts += `<div class="folder" data-act="pickFolder"><span class="ae">📁</span><div><b>${isEmpty() ? 'Have old data?' : 'Save to a phone folder'}</b>${isEmpty() ? 'Pick the folder to restore your data' : 'Keeps your data safe even if you uninstall'}</div><button class="tb" style="margin-left:auto;width:34px;height:34px" aria-label="Hide" onclick="event.stopPropagation();D.settings.folderHide=true;save();render(true);toast('Hidden. Settings → Phone folder backup has it too')">✕</button></div>`;   /* 9.6: it can be closed */
   if (unp.length) { const late = unp.filter(o => o.dueDate && o.dueDate < t); if (late.length) alerts += `<div class="alert bad" data-act="tab" data-tab="unpaid"><span class="ae">⏰</span><div><b>${late.length} late payment${late.length === 1 ? '' : 's'}</b>${money(r2(late.reduce((x, o) => x + oDue(o), 0)))} should have been paid already</div><span class="go">${ic('right')}</span></div>`; }
   const low = [];
   if (accts().length && D.settings.lowStock && stock.length < D.settings.lowStock) low.push(`Only ${plural(stock.length, 'account')} in stock`);
@@ -1247,7 +1249,7 @@ VIEWS.home = () => {
       <button data-act="accSec" data-s="skin"><i>✨</i>Skins · ${skinStock.length}</button>
     </div>
     ${D.syncMeta && D.syncMeta.on ? syncBarHtml() : ''}
-    ${D.settings.waOn ? '' : '<!--'}<div class="alert" style="background:var(--card);border:1px solid var(--line)" data-act="go" data-v="waemails"><span class="ae">📧</span><div><b>WhatsApp Emails</b>${(D.waEmails && D.waEmails.rows ? D.waEmails.rows.length : 0)} emails from LD Bot Studio · groups · send</div><span class="go">${ic('right')}</span></div>${D.settings.waOn ? '' : '-->'}
+
     <div class="sh"><h3>Recent sales</h3>${recent.length ? '<button class="link" data-act="tab" data-tab="reports">Income</button>' : ''}</div>
     ${recent.length ? rec : emptyHtml('No sales yet.<br>Start with <b>🛒 New sale</b> or <b>Add account</b> above.')}`
   };
@@ -2978,7 +2980,7 @@ async function waSync(quiet) {
     const before = new Set(waE().rows.map(r => r.e));
     const fresh = before.size ? (d.rows || []).filter(r => !before.has(r.e)).map(r => r.e) : (waE().fresh || []);
     const keep = waKeepMine(d.rows || []);
-    D.waEmails = { rows: keep, removed: d.removed || [], twice: d.twice || [], time: d.time, pc: d.pc, fresh: fresh.filter(e => !waHid().has(e)) };
+    D.waEmails = { rows: keep, removed: (d.removed || []).filter(r => !waHid().has(r.e)), twice: (d.twice || []).filter(r => !waHid().has(r.e)), time: d.time, pc: d.pc, fresh: fresh.filter(e => !waHid().has(e)) };
     try { const n = await waApi('/names'); waL().names = (n.names || []).slice(0, 600); } catch (e) {}
     waL().synced = new Date().toISOString(); save();
     UI.wa.busy = ''; render(true);
@@ -3031,7 +3033,7 @@ VIEWS.waemails = () => {
       return `<div class="segm small" style="margin:0 0 10px">${[['all', 'All'], ['bot', 'Bot made'], ['chats', 'From chats'], ['phone', 'Added here']].map(([k, l]) => `<button class="${sk === k ? 'on' : ''}" data-act="waSrc" data-k="${k}">${l} ${c(k)}</button>`).join('')}</div>`; })()}
     <div class="srch">${ic('search')}<input placeholder="Search email or chat" value="${esc(UI.wa.q)}" oninput="UI.wa.q=this.value;waDraw()" autocapitalize="off" autocomplete="off"></div>
     <div class="tools" style="margin:10px 2px;gap:8px;flex-wrap:wrap"><span class="muted sm" id="waCount"></span><span style="margin-left:auto;display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:flex-end" class="sm">
-      <button class="link" data-act="waAll">Select all</button><button class="link" data-act="waByChat">By chat</button>${n ? '<button class="link" data-act="waNone">Clear</button>' : ''}<button class="link" data-act="waCopy">Copy</button>${n && t !== 'Removed' && t !== 'Twice' ? `<button class="link" style="color:var(--bad)" data-act="waDel">Delete</button>` : ''}${G[t] ? '<button class="link" data-act="waGroupMenu">Group</button>' : ''}</span></div>
+      <button class="link" data-act="waAll">Select all</button><button class="link" data-act="waByChat">By chat</button>${n ? '<button class="link" data-act="waNone">Clear</button>' : ''}<button class="link" data-act="waCopy">Copy</button>${n ? `<button class="link" style="color:var(--bad)" data-act="waDel">Delete</button>` : ''}${G[t] ? '<button class="link" data-act="waGroupMenu">✎ Edit / delete group</button>' : ''}</span></div>
     <div id="waList"></div>
     <div class="wabar"><button class="btn sec" data-act="waToGroup">Add to group</button><button class="btn" data-act="waSendOpen" id="waSendBtn">${waSendLabel(n)}</button></div>
     <input type="file" id="waFile" accept=".json,.txt,application/json,text/plain" style="display:none" onchange="waImportFile(this)">`,
@@ -3144,7 +3146,7 @@ async function waPoll() {
     const pm = $('#waPm'), pi = $('#waPi');
     if (pm) pm.textContent = j.msg || j.state;
     if (pi) pi.style.width = (j.todo ? Math.round(j.sent / j.todo * 100) : (j.state === 'done' ? 100 : 6)) + '%';
-    if (['done', 'error', 'stopped'].includes(j.state)) { UI.wa.job = null; const g = $('#waGo'); if (g) g.disabled = false; toast(j.state === 'done' ? '✓ ' + j.msg : '✖ ' + j.msg); waSync(true); return; }
+    if (['done', 'error', 'stopped'].includes(j.state)) { UI.wa.job = null; const g = $('#waGo'); if (g) { g.disabled = false; g.textContent = 'Send'; } toast(j.state === 'done' ? '✓ ' + j.msg : '✖ ' + j.msg); waSync(true); return; }
   } catch (e) { const pm = $('#waPm'); if (pm) pm.textContent = '✖ ' + e.message; }
   setTimeout(waPoll, 1500);
 }
@@ -3172,6 +3174,9 @@ Object.assign(A, {
     $$('#modal input[data-i]').forEach(cb => { if (!cb.dataset.ch) return; const ems = by[ks[+cb.dataset.i]] || []; ems.forEach(e => cb.checked ? sel.add(e) : sel.delete(e)); n++; });
     closeModal(); render(true); if (n) toast(`${sel.size} selected`); },
   waDel: () => { const ems = [...UI.wa.sel]; if (!ems.length) return toast('Select emails first'); const t = UI.wa.tab, g = waG();
+    if (t === 'Removed' || t === 'Twice') return confirmBox(`Delete ${ems.length} from ${t}?`, 'They are taken out of this list on this phone. A sync with the PC does not bring them back.', 'Delete', () => {   /* 9.6 */
+      const S = new Set(ems), E = waE(); E.removed = (E.removed || []).filter(r => !S.has(r.e)); E.twice = (E.twice || []).filter(r => !S.has(r.e));
+      D.waHidden = [...new Set([...(D.waHidden || []), ...ems])].slice(-20000); UI.wa.sel.clear(); save(); closeModal(); render(true); toast(`Deleted ${ems.length}`); return 'keep'; }, true);
     if (g[t]) return confirmBox(`Remove ${ems.length} from ${esc(t)}?`, 'They are taken out of this group only. They stay in All.', 'Remove', () => { const S = new Set(ems); g[t] = g[t].filter(e => !S.has(e)); UI.wa.sel.clear(); save(); closeModal(); render(true); toast(`Removed ${ems.length} from ${t}`); return 'keep'; }, true);
     confirmBox(`Delete ${ems.length} email${ems.length === 1 ? '' : 's'}?`, 'They are deleted from this phone and from your groups. A sync with the PC does not bring them back.', 'Delete', () => {
       const S = new Set(ems), E = waE(); E.rows = E.rows.filter(r => !S.has(r.e)); E.fresh = (E.fresh || []).filter(e => !S.has(e));
@@ -3227,7 +3232,7 @@ Object.assign(A, {
   waSend: async () => {
     const g = ($('#waGrp').value || '').trim(); if (!g) return toast('Type the WhatsApp group');
     const L = waL(); L.lastGroup = g; L.delay = $('#waDelay').value; save();
-    const b = $('#waGo'); if (b) b.disabled = true;
+    const b = $('#waGo'); if (b) { if (b.disabled) return; b.disabled = true; b.textContent = 'Sending...'; }
     $('#waPm').textContent = 'Asking the PC...';
     try { const j = await waApi('/send', { emails: UI.wa.sending || [], group: g, delay: L.delay, skip_have: $('#waSkip').checked }, 130000); UI.wa.job = j.id; waPoll(); }
     catch (e) { $('#waPm').textContent = '✖ ' + e.message; if (b) b.disabled = false; }
