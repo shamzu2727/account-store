@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Account Store</title>
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#0B0A14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Account Store">
@@ -17,20 +17,20 @@
 @font-face{font-family:'DM Sans';src:url(fonts/DMSans.ttf);font-weight:100 1000}
 
 /* ---------- THEMES (dark = default) ---------- */
-[data-theme=dark]{--font:'DM Sans',system-ui,sans-serif;--bg:#111214;--bgfx:none;
---tx:#ECEDEE;--mut:#8D9096;--card:#1A1B1E;--card2:#232429;--line:#2C2E33;--input:#1A1B1E;
---acc:#5B87E8;--acc2:#7FA2EE;--grad:#5B87E8;--onacc:#FFFFFF;--accbg:rgba(91,135,232,.14);
---hero:#1A1B1E;--hero2:#232429;--herotx:#ECEDEE;
---ok:#4DB57F;--okbg:rgba(77,181,127,.12);--bad:#E26A5F;--badbg:rgba(226,106,95,.12);--warn:#D6A444;--warnbg:rgba(214,164,68,.12);--blue:#6E9AEC;--bluebg:rgba(110,154,236,.12);--pur:#A693E2;--purbg:rgba(166,147,226,.12);
---chiptx:#ECEDEE;--price:#ECEDEE;--ringbg:#2C2E33;--c1:#E0796F;--c2:#6E9AEC;--c3:#D6A444;
---navbg:#151618;--navmut:#7E8187;--navon:#7FA2EE;--sh:none;--modal:#1A1B1E;--sb:#111214;--light:0;--elev:0 1px 0 rgba(0,0,0,.2);color-scheme:dark}
-[data-theme=light]{--font:'DM Sans',system-ui,sans-serif;--bg:#F4F5F6;--bgfx:none;
---tx:#17191C;--mut:#676C73;--card:#FFFFFF;--card2:#F0F1F3;--line:#E2E4E7;--input:#FFFFFF;
---acc:#2D5BCC;--acc2:#4470DA;--grad:#2D5BCC;--onacc:#FFFFFF;--accbg:#E9EEFA;
---hero:#FFFFFF;--hero2:#F0F1F3;--herotx:#17191C;
---ok:#1D8752;--okbg:#E6F3EB;--bad:#C23D33;--badbg:#FAEAE8;--warn:#9C6410;--warnbg:#F9F0DE;--blue:#2D5BCC;--bluebg:#E9EEFA;--pur:#6448BF;--purbg:#EEEAF8;
---chiptx:#17191C;--price:#17191C;--ringbg:#E2E4E7;--c1:#C23D33;--c2:#2D5BCC;--c3:#9C6410;
---navbg:#FFFFFF;--navmut:#6E737A;--navon:#2D5BCC;--sh:none;--modal:#FFFFFF;--sb:#F4F5F6;--light:1;--elev:0 1px 2px rgba(16,24,40,.04);color-scheme:light}
+[data-theme=dark]{--font:'DM Sans',system-ui,sans-serif;--bg:#17191D;--bgfx:none;
+--tx:#EEF1F5;--mut:#8C96A3;--card:#202329;--card2:#2A2E35;--line:#30353D;--input:#2A2E35;
+--acc:#4C8DFF;--acc2:#7AA9FF;--grad:#4C8DFF;--onacc:#FFFFFF;
+--hero:#1E2A78;--hero2:#3446C7;--herotx:#fff;
+--ok:#22C373;--okbg:rgba(34,195,115,.14);--bad:#FF6B7F;--badbg:rgba(255,107,127,.14);--warn:#FFB020;--warnbg:rgba(255,176,32,.13);--blue:#5BA8FF;--bluebg:rgba(91,168,255,.13);--pur:#B48CFF;--purbg:rgba(180,140,255,.14);
+--chiptx:#D5DAE1;--price:#EEF1F5;--ringbg:#2A2E35;--c1:#FF6B7F;--c2:#5BA8FF;
+--navbg:#202329;--navmut:#8C96A3;--navon:#4C8DFF;--sh:none;--modal:#202329;--sb:#17191D;--light:0;color-scheme:dark}
+[data-theme=light]{--font:'DM Sans',system-ui,sans-serif;--bg:#F2F4F7;--bgfx:none;
+--tx:#14202E;--mut:#6B7787;--card:#FFFFFF;--card2:#EEF1F5;--line:#E0E5EC;--input:#FFFFFF;
+--acc:#2563EB;--acc2:#3B82F6;--grad:#2563EB;--onacc:#fff;
+--hero:#1E2A78;--hero2:#3446C7;--herotx:#fff;
+--ok:#12A15A;--okbg:#DDF3E7;--bad:#D6364F;--badbg:#FDE3E7;--warn:#C77700;--warnbg:#FFF0D2;--blue:#2A6FD6;--bluebg:#E1ECFC;--pur:#8A4FD8;--purbg:#EFE5FD;
+--chiptx:#14202E;--price:#14202E;--ringbg:#E9EEF6;--c1:#D6364F;--c2:#2A6FD6;
+--navbg:#FFFFFF;--navmut:#6B7787;--navon:#2563EB;--sh:none;--modal:#FFFFFF;--sb:#F2F4F7;--light:1;color-scheme:light}
 
 [data-theme=ocean]{--font:'DM Sans',system-ui,sans-serif;--bg:#0D1626;--bgfx:none;--tx:#E8F0FA;--mut:#8798B0;--card:#16233A;--card2:#1F2F4A;--line:#283B5A;--input:#1F2F4A;
 --acc:#38BDF8;--acc2:#7DD3FC;--grad:#38BDF8;--onacc:#04131F;--hero:#0E4C7A;--hero2:#1670AE;--herotx:#fff;
@@ -698,211 +698,6 @@ img{-webkit-user-drag:none}
 #abLogo .szl{width:52px;height:52px}
 #updBar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:var(--acc);color:var(--onacc);border-radius:16px;padding:12px 14px;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
 #updBar span{margin-left:auto;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px}
-/* ================= v1.1 look: calm, flat, one accent ================= */
-html,body{font-size:15px;letter-spacing:0}
-body{-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
-#app{background:var(--bg)}
-svg.i{stroke-width:1.8}
-.ei{width:1em;height:1em;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block}
-.ei.sk,.ei.st{color:var(--warn)}.ei.g{color:var(--ok)}.ei.r{color:var(--bad)}.ei.b{color:var(--blue)}
-/* header */
-header{padding:calc(12px + env(safe-area-inset-top)) 16px 10px;min-height:60px;gap:12px}
-header h1{font-size:21px;font-weight:700;letter-spacing:-.015em}
-header .hello{font-size:12.5px;color:var(--mut);font-weight:500}
-header.sub h1{font-size:17px;font-weight:600}
-#hlogo .szl{width:36px;height:36px;border-radius:9px;box-shadow:none}
-.tb{width:40px;height:40px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--tx)}
-.tb.acc{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-#topActions{gap:8px}
-/* nav */
-nav#tabs{background:var(--navbg);border-top:1px solid var(--line);padding:6px 2px calc(8px + env(safe-area-inset-bottom))}
-nav#tabs button{font-size:11px;font-weight:500;gap:3px;color:var(--navmut)}
-nav#tabs button svg{width:22px;height:22px;stroke-width:1.7}
-nav#tabs button.on{color:var(--navon);font-weight:600}
-nav#tabs button.on svg{stroke-width:2}
-.nbdg{background:var(--bad);color:#fff;font-weight:700;top:-3px;min-width:16px;height:16px;font-size:10px;border-radius:8px}
-/* surfaces */
-.card,.lst,.grpc,.tspent,.prgrp,.dhero,.ihero,.step,.v2 .step,.step.v2,.split>div,.cstats>div,.nb,.ring,.mini>div,.isum button,.cat,.linkc{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--elev)}
-.row,.arow,.hrow,.brow{background:var(--card);border:1px solid var(--line);border-radius:12px}
-.lst{padding:0 14px}
-.lst>.row,.lst>.arow{border:0;border-bottom:1px solid var(--line);border-radius:0}
-.lst>.row:last-child,.lst>.arow:last-child{border-bottom:0}
-.row:active,.acard:active,.arow:active,.urow:active{filter:none;background:var(--card2)}
-.av,.tile,.sr .e,.hrow .he,.tl .td{border-radius:10px;background:var(--card2);color:var(--mut);font-size:18px}
-.tile.skin{background:var(--warnbg);color:var(--warn)}
-.tl .td{border:1px solid var(--line);background:var(--card)}
-.tl .td.pay{background:var(--okbg);color:var(--ok)}
-/* type */
-.t,.ar1 .em,.ur1 .t{font-weight:600}
-.amt,.ar1 .ap,.price{font-weight:600}
-.sh{margin:20px 0 10px}.sh h3{font-size:15px;font-weight:600}
-.day,.grp,.hday{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em;text-transform:uppercase;margin:16px 2px 8px}
-.lbl{font-size:12.5px;font-weight:600;color:var(--mut)}
-.link{font-weight:600}
-/* buttons */
-.btn{background:var(--acc);color:var(--onacc);border-radius:10px;padding:13px 14px;font-weight:600;font-size:15px}
-.btn.pri{box-shadow:none}
-.btn.sec{background:var(--card);border:1px solid var(--line);color:var(--tx)}
-.btn.bad{background:var(--badbg);color:var(--bad);border:0}
-.btn.ok{background:var(--okbg);color:var(--ok)}
-.btn.warn{background:var(--warnbg);color:var(--warn)}
-.btn.sm{padding:9px 12px;font-size:13.5px;border-radius:9px}
-.btn.big{padding:15px}
-.copybtn{background:var(--ok)!important;color:#fff}
-.mb{border-radius:8px;font-weight:600;background:var(--card);border-color:var(--line)}
-.mb.ok{background:var(--okbg);color:var(--ok)}
-.pbtn{background:var(--card2);color:var(--tx);border-radius:8px;font-weight:600}
-/* inputs */
-input,select,textarea{border-radius:10px;padding:12px 13px;font-size:15px;background:var(--input);border:1px solid var(--line)}
-input:focus,textarea:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
-.srch{background:var(--input);border:1px solid var(--line);border-radius:10px;padding:0 6px 0 12px}
-.srch:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
-.srch input{padding:12px 0;box-shadow:none!important}
-.srch svg.i{width:19px;height:19px;color:var(--mut)}
-.numf,.v2 .numf{border-radius:10px}
-/* chips and segments */
-.chips{gap:6px;margin:10px 0}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:500;color:var(--tx)}
-.chip small{opacity:1;color:var(--mut);margin-left:5px;font-weight:500}
-.chip.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
-.chip.on small{color:var(--acc)}
-.chip.f{background:var(--card2);border-color:transparent;color:var(--tx)}
-.chips .chip{border-radius:8px}
-.pchips button,.qchips button,.wch button{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:8px;font-weight:500;font-size:13px}
-.pchips button.on,.qchips button.on,.wch button.on{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
-.cat{border-radius:10px}.cat b{font-weight:700}
-.cat.on{background:var(--accbg);border-color:var(--acc);color:var(--acc)}.cat.on span{color:var(--acc)}
-.segm{background:var(--card2);border:0;border-radius:10px;padding:3px}
-.segm button{border-radius:8px;font-weight:500;color:var(--mut)}
-.segm button.on{background:var(--card);color:var(--tx);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.sum3 button{background:var(--card);border:1px solid var(--line);border-radius:10px;font-weight:500;color:var(--mut)}
-.sum3 button b{color:var(--tx);font-weight:700;font-size:21px}
-.sum3 .sk,.sum3 .nm{background:var(--card);color:var(--mut)}
-.sum3 button.on,.sum3 button:not(.sk):not(.nm).on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
-.sum3 .sk b .ei{font-size:15px}
-.yn button,.pays button,.chipb,.paidt button,.itypes button,.plat{border-width:1px;border-radius:10px}
-.yn button.on{border-color:var(--warn);background:var(--warnbg)}
-.yn button.on.no,.pays button.on,.filt .chipb.on,.itypes button.on,.plat.on{border-color:var(--acc);background:var(--accbg);box-shadow:none}
-.itypes button.on::after{content:"";top:7px;right:8px;width:4px;height:8px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.itypes button .e,.isum .e{font-size:22px;color:var(--mut)}
-.switch{background:var(--line)}.switch.on{background:var(--acc)}
-/* badges */
-.badge,.bd{border-radius:6px;font-size:11px;font-weight:600;padding:3px 7px;letter-spacing:0;text-transform:none}
-.b-skin,.b-vip{background:var(--warnbg)!important;color:var(--warn)!important}
-.tag{border-radius:5px;font-weight:600;background:var(--card2);color:var(--mut)}
-.wtag{border-radius:6px;font-weight:600}
-/* home money card */
-.bal,.hero,.ptotal{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px;box-shadow:var(--elev)}
-.bal::before,.hero::before,.ptotal::before{display:none}
-.bal{padding:16px}
-.bal .bl,.ptotal .pl,.hl{color:var(--mut);opacity:1;font-size:13px;font-weight:500}
-.bal .bv{font-size:32px;font-weight:700;letter-spacing:-.02em;margin:2px 0 14px}
-.bal .br{gap:0;border-top:1px solid var(--line);padding-top:12px}
-.bal .br div{background:none;border-radius:0;padding:0 10px;font-size:12px;color:var(--mut);border-left:1px solid var(--line)}
-.bal .br div:first-child{padding-left:0;border-left:0}
-.bal .br b{color:var(--tx);font-size:17px;font-weight:600}
-.bal .br .w b{color:var(--warn)}
-.ptotal .pv{font-weight:700}
-.spark i{background:var(--accbg)}
-/* quick actions */
-.qa2{gap:8px;margin:6px 0 4px}
-.qa2 button{color:var(--tx);font-weight:500;font-size:12px;gap:7px}
-.qa2 i{width:100%;height:52px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--tx);font-size:21px}
-.qa2 .p i{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
-.qa2 i svg.i{width:21px;height:21px}
-/* alerts */
-.alert,.folder,.mkcard,.wbox{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:12px;font-size:13px}
-.alert{border-left:3px solid var(--warn);padding:12px 13px}
-.alert b,.folder b,.mkcard b{color:var(--tx);font-weight:600;font-size:14px;margin-bottom:1px}
-.alert div,.folder div{color:var(--mut)}
-.alert .ae,.folder .ae,.mkcard .e{font-size:20px}
-.alert.warn{border-left-color:var(--warn)}.alert.warn .ae{color:var(--warn)}
-.alert.bad{border-left-color:var(--bad)}.alert.bad .ae{color:var(--bad)}
-.alert.ok{border-left-color:var(--ok)}.alert.ok .ae{color:var(--ok)}
-.alert .go{color:var(--mut)}
-.folder{border-left:3px solid var(--blue)}.folder .ae{color:var(--blue)}
-.wbox.on{border-left:3px solid var(--ok);background:var(--card);color:var(--tx)}.wbox.off{border-left:3px solid var(--bad);background:var(--card);color:var(--tx)}
-.done,.restbox,.utot,.rep,.about{border-radius:12px}
-.utot{background:var(--card);border:1px solid var(--line);color:var(--tx)}
-.utot .pv{color:var(--warn);font-weight:700}
-.res{border-radius:12px;background:var(--card)}
-/* accounts list */
-.arow{padding:12px 14px}
-.ar1 .ap{font-weight:600}
-.ar2 .lvv,.ar2 .hpv,.ar2 .atv,.rpk .hpv,.rpk .atv{font-weight:600}
-.ar1 .skm{color:var(--warn)}
-.arow.pick::before,.row.pick::before,.urow.pick::before{content:'';position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:6px;border:1.5px solid var(--mut);box-sizing:border-box}
-.arow.pick.on::before,.row.pick.on::before,.urow.pick.on::before{background:var(--acc);border-color:var(--acc)}
-.arow.pick.on::after,.row.pick.on::after,.urow.pick.on::after{content:'';position:absolute;left:21px;top:50%;margin-top:-7px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);font-size:0}
-.selbar{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 -6px 20px rgba(0,0,0,.18);padding:10px}
-.selbar .st{font-weight:600;font-size:14px}
-.selbar .bb3{grid-template-columns:1fr 1fr}
-.selbar .bb3 .btn,.selbar .btn{padding:11px 6px;font-size:13.5px;border-radius:9px}
-.lhead{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 8px;font-size:13px;color:var(--mut)}
-.lhead .link{padding:2px 0}
-/* orders list */
-.osumm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 12px}
-.osumm>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.osumm span{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
-.osumm b{display:block;font-size:22px;font-weight:700;margin:2px 0;letter-spacing:-.01em}
-.osumm b.w{color:var(--warn)}
-.osumm small{font-size:12px;color:var(--mut)}
-.urow{position:relative;cursor:pointer}
-.urow.pick{padding-left:44px}
-.urow.pick::before{left:2px}.urow.pick.on::after{left:9px}
-.ur1 .uamt{font-weight:700;font-size:16px}
-.ur1 .uamt.pd{color:var(--tx)}
-.s2{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--mut);flex-wrap:wrap}
-.ur2{padding-left:54px}
-.dlv{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:12px}
-.dlv>.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card2);color:var(--mut);flex:none}
-.dlv.on>.ic{background:var(--okbg);color:var(--ok)}
-.dlv .mid b{display:block;font-size:14px;font-weight:600}.dlv .mid span{font-size:12.5px;color:var(--mut)}
-/* bin */
-.binrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.binrow:last-child{border-bottom:0}
-.binrow .mid .t{font-size:14px}
-.binrow .s{white-space:normal}
-.binrow .acts{display:flex;gap:6px;flex:none}
-.binrow .ib{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0;color:var(--tx)}
-.binrow .ib.d{color:var(--bad)}
-.binset{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin-bottom:12px}
-.binset .mid b{display:block;font-size:14px;font-weight:600}.binset .mid span{font-size:12.5px;color:var(--mut)}
-/* reports */
-.bar{background:var(--acc);opacity:.28;border-radius:3px 3px 0 0}
-.barw.cur .bar{opacity:1;background:var(--acc)}
-[data-theme=light] .barw.cur .bar{background:var(--acc)}
-.bt i,.prog i{background:var(--acc)}
-.prog i{background:var(--ok)}
-.rfg{stroke-linecap:round}
-/* sheets, toast, lock */
-#modal{background:rgba(0,0,0,.45)}
-#modal .sheet{border-radius:16px 16px 0 0;border:0;padding:12px 18px 24px}
-#modal .sheet::before{content:"";display:block;width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 14px}
-#modal.center .sheet{border-radius:14px;border:1px solid var(--line);padding:20px 18px}
-#modal.center .sheet::before{display:none}
-#modal h3{font-size:17px;font-weight:600}
-@keyframes popin{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
-#toast{background:#232428;color:#F1F2F3;border:0;border-radius:10px;font-size:14px;padding:11px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-#toast button{color:#8FB0F2;font-weight:600}
-#toast .ei{color:#6FCB98}
-.keypad button{background:var(--card);border:1px solid var(--line);font-weight:500}
-.keypad button:active{background:var(--acc);color:#fff}
-.dots span.f{background:var(--tx);border-color:var(--tx)}
-#lock .i{color:var(--tx)}
-#updBar{border-radius:12px;font-weight:600}
-.thm{border-radius:12px;border-width:1px}.thm.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.wn b{color:var(--tx)}
-.otle i{background:var(--acc)}
-#ptr{border-radius:50%}
-.cnote{border-left:3px solid var(--acc);border-radius:10px}
-.ph-x{background:var(--tx);color:var(--bg)}
-input[type=range]::-webkit-slider-thumb{border-width:3px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-.ar2 span{white-space:nowrap}
-.alert.warn,.alert.bad,.alert.ok{background:var(--card)}
-select.mini{background:var(--card);border:1px solid var(--line);padding:8px 10px;border-radius:8px;font-size:13px;color:var(--tx)}
-#modal .btn.bad{background:var(--bad);color:#fff}
-.pf:not(.pimg){color:#fff}
 </style>
 </head>
 <body>
@@ -1019,8 +814,8 @@ const pIcon = (k, size) => {
 };
 const PAY = { paypal: { n: 'PayPal', c: '#0070E0' }, cashapp: { n: 'Cash App', c: '#00C244' }, wu: { n: 'Western Union', c: '#FFCC00' }, other: { n: 'Other', c: '#94a3b8' } };
 const payChip = k => k && PAY[k] ? `<span class="paychip"><span class="pdot" style="background:${PAY[k].c}"></span>${PAY[k].n}</span>` : '<span class="muted">—</span>';
-const DEFAULT_ITEMS = [{ k: 'coins', e: '🪙', n: 'Coins', qty: true, price: '' }, { k: 'moons', e: '🌙', n: 'Moons', qty: true, price: '' }, { k: 'gems', e: '💎', n: 'Gems', qty: true, price: '' }, { k: 'armors', e: '🛡️', n: 'Armors', qty: false, price: '' }, { k: 'gcp', e: '🟢', n: 'Green CP', qty: false, price: '' }, { k: 'rcp', e: '🔴', n: 'Red CP', qty: false, price: '' }, { k: 'bcp', e: '🔵', n: 'Blue CP', qty: false, price: '' }, { k: 'cpfix', e: '🛠️', n: 'CP Fix', qty: false, price: '' }];
-const QTY_KEYS = ['coins', 'moons', 'gems'];
+const DEFAULT_ITEMS = [{ k: 'coins', e: '🪙', n: 'Coins', qty: true, price: '' }, { k: 'moons', e: '🌙', n: 'Moons', qty: true, price: '' }, { k: 'gems', e: '💎', n: 'Gems', qty: true, price: '' }, { k: 'armors', e: '🛡️', n: 'Armors', qty: false, price: '' }, { k: 'gcp', e: '🟢', n: 'Green CP', qty: false, price: '' }, { k: 'rcp', e: '🔴', n: 'Red CP', qty: false, price: '' }, { k: 'bcp', e: '🔵', n: 'Blue CP', qty: false, price: '' }, { k: 'cpfix', e: '🛠️', n: 'CP Fix', qty: false, price: '' }, { k: 'sunstone', e: '☀️', n: 'Sunstone', qty: true, price: '' }, { k: 'skin', e: '🎭', n: 'Skin', qty: false, price: '' }];
+const QTY_KEYS = ['coins', 'moons', 'gems', 'sunstone'];
 
 /* ================= data ================= */
 function defaultData() {
@@ -1038,7 +833,7 @@ function migrate() {
   if (D.settings && Array.isArray(D.settings.cats) && !Array.isArray(D.settings.skinCats)) D.settings.skinCats = D.settings.cats.slice();
   ['accounts', 'customers', 'sales', 'orders', 'log'].forEach(k => { if (!Array.isArray(D[k])) D[k] = []; });
   ['customers', 'sales', 'orders'].forEach(k => D[k].forEach(x => { if (x.platform === 'facebook') x.platform = 'other'; }));
-  if (D.settings) { D.settings.platIcons = {}; if (!D.settings.storeName || /^my game store$/i.test(D.settings.storeName.trim())) D.settings.storeName = 'Account Store'; if (!THEMES.some(x => x[0] === D.settings.theme)) D.settings.theme = ['ice'].includes(D.settings.theme) ? 'light' : 'dark'; }
+  if (D.settings) { D.settings.platIcons = {}; if (!D.settings.storeName || /^my game store$/i.test(D.settings.storeName.trim())) D.settings.storeName = 'Account Store'; if (!THEMES.some(x => x[0] === D.settings.theme)) D.settings.theme = 'dark'; }
   D.settings = Object.assign(d.settings, D.settings || {});
   if (!Array.isArray(D.settings.cats)) D.settings.cats = d.settings.cats;
   if (!Array.isArray(D.settings.skinCats)) D.settings.skinCats = D.settings.cats.slice();
@@ -1046,6 +841,7 @@ function migrate() {
   if (!D.settings.platIcons || typeof D.settings.platIcons !== 'object') D.settings.platIcons = {};
   if (D.settings.warrantyDays === undefined) D.settings.warrantyDays = 7;
   if (!D.settings.cpFixAdded) { D.settings.cpFixAdded = true; if (!D.settings.itemTypes.some(t => t.k === 'cpfix')) D.settings.itemTypes.push({ k: 'cpfix', e: '🛠️', n: 'CP Fix', qty: false, price: '' }); }
+  if (!D.settings.sunSkinAdded) { D.settings.sunSkinAdded = true; DEFAULT_ITEMS.filter(t => t.k === 'sunstone' || t.k === 'skin').forEach(t => { if (!D.settings.itemTypes.some(x => x.k === t.k || String(x.n).trim().toLowerCase() === t.n.toLowerCase())) D.settings.itemTypes.push(Object.assign({}, t)); }); }
   D.settings.itemTypes.forEach(t => { if (typeof t.qty !== 'boolean') t.qty = QTY_KEYS.includes(t.k); if (t.price === undefined || t.price === null) t.price = ''; });
   D.customers.forEach(c => { if (c.username === undefined) c.username = ''; if (c.note === undefined) c.note = ''; if (c.photo === undefined) c.photo = ''; if (c.photos !== undefined && !Array.isArray(c.photos)) c.photos = []; });
   D.accounts.forEach(a => { if (a.photos !== undefined && !Array.isArray(a.photos)) a.photos = []; if (a.lvl === undefined) a.lvl = ''; });
@@ -1247,13 +1043,24 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.1';
+const APP_VER = '1.2';
 const CHANGES = [
-  ['1.1', ['A calmer new look in Dark and Light', 'Orders tab: search, filter by status, platform or customer, and select many to mark paid, delivered or delete', 'Items: filter by paid or unpaid and by platform', 'Accounts and Customers: tap Select to pick many and mark them paid', 'Deleting always asks first', 'Bin auto-clean: accounts in the bin are deleted for good after 30 days (change it in Settings)']]
+  ['1.2', ['Items: new Sunstone and Skin item types']],
+  ['8.4', ['Sync with PC: the same data on Android and iPhone (Settings → Advanced). The PC keeps the last 15 copies as a backup']],
+  ['8.3', ['Accounts: hold one to select many - set the price ($100 / $140 ...), Skin or Normal, or move them to the bin', 'Customers: hold one to select many and delete them', 'An account needs Level, HP, Attack and price before it is saved (a message shows what is missing)', 'A payment without a screenshot asks you to add one (or skip)', 'Orders show the account photos (add more there) and Share sends them with the order', 'Media: Account photos and Customer photos are shown', 'Filter: type your own number, and edit the filter buttons', 'Sort: Price high to low / low to high', 'WhatsApp emails: Bot made / From chats / Added here, Select by chat, Delete, + Add emails (only emails are kept), hold a group to rename or delete it, WhatsApp group list when sending', 'WhatsApp emails is now in Settings → Advanced (off at first)', 'Link the PC with one code (iPhone too)', 'Taps on rows work on iPhone']],
+  ['8.2', ['Accounts have a Level now (next to HP and Attack): add it, filter by it, sort by it, and it shows in messages and the stock photo', 'Stock alerts by Level, HP or Attack: e.g. warn when fewer than 5 Level 50+ accounts are in stock (Settings → Stock alert)']],
+  ['8.1', ['WhatsApp emails: a cleaner screen with the buttons at the bottom', 'Emails that came in with the last sync are marked with a green line']],
+  ['8.0', ['New: 📧 WhatsApp Emails (Home) - every email from LD Bot Studio, your own email groups, Send to WhatsApp through the PC bot', 'Link the PC once with its PIN: the app finds the PC on your Wi-Fi by itself, also after the address changes', 'No Wi-Fi link? Import the file exported by LD Bot Studio']],
+  ['7.9', ['A "What\'s new" popup after every update, and Settings → About & updates', 'iPhone: "New version ready" bar — tap it to update right away']],
+  ['7.8', ['Account photos: add them when you add or edit an account, or on the account page (up to 6) — they stay when you edit', 'Gaming themes no longer go back to Dark after a refresh']],
+  ['7.7', ['3 gaming themes: Arena, Blaze, Toxic', 'New Neon SZ logo (app icon too)']],
+  ['7.6', ['Customer → Photos tab: profile photo, their photos, payment proofs', 'Media → Payment proofs and Customer photos', 'Small fixes']],
+  ['7.5', ['Warranty check when adding items to a customer\'s account', 'Send to my other phone (full backup with photos)', 'iPhone version']]
 ];
 const verNum = v => String(v || '0').split('.').map(Number).reduce((a, x, i) => a + x * Math.pow(1000, 2 - i), 0);
 function whatsNewHtml(from) {
-  const list = CHANGES.filter(([v]) => !from || verNum(v) > verNum(from));
+  const newSer = v => verNum(v) < verNum('7');
+  const list = CHANGES.filter(([v]) => !from || ((newSer(from) ? newSer(v) : true) && verNum(v) > verNum(from)));
   return list.map(([v, items]) => `<div class="wn"><b>v${v}</b><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('');
 }
 function showUpdBar() {
@@ -1262,15 +1069,23 @@ function showUpdBar() {
   b.onclick = () => location.reload(); document.body.appendChild(b);
 }
 function checkWhatsNew() {
-  let seen = D.settings.seenVer || '';
+  const seen = D.settings.seenVer || '';
   if (seen === APP_VER) return;
   const hasData = accts().length || D.customers.length || D.sales.length;
   D.settings.seenVer = APP_VER; save();
   if (!hasData && !seen) return;
-  if (!CHANGES.some(([v]) => verNum(v) > verNum(seen || '0'))) return; seen = '1.0';   /* nothing newer than what he saw: no empty popup */
+  if (!CHANGES.some(([v]) => verNum(v) > verNum(seen || '0'))) return;   /* nothing newer than what he saw: no empty popup */
   setTimeout(() => openModal(`<div style="text-align:center;font-size:40px;line-height:1">🎉</div><h2 style="text-align:center;margin:8px 0 2px">Updated to v${APP_VER}</h2><div class="muted sm" style="text-align:center;margin-bottom:12px">Here is what's new</div>${whatsNewHtml(seen || '7.7')}<button class="btn pri full" style="margin-top:14px" data-act="closeModal">Got it</button>`, true), 600);
 }
-const THEMES = [['dark', 'Dark', '#111214', '#5B87E8', '#1A1B1E'], ['light', 'Light', '#F4F5F6', '#2D5BCC', '#FFFFFF']];
+const THEMES = [['dark', 'Dark', '#17191D', '#4C8DFF', '#2A2E35'], ['light', 'Light', '#F2F4F7', '#2563EB', '#FFFFFF'],
+  ['ocean', 'Ocean', '#0D1626', '#38BDF8', '#1F2F4A', false],
+  ['purple', 'Purple', '#13101C', '#A78BFA', '#29223B', false],
+  ['emerald', 'Emerald', '#0E1714', '#34D399', '#1F3029', false],
+  ['gold', 'Gold', '#121110', '#E8B64C', '#28251F', false],
+  ['ice', 'Ice', '#EEF4FB', '#0EA5E9', '#E6EEF7', true],
+  ['arena', '🎮 Arena', '#0B0A14', 'linear-gradient(120deg,#A855F7,#22D3EE)', '#1F1C3A', false],
+  ['blaze', '🎮 Blaze', '#0C0A0A', 'linear-gradient(120deg,#FF2D2D,#FF8A00)', '#231A19', false],
+  ['toxic', '🎮 Toxic', '#080B08', 'linear-gradient(120deg,#39FF14,#B6FF3B)', '#162116', false]];
 const LIGHT_THEMES = ['light', 'ice'];
 function applyTheme() {
   const t = THEMES.some(x => x[0] === D.settings.theme) ? D.settings.theme : 'dark';
@@ -1389,7 +1204,7 @@ function orderRow(o, noDate) {
     <div class="mid"><div class="t">${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</div><div class="s">${pIcon(oPlat(o))}${esc(oItems(o))}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}${noDate ? '' : ' · ' + shortDate(o.date)}</div></div>
     <div class="rt2">${due > 0 ? `<span class="bd ba">${money(due)} due</span>` : '<span class="bd bg">Paid</span>'}<b class="amt">${money(oTotal(o))}</b></div></div>`;
 }
-const SZ_LOGO = `<svg class="szl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="10" style="fill:var(--acc)"/><text x="20" y="25.5" text-anchor="middle" style="font:700 15px 'DM Sans',sans-serif;fill:#fff;letter-spacing:-.3px">SZ</text></svg>`;
+const SZ_LOGO = `<svg class="szl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient><radialGradient id="nbg" cx="70%" cy="10%" r="90%"><stop offset="0" stop-color="#2A1659"/><stop offset="1" stop-color="#0A0914"/></radialGradient><filter id="nglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="40" height="40" rx="12" fill="url(#nbg)"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="11.3" fill="none" stroke="url(#ng)" stroke-width="1.3"/><g filter="url(#nglow)"><path d="M19.01777777777778 13.082962962962961V13.314074074074073H15.03111111111111V13.237037037037036Q15.03111111111111 12.659259259259258 14.607407407407408 12.274074074074072Q14.183703703703705 11.888888888888888 13.317037037037037 11.888888888888888Q12.46962962962963 11.888888888888888 12.017037037037037 12.139259259259259Q11.564444444444444 12.389629629629628 11.564444444444444 12.755555555555555Q11.564444444444444 13.275555555555554 12.18074074074074 13.525925925925925Q12.797037037037036 13.776296296296294 14.164444444444445 14.045925925925925Q15.762962962962963 14.373333333333333 16.793333333333333 14.729629629629628Q17.823703703703703 15.085925925925924 18.594074074074072 15.894814814814813Q19.364444444444445 16.703703703703702 19.383703703703702 18.09037037037037Q19.383703703703702 20.439999999999998 17.794814814814814 21.576296296296295Q16.205925925925925 22.712592592592593 13.548148148148147 22.712592592592593Q10.447407407407407 22.712592592592593 8.723703703703704 21.672592592592594Q7.0 20.63259259259259 7.0 17.994074074074074H11.025185185185185Q11.025185185185185 18.995555555555555 11.545185185185186 19.33259259259259Q12.065185185185186 19.66962962962963 13.162962962962963 19.66962962962963Q13.971851851851852 19.66962962962963 14.50148148148148 19.496296296296293Q15.03111111111111 19.32296296296296 15.03111111111111 18.783703703703704Q15.03111111111111 18.30222222222222 14.443703703703704 18.06148148148148Q13.856296296296296 17.82074074074074 12.527407407407408 17.551111111111112Q10.909629629629631 17.204444444444444 9.85037037037037 16.82888888888889Q8.79111111111111 16.453333333333333 8.00148148148148 15.586666666666666Q7.2118518518518515 14.719999999999999 7.2118518518518515 13.237037037037036Q7.2118518518518515 11.060740740740739 8.897037037037036 10.030370370370369Q10.58222222222222 8.999999999999998 13.162962962962963 8.999999999999998Q15.705185185185185 8.999999999999998 17.342222222222222 10.030370370370369Q18.97925925925926 11.060740740740739 19.01777777777778 13.082962962962961Z" fill="#fff"/><path d="M26.702222222222222 19.303703703703704H33.0V22.48148148148148H20.154074074074074V21.114074074074075L26.297777777777778 12.408888888888887H20.616296296296294V9.23111111111111H32.845925925925926V10.598518518518517Z" fill="url(#ng)"/><path d="M7.00,25.11h26.00v2.4h-26.00z" fill="url(#ng)"/></g></svg>`;
 let szN = 0;
 const szLogo = () => { const k = 'z' + (++szN); return SZ_LOGO.replace(/id="(\w+)"/g, `id="$1${k}"`).replace(/url\(#(\w+)\)/g, `url(#$1${k})`); };
 
@@ -1500,7 +1315,7 @@ VIEWS.accounts = () => {
     <div class="pchips">${cats.map(c => `<button class="${String(UI.cat) === String(c) ? 'on' : ''}" data-act="setCat" data-c="${c}">${c === 'all' ? 'All' : c === 'other' ? 'Other' : '$' + c} · ${catStock(c)}</button>`).join('')}</div>
     <div class="srch">${ic('search')}<input id="accQ" placeholder="Search email, customer, note..." value="${esc(UI.accQ)}" oninput="UI.accQ=this.value;drawAccList()" autocapitalize="off" autocomplete="off"><button class="pbtn" data-act="filterSheet">${ic('filter', 's')}Filter${UI.fHp || UI.fAt || UI.fLv ? ' •' : ''}</button></div>
     <div class="chips">${fl.map(([k, l]) => `<button class="chip ${UI.accF === k ? 'on' : ''}" data-act="accF" data-f="${k}">${l}<small>${cnt(k)}</small></button>`).join('')}${active.join('')}</div>
-    <div class="tools" style="margin:0 0 10px"><span class="muted sm" id="accCount"></span><button class="link" data-act="aSelGo" style="margin-left:6px">Select</button><select class="mini" onchange="UI.accSort=this.value;drawAccList()">${[['new', 'Newest'], ['ph', 'Price: high to low'], ['pl', 'Price: low to high'], ['lv', 'Level: high to low'], ['hp', 'HP: high to low'], ['at', 'Attack: high to low']].map(([k, l]) => `<option value="${k}" ${UI.accSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="tools" style="margin:0 0 10px"><span class="muted sm" id="accCount"></span><select class="mini" onchange="UI.accSort=this.value;drawAccList()">${[['new', 'Newest'], ['ph', 'Price: high to low'], ['pl', 'Price: low to high'], ['lv', 'Level: high to low'], ['hp', 'HP: high to low'], ['at', 'Attack: high to low']].map(([k, l]) => `<option value="${k}" ${UI.accSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div id="accList"></div>`,
     after: drawAccList
   };
@@ -1520,7 +1335,7 @@ window.drawAccList = () => {
   $('#accCount').textContent = plural(arr.length, 'account');
   UI.accShown = arr.map(a => a.id);
   const P = UI.selA;
-  el.innerHTML = arr.length ? `<div class="lst">${arr.map(a => acctCard(a, P)).join('')}</div>${P ? aSelBar() : `<div class="hint" style="text-align:center;margin-top:10px">Hold an account or tap Select to pick many</div>`}` : emptyHtml(accts().length ? 'No matching accounts.' : 'No accounts yet.<br>Tap <b>+</b> above to add one.');
+  el.innerHTML = arr.length ? `<div class="lst">${arr.map(a => acctCard(a, P)).join('')}</div>${P ? aSelBar() : `<div class="hint" style="text-align:center;margin-top:10px">Hold an account to select many (price, skin, bin)</div>`}` : emptyHtml(accts().length ? 'No matching accounts.' : 'No accounts yet.<br>Tap <b>+</b> above to add one.');
 };
 const F_PRE = { fLv: [10, 20, 30, 40, 50], fHp: [300, 500, 600, 700], fAt: [300, 500, 600, 700] };
 const fPre = k => { const p = (D.settings.fPre || {})[k]; return Array.isArray(p) && p.length ? p : F_PRE[k]; };
@@ -2332,17 +2147,17 @@ VIEWS.customers = () => ({
 window.drawCustList = () => {
   const q = UI.custQ.trim().toLowerCase(), ag = custAgg();
   const pc = $('#platChips');
-  if (pc) { const used = [...new Set(D.customers.map(c => c.platform || 'other'))]; pc.innerHTML = (used.length > 1 ? ['all', ...used] : []).map(k => `<button class="chip ${(UI.custP || 'all') === k ? 'on' : ''}" data-act="custP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All' : pIcon(k) + ' ' + PLAT[k].n}</button>`).join('') + (D.customers.some(isVip) ? `<button class="chip ${UI.custP === 'vip' ? 'on' : ''}" data-act="custP" data-k="vip">⭐ VIP</button>` : '') + (Object.values(ag).some(x => x.unpaid > 0) ? `<button class="chip ${UI.custP === 'owe' ? 'on' : ''}" data-act="custOwe">Owes money</button>` : ''); }
+  if (pc) { const used = [...new Set(D.customers.map(c => c.platform || 'other'))]; pc.innerHTML = (used.length > 1 ? ['all', ...used] : []).map(k => `<button class="chip ${(UI.custP || 'all') === k ? 'on' : ''}" data-act="custP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All' : pIcon(k) + ' ' + PLAT[k].n}</button>`).join('') + (D.customers.some(isVip) ? `<button class="chip ${UI.custP === 'vip' ? 'on' : ''}" data-act="custP" data-k="vip">⭐ VIP</button>` : ''); }
   const arr = D.customers.map(c => ({ c, x: ag[c.id] || { n: 0, total: 0, unpaid: 0, last: '', text: '' } }))
-    .filter(({ c, x }) => (!UI.custP || UI.custP === 'all' || (UI.custP === 'owe' ? x.unpaid > 0 : UI.custP === 'vip' ? isVip(c) : (c.platform || 'other') === UI.custP)) && (!q || custHit(c, q) || (c.note || '').toLowerCase().includes(q) || x.text.toLowerCase().includes(q)))
+    .filter(({ c, x }) => (!UI.custP || UI.custP === 'all' || (UI.custP === 'vip' ? isVip(c) : (c.platform || 'other') === UI.custP)) && (!q || custHit(c, q) || (c.note || '').toLowerCase().includes(q) || x.text.toLowerCase().includes(q)))
     .sort((a, b) => (b.x.last || '').localeCompare(a.x.last || '') || a.c.name.localeCompare(b.c.name));
   const el = $('#custList'); if (!el) return;
   UI.custShown = arr.map(({ c }) => c.id);
   const P = UI.selC, pick = (h, c) => P ? h.replace('class="row" data-act="go" data-v="cust"', `class="row pick${P.has(c.id) ? ' on' : ''}" data-act="cSel" data-v="cust"`) : h;
-  el.innerHTML = arr.length ? `<div class="lhead"><span>${plural(arr.length, 'customer')}</span>${P ? '' : '<button class="link" data-act="cSelGo">Select</button>'}</div><div class="lst">` + arr.map(({ c, x }) => {
+  el.innerHTML = arr.length ? `<div class="muted sm" style="margin:0 2px 8px">${plural(arr.length, 'customer')}${P ? '' : ' · hold one to select many'}</div>` + arr.map(({ c, x }) => {
     if (q && !custHit(c, q)) { const hit = D.sales.find(s => s.customerId === c.id && ((s.email || '') + ' ' + (s.type === 'item' ? itemLabel(s) : '')).toLowerCase().includes(q)); if (hit) return pick(custRow(c, x).replace(/<div class="s">[^<]*<\/div>/, `<div class="s">Bought: ${esc(saleTitle(hit))}</div>`), c); }
     return pick(custRow(c, x), c);
-  }).join('') + '</div>' + (P ? cSelBar() : '') : emptyHtml(D.customers.length ? 'No customer found.' : 'No customers yet.<br>They are saved when you make a sale, or tap <b>+</b> above.');
+  }).join('') + (P ? cSelBar() : '') : emptyHtml(D.customers.length ? 'No customer found.' : 'No customers yet.<br>They are saved when you make a sale, or tap <b>+</b> above.');
 };
 /* everything this customer owns, item totals per type */
 function custOwns(c) {
@@ -2641,7 +2456,7 @@ function setItems() {
     { k: 'prices', g: 'Selling', e: '💲', t: 'Price categories', sub: `Normal ${S.cats.length} · Skin ${S.skinCats.length}`, kw: 'price category 100 140 skin normal', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `${[['cats', '💲 Price categories — Normal accounts'], ['skinCats', '✨ Price categories — Skin accounts']].map(([k, l]) => `<div class="card"><label class="lbl">${l}</label>
       <div class="tagrow">${S[k].map(c => `<span>$${c}<button data-act="delCat" data-k="${k}" data-c="${c}">✕</button></span>`).join('') || '<span class="muted sm" style="background:none">No categories</span>'}</div>
       <div class="addrow"><input id="newCat_${k}" inputmode="decimal" placeholder="e.g. 200"><button class="btn sm" data-act="addCat" data-k="${k}">${ic('plus', 's')} Add</button></div></div>`).join('')}`; } },
-    { k: 'items', g: 'Selling', e: '🪙', t: 'Item types', sub: plural(S.itemTypes.length, 'item'), kw: 'items coins moons gems armors cp fix usual price qty quantity', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">🪙 Item types</label>
+    { k: 'items', g: 'Selling', e: '🪙', t: 'Item types', sub: plural(S.itemTypes.length, 'item'), kw: 'items coins moons gems armors cp fix sunstone skin usual price qty quantity', html: () => { const S = D.settings, fo = UI.folder || {}; const th = THEMES; return `<div class="card"><label class="lbl">🪙 Item types</label>
       <div class="hint" style="margin:0 0 8px"><b>Qty</b> on: the sale asks for a quantity (Coins, Moons...). Off: price only (CP, Armors). A <b>usual price</b> fills in by itself in New sale, and shows ⚠ if you type a different price.</div>
       ${S.itemTypes.map(t => `<div class="itrow"><span class="e">${t.e}</span><div class="mid"><b>${esc(t.n)}</b></div>${t.qty ? '' : `<div class="money sm"><span>$</span><input inputmode="decimal" placeholder="Usual" value="${esc(t.price)}" onchange="setIPrice('${t.k}',this)"></div>`}<span class="xs muted">Qty</span><button class="switch sm ${t.qty ? 'on' : ''}" data-act="iQty" data-k="${t.k}" aria-label="Quantity"></button><button class="xb" data-act="delIType" data-k="${t.k}">${ic('x', 's')}</button></div>`).join('')}
       <button class="btn sm sec full" style="margin:10px 0 4px" data-act="resetITypes">${ic('undo', 's')} Restore default items</button>
@@ -2798,7 +2613,7 @@ const A = {
   lpBin: d => { closeModal(); binAcct(d.id); },
   lpOpen: d => { closeModal(); go('acct', { id: d.id }); },
   lpSell: d => { closeModal(); go('cart', { acc: d.id }); },
-  resetITypes: () => confirmBox('Restore default items?', 'Coins, Moons, Gems, Armors, Green CP, Red CP and Blue CP come back. Your own item types stay.', 'Restore', () => { const have = new Set(D.settings.itemTypes.map(t => t.k)); const add = DEFAULT_ITEMS.filter(t => !have.has(t.k)).map(t => Object.assign({}, t)); D.settings.itemTypes = [...add, ...D.settings.itemTypes].sort((x, y) => { const ix = DEFAULT_ITEMS.findIndex(t => t.k === x.k), iy = DEFAULT_ITEMS.findIndex(t => t.k === y.k); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); }); save(); render(true); toast(add.length ? `${plural(add.length, 'item')} restored ✓` : 'All default items are already there'); }),
+  resetITypes: () => confirmBox('Restore default items?', 'Coins, Moons, Gems, Armors, Green CP, Red CP, Blue CP, CP Fix, Sunstone and Skin come back. Your own item types stay.', 'Restore', () => { const have = new Set(D.settings.itemTypes.map(t => t.k)); const add = DEFAULT_ITEMS.filter(t => !have.has(t.k)).map(t => Object.assign({}, t)); D.settings.itemTypes = [...add, ...D.settings.itemTypes].sort((x, y) => { const ix = DEFAULT_ITEMS.findIndex(t => t.k === x.k), iy = DEFAULT_ITEMS.findIndex(t => t.k === y.k); return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy); }); save(); render(true); toast(add.length ? `${plural(add.length, 'item')} restored ✓` : 'All default items are already there'); }),
   histF: d => { UI.histF = d.k; render(true); },
   setOpen: d => go('setsub', { k: d.k }),
   stockPhoto: () => { if (!stockList().length) return toast('No accounts in stock'); stockPhotoModal(); },
@@ -3437,301 +3252,10 @@ document.addEventListener('click', e => {
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
 
-/* ================= v1.1: orders list, filters, bulk actions, bin clean, icons ================= */
-Object.assign(UI, { ordF: 'due', ordQ: '', ordP: 'all', ordC: '', selO: null, itemS: 'all' });
-/* ---- emoji -> line icons (UI text only; inputs, textareas and copied messages keep their text) ---- */
-const EI = {
-  sparkle: '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
-  game: I.game, box: I.box, swap: I.swap, folder: I.folder, trash: I.trash, hour: I.hour, x: I.x, cal: I.cal, img: I.img, heart: I.heart, sword: I.sword,
-  check: I.check, edit: I.edit, tag: I.tag, clip: I.paste, plus: I.plus, up: I.up, down: I.down, lock: I.lock, clock: I.clock, users: I.users,
-  cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.8l2.4 12h11.6l2.2-8.5H6.3"/>',
-  alert: '<path d="M10.3 4.2L2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 10v4M12 17.5h.01"/>',
-  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8z"/>',
-  shield: '<path d="M12 3l7.5 3v5.6c0 4.4-3.2 8.3-7.5 9.4-4.3-1.1-7.5-5-7.5-9.4V6z"/>',
-  cash: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
-  dollar: '<path d="M12 2.5v19M16.5 6.5H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"/>',
-  key: '<circle cx="7.5" cy="15.5" r="4"/><path d="M10.4 12.6L20 3M16 7l2.5 2.5M18.5 4.5l2 2"/>',
-  inbox: '<path d="M21.5 12.5h-5.5l-2 3h-4l-2-3H2.5"/><path d="M5.6 5h12.8l3.1 7.5V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2v-5.5z"/>',
-  camera: '<path d="M4 7.5h3l1.8-2.5h6.4L17 7.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
-  coin: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>',
-  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
-  phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/>',
-  bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6.5 2.5 8 2.5 8h-17S6 15.5 6 9"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
-  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
-  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5"/>',
-  tool: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.2-5.2l-2.4 2.4-2.6-.6-.6-2.6z"/>',
-  receipt: '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11.5h6M9 15.5h3"/>',
-  save: '<path d="M5 3.5h11l3 3v14H5z"/><path d="M8 3.5v4.5h7V3.5M8 20.5v-6h8v6"/>',
-  flame: '<path d="M12 21.5c3.9 0 6.5-2.6 6.5-6.3 0-4.4-4-6.4-4.5-11.2-2.7 1.8-4 4.6-3.8 6.8-1-.7-1.7-1.8-1.9-3.3C6.6 9.3 5.5 11.8 5.5 15.2c0 3.7 2.6 6.3 6.5 6.3z"/>',
-  puzzle: '<path d="M9.5 4.5a2 2 0 0 1 4 0V6H18v4.5h1.5a2 2 0 0 1 0 4H18V19h-4.5v-1.5a2 2 0 0 0-4 0V19H5v-4.5h1.5a2 2 0 0 0 0-4H5V6h4.5z"/>',
-  chat: '<path d="M20.5 12a8 8 0 0 1-11.6 7.2L3.5 20.5l1.4-4.6A8 8 0 1 1 20.5 12z"/>',
-  gem: '<path d="M6.5 4h11l4 5.5-9.5 11-9.5-11z"/><path d="M2.5 9.5h19M12 20.5L8.5 9.5 12 4l3.5 5.5z"/>',
-  dot: '<circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/>',
-  ban: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>',
-  bag: '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-  store: '<path d="M3.5 9.5l1.5-5h14l1.5 5"/><path d="M3.5 9.5h17a2.8 2.8 0 0 1-5.7 0 2.8 2.8 0 0 1-5.6 0 2.8 2.8 0 0 1-5.7 0zM5 12.5v8h14v-8M10 20.5v-5h4v5"/>',
-  contrast: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor"/>',
-  gift: '<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8C10 8 7 7.5 7.5 5.5S11 5 12 8zM12 8c2 0 5-.5 4.5-2.5S13 5 12 8z"/>',
-  backspace: '<path d="M21 5.5H8.5L3 12l5.5 6.5H21z"/><path d="M11.5 9.5l5 5M16.5 9.5l-5 5"/>'
-};
-const EMAP = { '✨': 'sparkle sk', '🎮': 'game', '🛒': 'cart', '⚠': 'alert', '📦': 'box', '⭐': 'star st', '🛡': 'shield', '🔁': 'swap', '🔄': 'swap', '📁': 'folder', '🗂': 'folder',
-  '🗑': 'trash', '💵': 'cash', '💰': 'cash', '💲': 'dollar', '⏳': 'hour', '✖': 'x', '✕': 'x', '🔑': 'key', '📥': 'inbox', '📅': 'cal', '📸': 'camera', '🖼': 'img', '🪙': 'coin',
-  '📧': 'mail', '✉': 'mail', '📩': 'mail', '📱': 'phone', '📲': 'phone', '🔔': 'bell', '⏰': 'bell', '🌙': 'moon', '❤': 'heart', '⚔': 'sword', '👤': 'user', '👥': 'users', '🛠': 'tool',
-  '🧾': 'receipt', '✅': 'check g', '✓': 'check', '✔': 'check', '💾': 'save', '📝': 'edit', '✏': 'edit', '✎': 'edit', '🔥': 'flame', '🧩': 'puzzle', '💬': 'chat', '💎': 'gem',
-  '🟢': 'dot g', '🔴': 'dot r', '🔵': 'dot b', '🏷': 'tag', '📋': 'clip', '➕': 'plus', '🚫': 'ban', '🎒': 'bag', '📤': 'up', '⬆': 'up', '🏪': 'store', '🌓': 'contrast',
-  '🎁': 'gift', '🔒': 'lock', '🕘': 'clock', '⌫': 'backspace', '🎉': '', '👋': '', '🙏': '' };
-const EKEYS = Object.keys(EMAP).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-const ERX = new RegExp(' ?(?:' + EKEYS.join('|') + ')\\uFE0F? ?', 'g');
-const eiSvg = k => { const [n, c] = EMAP[k].split(' '); return `<svg class="ei${c ? ' ' + c : ''}" viewBox="0 0 24 24" aria-hidden="true">${EI[n] || ''}</svg>`; };
-const SKIP = { TEXTAREA: 1, INPUT: 1, SCRIPT: 1, STYLE: 1, svg: 1 };
-function deEmojiNode(tn) {
-  const s = tn.nodeValue; ERX.lastIndex = 0; if (!s || !ERX.test(s)) return;
-  const p = tn.parentNode; if (!p || SKIP[p.nodeName] || (p.closest && p.closest('.raw,[contenteditable]'))) return;
-  if (p.nodeName === 'OPTION' || p.nodeName === 'TITLE') { tn.nodeValue = s.replace(ERX, m => (/^ .* $/.test(m) ? ' ' : '')).trim(); return; }
-  let html = '', last = 0; ERX.lastIndex = 0; let m;
-  while ((m = ERX.exec(s))) {
-    const raw = m[0], k = raw.trim().replace(/️/g, '');
-    html += esc(s.slice(last, m.index));
-    const lead = raw[0] === ' ' ? ' ' : '', tail = raw.length > 1 && raw[raw.length - 1] === ' ' ? ' ' : '';
-    if (EMAP[k]) html += lead + eiSvg(k) + tail; else html += (lead && tail ? ' ' : '');
-    last = m.index + raw.length;
-  }
-  html += esc(s.slice(last));
-  const t = document.createElement('template'); t.innerHTML = html; p.replaceChild(t.content, tn);
-}
-function deEmoji(root) {
-  if (!root) return;
-  if (root.nodeType === 3) return deEmojiNode(root);
-  if (root.nodeType !== 1 || SKIP[root.nodeName]) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = []; let n;
-  while ((n = w.nextNode())) L.push(n);
-  L.forEach(deEmojiNode);
-}
-new MutationObserver(ms => { ms.forEach(m => { if (m.type === 'characterData') deEmojiNode(m.target); else m.addedNodes.forEach(deEmoji); }); })
-  .observe(document.body, { childList: true, subtree: true, characterData: true });
-deEmoji(document.body);
-
-/* ---- bin auto-clean ---- */
-const binDays = () => { const v = D.settings.binDays; return v === undefined || v === null || v === '' ? 30 : Math.max(0, parseInt(v, 10) || 0); };
-function binClean() {
-  const n = binDays(); if (!n) return 0;
-  const lim = Date.now() - n * 864e5;
-  const old = D.accounts.filter(a => a.deleted && a.deletedAt && new Date(a.deletedAt).getTime() < lim);
-  if (!old.length) return 0;
-  const ids = new Set(old.map(a => a.id)); D.accounts = D.accounts.filter(a => !ids.has(a.id));
-  logH('del', `Bin auto-clean deleted ${plural(old.length, 'account')} older than ${plural(n, 'day')}`); save(); return old.length;
-}
-const _loadData = loadData;
-loadData = function () { _loadData.apply(this, arguments); try { binClean(); } catch (e) { console.error(e); } };
-const binLeft = a => { const n = binDays(); if (!n || !a.deletedAt) return ''; const left = Math.ceil((new Date(a.deletedAt).getTime() + n * 864e5 - Date.now()) / 864e5); return left <= 1 ? 'Deleted for good tomorrow' : `Deleted for good in ${left} days`; };
-VIEWS.bin = () => {
-  binClean();
-  const arr = D.accounts.filter(a => a.deleted).sort((a, b) => (b.deletedAt || '').localeCompare(a.deletedAt || ''));
-  const n = binDays();
-  return {
-    title: 'Bin',
-    actions: arr.length ? `<button class="tb" data-act="emptyBin" aria-label="Empty bin" style="color:var(--bad)">${ic('trash')}</button>` : '',
-    html: `<div class="binset"><div class="mid"><b>Auto-clean ${n ? 'after ' + plural(n, 'day') : 'is off'}</b><span>${n ? 'Accounts in the bin are deleted for good after this time.' : 'Accounts stay in the bin until you delete them.'}</span></div><button class="mb" data-act="binDaysSheet">Change</button></div>
-    ${arr.length ? `<div class="lhead"><span>${plural(arr.length, 'account')}</span></div><div class="lst">${arr.map(a => `<div class="binrow"><div class="tile ${a.skin ? 'skin' : ''}">${a.skin ? '✨' : '🎮'}</div><div class="mid"><div class="t">${esc(a.email)}</div><div class="s">Moved here ${shortDate((a.deletedAt || '').slice(0, 10))}${binLeft(a) ? ' · ' + binLeft(a) : ''}</div></div>
-      <div class="acts"><button class="ib" data-act="restoreAcct" data-id="${a.id}" aria-label="Restore">${ic('undo', 's')}</button><button class="ib d" data-act="purgeAcct" data-id="${a.id}" aria-label="Delete forever">${ic('trash', 's')}</button></div></div>`).join('')}</div>`
-      : emptyHtml('The bin is empty.')}`
-  };
-};
-function binDaysSheet() {
-  const n = binDays();
-  formModal('Bin auto-clean', `<div class="hint" style="margin:0 0 12px">Delete accounts in the bin for good after this many days. 0 turns it off.</div>
-    <div class="qchips">${[7, 14, 30, 60, 90, 0].map(v => `<button class="${n === v ? 'on' : ''}" data-act="binDaysPick" data-v="${v}">${v ? v + ' days' : 'Off'}</button>`).join('')}</div>
-    <input id="bin_days" inputmode="numeric" value="${n}" placeholder="Days">`, 'Save', () => {
-    const v = Math.min(3650, Math.max(0, parseInt($('#bin_days').value, 10) || 0));
-    D.settings.binDays = v; save(); closeModal(); const c = binClean(); render(true);
-    toast(v ? `Bin auto-clean: ${plural(v, 'day')}${c ? ` · ${plural(c, 'old account')} deleted` : ''}` : 'Bin auto-clean is off'); return 'keep';
-  });
-}
-const _setItems = setItems;
-setItems = function () {
-  const L = _setItems.apply(this, arguments), n = binDays();
-  const it = { k: 'bin', g: 'Data', e: '🗑️', t: 'Bin auto-clean', sub: n ? `After ${plural(n, 'day')}` : 'Off', kw: 'bin trash clean auto delete days old',
-    html: () => `<div class="card"><label class="lbl">Auto-clean the bin</label><div class="hint" style="margin:0 0 12px">Accounts in the bin are deleted for good after this many days. Off keeps them until you delete them.</div>
-      <div class="qchips">${[7, 14, 30, 60, 90, 0].map(v => `<button class="${binDays() === v ? 'on' : ''}" data-act="binDaysSet" data-v="${v}">${v ? v + ' days' : 'Off'}</button>`).join('')}</div>
-      <div class="lines"><div data-act="go" data-v="bin"><span>In the bin now</span><span>${D.accounts.filter(a => a.deleted).length} ›</span></div></div></div>` };
-  const i = L.findIndex(x => x.k === 'data'); L.splice(i < 0 ? L.length : i + 1, 0, it); return L;
-};
-
-/* ---- orders: search, filters, select many ---- */
-const oText = o => (oName(o) + ' ' + oItems(o) + ' ' + linesOf(o).map(s => (s.email || '') + ' ' + (s.type === 'item' ? itemLabel(s) : '')).join(' ') + ' ' + (o.note || '') + ' ' + (o.toAcc || '')).toLowerCase();
-const ORDF = [['due', 'To collect'], ['unpaid', 'Unpaid'], ['partial', 'Part paid'], ['paid', 'Paid'], ['undel', 'Not delivered'], ['all', 'All']];
-const ordHit = (o, f) => f === 'all' ? true : f === 'due' ? oDue(o) > 0 : f === 'undel' ? !o.delivered : oStatus(o) === f;
-const ordBase = () => { const q = UI.ordQ.trim().toLowerCase(); return liveOrders().filter(o => (UI.ordP === 'all' || oPlat(o) === UI.ordP) && (!UI.ordC || o.customerId === UI.ordC) && (!q || oText(o).includes(q))); };
-VIEWS.unpaid = () => {
-  const all = liveOrders(), due = unpaidOrders(), tot = r2(due.reduce((x, o) => x + oDue(o), 0)), t = today();
-  const late = due.filter(o => o.dueDate && o.dueDate < t).length, undel = all.filter(o => !o.delivered).length;
-  const plats = [...new Set(all.map(oPlat))];
-  return {
-    title: 'Orders',
-    actions: `<button class="tb acc" data-act="go" data-v="cart" aria-label="New sale">${ic('plus')}</button>`,
-    html: `<div class="osumm"><div data-act="ordF" data-k="due"><span>To collect</span><b class="w">${money(tot)}</b><small>${plural(due.length, 'order')}${late ? ` · ${late} late` : ''}</small></div>
-      <div data-act="ordF" data-k="undel"><span>Not delivered</span><b>${undel}</b><small>of ${plural(all.length, 'order')}</small></div></div>
-    <div class="srch">${ic('search')}<input id="ordQ" placeholder="Search orders" value="${esc(UI.ordQ)}" oninput="UI.ordQ=this.value;drawOrdList()" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pbtn" data-act="ordCust">${ic('users', 's')}Customer</button></div>
-    <div class="chips" id="ordChips"></div>
-    ${plats.length > 1 ? `<div class="chips" style="margin-top:-4px">${['all', ...plats].map(k => `<button class="chip ${UI.ordP === k ? 'on' : ''}" data-act="ordP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All platforms' : pIcon(k) + ' ' + (PLAT[k] || PLAT.other).n}</button>`).join('')}</div>` : ''}
-    <div id="ordList"></div>`,
-    after: drawOrdList
-  };
-};
-function ordRow(o, P) {
-  const due = oDue(o), st = oStatus(o), du = due > 0 ? dueInfo(o) : null, on = P && P.has(o.id), c = oCust(o);
-  const badge = st === 'paid' ? '<span class="bd bg">Paid</span>' : st === 'partial' ? '<span class="bd ba">Part paid</span>' : '<span class="bd ba">Unpaid</span>';
-  return `<div class="urow${du && du.late ? ' late' : ''}${P ? ' pick' + (on ? ' on' : '') : ''}" data-act="${P ? 'oSel' : 'go'}" data-v="order" data-id="${o.id}" data-lpo="${o.id}">
-    <div class="ur1">${pIcon(oPlat(o), 'm')}<div class="mid"><div class="t">${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</div><div class="s">${esc(oItems(o))}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}</div>
-      <div class="s2">${badge}${o.delivered ? '<span class="bd bb">Delivered</span>' : ''}<span>${shortDate(o.date)}</span></div></div>
-      <div class="rt"><b class="uamt${due > 0 ? '' : ' pd'}">${money(due > 0 ? due : oTotal(o))}</b><div class="xs muted">${due > 0 ? (oPaid(o) > 0 ? `paid ${money(oPaid(o))}` : `of ${money(oTotal(o))}`) : 'total'}</div></div></div>
-    ${due > 0 && !P ? `<div class="ur2"><span class="bd ${du.late ? 'bdr' : du.cls === 'soon' ? 'ba' : 'bn'}" data-act="setDue" data-id="${o.id}">${du.txt}</span><span class="ubtns"><button class="mb ok" data-act="addPay" data-id="${o.id}">${ic('plus', 's')}Pay</button><button class="mb" data-act="payFull" data-id="${o.id}">${ic('check', 's')}Full</button></span></div>` : ''}</div>`;
-}
-window.drawOrdList = () => {
-  const base = ordBase(), f = UI.ordF, P = UI.selO;
-  const ch = $('#ordChips');
-  if (ch) ch.innerHTML = ORDF.map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-act="ordF" data-k="${k}">${l}<small>${base.filter(o => ordHit(o, k)).length}</small></button>`).join('')
-    + (UI.ordC ? `<button class="chip f" data-act="ordCClr">${esc((custById(UI.ordC) || {}).name || 'Customer')} ${ic('x', 's')}</button>` : '');
-  const arr = base.filter(o => ordHit(o, f));
-  if (['due', 'unpaid', 'partial'].includes(f)) arr.sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999') || (b.date || '').localeCompare(a.date || ''));
-  else arr.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
-  UI.ordShown = arr.map(o => o.id);
-  const el = $('#ordList'); if (!el) return;
-  el.innerHTML = arr.length ? `<div class="lhead"><span>${plural(arr.length, 'order')}</span>${P ? '' : '<button class="link" data-act="oSelStart">Select</button>'}</div><div class="lst">${arr.map(o => ordRow(o, P)).join('')}</div>${P ? oSelBar() : ''}`
-    : emptyHtml(liveOrders().length ? (f === 'due' && !UI.ordQ && !UI.ordC ? 'All payments received.' : 'No matching orders.') : 'No orders yet.<br>Tap <b>+</b> above to make a sale.');
-};
-function oSelBar() {
-  return `<div class="selbar"><div class="st"><span>${UI.selO.size} selected</span><button class="link" data-act="oSelAll">Select all</button><button class="link muted" data-act="oSelEnd">Done</button></div>
-    <div class="bb3" style="grid-template-columns:1fr 1fr 1fr"><button class="btn sec" data-act="oBulkPaid">${ic('check', 's')} Paid</button><button class="btn sec" data-act="oBulkDeliv">${ic('box', 's')} Delivered</button><button class="btn bad" data-act="oBulkDelete">${ic('trash', 's')} Delete</button></div></div>`;
-}
-const oSelList = () => [...(UI.selO || [])].map(orderById).filter(o => o && linesOf(o).length);
-/* pay the rest of many orders at once */
-function bulkPay(orders, after) {
-  const L = orders.filter(o => oDue(o) > 0); if (!L.length) return toast('Nothing to pay: they are already paid');
-  const sum = r2(L.reduce((x, o) => x + oDue(o), 0)), t = today();
-  confirmBox(`Mark ${plural(L.length, 'order')} as paid?`, `<b>${money(sum)}</b> is added as paid today (${fmtDate(t)}), with each order's own payment method.`, 'Mark paid', () => {
-    L.forEach(o => { const amt = oDue(o); if (amt <= 0) return; o.payments.push({ id: uid(), amt, date: t < (o.date || '') ? o.date : t, method: o.method || 'other' }); o.dueDate = ''; logH('pay', `${oName(o)} paid the rest ${money(amt)} · fully paid`, 'order', o.id); });
-    save(); closeModal(); if (after) after(); render(true); toast(`${plural(L.length, 'order')} marked paid · ${money(sum)}`); return 'keep';
-  });
-}
-/* long press an order to start selecting */
-(() => {
-  let tm = null, sx = 0, sy = 0, eat = 0;
-  document.addEventListener('touchstart', e => { const el = e.target.closest('[data-lpo]'); clearTimeout(tm); tm = null; if (!el || UI.selO || e.touches.length > 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
-    tm = setTimeout(() => { tm = null; eat = Date.now(); try { if (navigator.vibrate) navigator.vibrate(25); } catch (x) { } UI.selO = new Set([el.dataset.lpo]); drawOrdList(); }, 550); }, { passive: true });
-  document.addEventListener('touchmove', e => { if (tm && (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10)) { clearTimeout(tm); tm = null; } }, { passive: true });
-  document.addEventListener('touchend', () => { clearTimeout(tm); tm = null; }, { passive: true });
-  window.addEventListener('click', e => { if (eat && Date.now() - eat < 700) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);
-})();
-/* delivered line on the order page */
-const _vOrder = VIEWS.order;
-VIEWS.order = p => {
-  const r = _vOrder(p), o = orderById(p.id); if (!o || !r || !r.html) return r;
-  const on = !!o.delivered;
-  r.html = `<div class="dlv ${on ? 'on' : ''}"><span class="ic">${ic(on ? 'check' : 'box')}</span><div class="mid"><b>${on ? 'Delivered' : 'Not delivered yet'}</b><span>${on ? 'On ' + fmtDate(o.delivered) : 'Mark it when the customer has everything'}</span></div><button class="mb ${on ? '' : 'ok'}" style="margin-left:auto" data-act="oDelivToggle" data-id="${o.id}">${on ? 'Undo' : 'Mark delivered'}</button></div>` + r.html;
-  return r;
-};
-
-/* ---- items: status + platform chips ---- */
-const _vItems = VIEWS.items;
-VIEWS.items = () => { const r = _vItems(); r.html = r.html.replace('placeholder="Search customer..."', 'placeholder="Search customer or item"').replace('<div id="itemList"', '<div class="chips" id="itemChips"></div><div id="itemList"'); return r; };
-window.drawItemList = () => {
-  const q = (UI.itemQ || '').trim().toLowerCase();
-  const base = D.sales.filter(s => s.type === 'item' && orderOf(s) && (UI.itemF === 'all' || (s.itemType || 'other') === UI.itemF) && (!q || custName(s).toLowerCase().includes(q) || itemLabel(s).toLowerCase().includes(q)));
-  const plats = [...new Set(base.map(custPlat))];
-  if (UI.itemP && UI.itemP !== 'all' && !plats.includes(UI.itemP)) UI.itemP = 'all';
-  const hit = (s, k) => k === 'all' ? true : k === 'paid' ? isPaid(s) : !isPaid(s);
-  const ch = $('#itemChips');
-  if (ch) ch.innerHTML = [['all', 'All'], ['unpaid', 'Unpaid'], ['paid', 'Paid']].map(([k, l]) => `<button class="chip ${UI.itemS === k ? 'on' : ''}" data-act="itemS" data-k="${k}">${l}<small>${base.filter(s => hit(s, k)).length}</small></button>`).join('')
-    + (plats.length > 1 ? ['all', ...plats].map(k => `<button class="chip ${(UI.itemP || 'all') === k ? 'on' : ''}" data-act="itemP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All platforms' : pIcon(k) + ' ' + (PLAT[k] || PLAT.other).n}</button>`).join('') : '');
-  const arr = base.filter(s => hit(s, UI.itemS) && (!UI.itemP || UI.itemP === 'all' || custPlat(s) === UI.itemP)).sort(saleSort);
-  const el = $('#itemList'); if (el) el.innerHTML = arr.length ? `<div class="lst">${arr.map(s => saleRow(s)).join('')}</div>` : emptyHtml(base.length ? 'No matching item sales.' : 'No item sales yet.<br>Use <b>New sale</b> to add one.');
-};
-
-/* ---- accounts: select bar with paid ---- */
-aSelBar = function () {
-  const n = UI.selA.size;
-  return `<div class="selbar"><div class="st"><span>${n} selected</span><button class="link" data-act="aSelAll">Select all</button><button class="link muted" data-act="aSelEnd">Done</button></div>
-    <div class="bb3"><button class="btn sec" data-act="aSelCat">${ic('tag', 's')} Price group</button><button class="btn sec" data-act="aSelSkin">✨ Skin / Normal</button><button class="btn sec" data-act="aBulkPaid">${ic('check', 's')} Mark paid</button><button class="btn bad" data-act="aSelBin">${ic('trash', 's')} Bin</button></div></div>`;
-};
-cSelBar = function () {
-  return `<div class="selbar"><div class="st"><span>${UI.selC.size} selected</span><button class="link" data-act="cSelAll">Select all</button><button class="link muted" data-act="cSelEnd">Done</button></div>
-    <div class="bb3"><button class="btn sec" data-act="cBulkPaid">${ic('check', 's')} Mark paid</button><button class="btn bad" data-act="cSelDel">${ic('trash', 's')} Delete</button></div></div>`;
-};
-
-/* ---- one place for back / tab changes to end a selection ---- */
-const _setTab = setTab; setTab = function (t, p) { UI.selO = null; return _setTab(t, p); };
-const _back = back; back = function () { if (UI.selO && $('#modal').classList.contains('hidden')) { UI.selO = null; render(true); return true; } return _back(); };
-window.onAndroidBack = () => back();
-
-/* ---- delete always asks first ---- */
-const _binAcct = binAcct;
-binAcct = function (id) {
-  const a = acctById(id); if (!a) return; const n = binDays();
-  confirmBox('Move to the bin?', `<b>${esc(a.email)}</b> goes to the bin. You can restore it from there${n ? ` for ${plural(n, 'day')}` : ''}.${a.status !== 'available' ? ' Its sale stays in your income.' : ''}`, 'Move to bin', () => { closeModal(); _binAcct(id); return 'keep'; }, true);
-};
-
-Object.assign(A, {
-  binAcct: d => binAcct(d.id),
-  lpBin: d => { closeModal(); binAcct(d.id); },
-  delProof: (d => x => confirmBox('Remove this screenshot?', 'The payment proof is removed from this order.', 'Remove', () => { closeModal(); d(x); return 'keep'; }, true))(A.delProof),
-  delCat: (d => x => confirmBox('Remove this price group?', `<b>$${esc(x.c)}</b> is removed from the list. Accounts keep their price.`, 'Remove', () => { closeModal(); d(x); return 'keep'; }, true))(A.delCat),
-  binDaysSheet: () => binDaysSheet(),
-  binDaysPick: d => { const i = $('#bin_days'); if (i) i.value = d.v; $$('[data-act="binDaysPick"]').forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); },
-  binDaysSet: d => { D.settings.binDays = parseInt(d.v, 10) || 0; save(); const c = binClean(); render(true); toast(D.settings.binDays ? `Saved · after ${plural(D.settings.binDays, 'day')}${c ? ` · ${plural(c, 'old account')} deleted` : ''}` : 'Bin auto-clean is off'); },
-  ordF: d => { UI.ordF = d.k; if (cur().v !== 'unpaid') setTab('unpaid'); else drawOrdList(); },
-  ordP: d => { UI.ordP = d.k; render(true); },
-  ordCClr: () => { UI.ordC = ''; drawOrdList(); },
-  ordCust: () => {
-    const L = D.customers.filter(c => custOrders(c).length).sort((a, b) => a.name.localeCompare(b.name));
-    if (!L.length) return toast('No customers with orders yet');
-    const list = q => L.filter(c => !q || custHit(c, q.toLowerCase())).slice(0, 60).map(c => `<div class="row" data-act="ordCPick" data-id="${c.id}" style="margin-bottom:6px">${pIcon(c.platform || 'other', 'm')}<div class="mid"><div class="t">${esc(c.name)}</div><div class="s">${plural(custOrders(c).length, 'order')}${(() => { const u = r2(custOrders(c).reduce((x, o) => x + oDue(o), 0)); return u > 0 ? ' · ' + money(u) + ' due' : ''; })()}</div></div></div>`).join('') || emptyHtml('No customer found.');
-    window._ordCList = list;
-    openModal(`<h3>Filter by customer</h3><div class="srch" style="margin-bottom:10px">${ic('search')}<input placeholder="Customer name" oninput="document.getElementById('ordCL').innerHTML=_ordCList(this.value)" autocomplete="off"></div><div id="ordCL" style="max-height:52vh;overflow:auto">${list('')}</div>`);
-  },
-  ordCPick: d => { UI.ordC = d.id; closeModal(); if (cur().v !== 'unpaid') setTab('unpaid'); else render(true); },
-  oSelStart: () => { UI.selO = new Set(); drawOrdList(); },
-  oSel: d => { const S = UI.selO; if (!S) return go('order', { id: d.id }); S.has(d.id) ? S.delete(d.id) : S.add(d.id); drawOrdList(); },
-  oSelAll: () => { const all = UI.ordShown || []; if (all.every(id => UI.selO.has(id))) UI.selO.clear(); else all.forEach(id => UI.selO.add(id)); drawOrdList(); },
-  oSelEnd: () => { UI.selO = null; drawOrdList(); },
-  oBulkPaid: () => { const L = oSelList(); if (!L.length) return toast('Select orders first'); bulkPay(L, () => { UI.selO = null; }); },
-  oBulkDeliv: () => {
-    const L = oSelList(); if (!L.length) return toast('Select orders first');
-    const undo = L.every(o => o.delivered), prev = L.map(o => [o, o.delivered]), t = today();
-    L.forEach(o => { if (undo) delete o.delivered; else if (!o.delivered) o.delivered = t; });
-    logH('edit', `Marked ${plural(L.length, 'order')} ${undo ? 'not delivered' : 'delivered'}`); save(); UI.selO = null; render(true);
-    toast(`${plural(L.length, 'order')} ${undo ? 'marked not delivered' : 'marked delivered'}`, { label: 'Undo', fn: () => { prev.forEach(([o, v]) => { if (v) o.delivered = v; else delete o.delivered; }); save(); render(true); } });
-  },
-  oBulkDelete: () => {
-    const L = oSelList(); if (!L.length) return toast('Select orders first');
-    const accN = L.reduce((x, o) => x + linesOf(o).filter(s => s.accountId).length, 0), paid = r2(L.reduce((x, o) => x + oPaid(o), 0));
-    confirmBox(`Delete ${plural(L.length, 'order')}?`, `${accN ? `${plural(accN, 'account')} go back <b>In stock</b>. ` : ''}${paid ? `<b>${money(paid)}</b> of payments leave your income. ` : ''}This can't be undone.`, 'Delete', () => {
-      L.forEach(o => { logH('del', `Deleted order of ${oName(o)} (${money(oTotal(o))})`); deleteOrder(o); });
-      save(); UI.selO = null; closeModal(); render(true); toast(`Deleted ${plural(L.length, 'order')}`); return 'keep';
-    }, true);
-  },
-  oDelivToggle: d => { const o = orderById(d.id); if (!o) return; if (o.delivered) delete o.delivered; else o.delivered = today(); logH('edit', `${oName(o)}: ${o.delivered ? 'marked delivered' : 'marked not delivered'}`, 'order', o.id); save(); render(true); toast(o.delivered ? 'Marked delivered' : 'Marked not delivered'); },
-  itemS: d => { UI.itemS = d.k; drawItemList(); },
-  itemP: d => { UI.itemP = d.k; drawItemList(); },
-  aSelGo: () => aSelStart(),
-  cSelGo: () => cSelStart(),
-  aBulkPaid: () => {
-    const L = aSelList(); if (!L.length) return toast('Select accounts first');
-    const os = [...new Set(L.map(a => orderOf(saleOfAcct(a))).filter(Boolean))];
-    bulkPay(os, () => { UI.selA = null; });
-  },
-  cBulkPaid: () => {
-    const L = [...(UI.selC || [])].map(custById).filter(Boolean); if (!L.length) return toast('Select customers first');
-    bulkPay(L.flatMap(custOrders), () => { UI.selC = null; });
-  },
-  custOwe: () => { UI.custP = UI.custP === 'owe' ? 'all' : 'owe'; drawCustList(); }
-});
-
-I.receipt = EI.receipt;
 /* ================= init ================= */
 (async function init() {
   $('#backBtn').innerHTML = ic('back'); $('#hlogo').innerHTML = szLogo(); $('#lockIc').innerHTML = ic('lock');
-  const T = { home: ['home', 'Home'], accounts: ['game', 'Accounts'], items: ['box', 'Items'], unpaid: ['receipt', 'Orders'], customers: ['users', 'Customers'], reports: ['chart', 'Income'] };
+  const T = { home: ['home', 'Home'], accounts: ['game', 'Accounts'], items: ['box', 'Items'], unpaid: ['hour', 'Unpaid'], customers: ['users', 'Customers'], reports: ['chart', 'Income'] };
   $$('#tabs button').forEach(b => { const [i, l] = T[b.dataset.tab]; b.innerHTML = ic(i) + '<span>' + l + '</span>'; });
   if (!isAndroid) await webPrep();
   loadData(); refreshFolder(); applyTheme(); render();
