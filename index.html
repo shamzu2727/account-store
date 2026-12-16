@@ -698,6 +698,44 @@ img{-webkit-user-drag:none}
 #abLogo .szl{width:52px;height:52px}
 #updBar{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;background:var(--acc);color:var(--onacc);border-radius:16px;padding:12px 14px;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)}
 #updBar span{margin-left:auto;background:rgba(255,255,255,.22);padding:6px 12px;border-radius:10px}
+/* v1.3: orders list, select many, bin auto-clean (same look as before) */
+.urow.pick{position:relative;padding-left:34px}
+.urow.pick::before{content:'';position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:7px;border:2px solid var(--line)}
+.urow.pick.on::before{background:var(--acc);border-color:var(--acc)}
+.urow.pick.on::after{content:'✓';position:absolute;left:5px;top:50%;margin-top:-10px;font-weight:900;font-size:13px;color:var(--onacc,#fff)}
+.utot[data-act]{cursor:pointer}
+.s2{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.s2 .bd{margin-left:0}
+.uamt.pd{color:var(--ok)}
+.lhead{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px;font-size:13px;color:var(--mut)}
+.selbar .bb3.b4,.selbar .bb3.b2{grid-template-columns:1fr 1fr}
+.dlv,.binset{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.dlv.on{background:var(--okbg);border-color:transparent}
+.dlv>.e,.binset>.e{font-size:24px;flex:none}
+.dlv .mid,.binset .mid{flex:1;min-width:0}
+.dlv .mid b,.binset .mid b{display:block;font-size:14px}
+.dlv .mid span,.binset .mid span{font-size:12.5px;color:var(--mut)}
+.bleft{color:var(--warn)!important;font-weight:700}
+.rkbtn{display:flex;align-items:center;gap:12px;background:var(--warnbg);color:var(--warn);border-radius:18px;padding:12px 14px;margin:0 0 12px;cursor:pointer}
+.rkbtn>.e{font-size:26px;flex:none}.rkbtn .mid{flex:1;min-width:0}.rkbtn .mid b{display:block;font-size:15px}.rkbtn .mid span{font-size:12.5px;opacity:.9}.rkbtn .go{font-size:22px;font-weight:700}
+.rksum{margin:4px 0 14px}.rksum>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px}
+.rk .rkn{width:30px;text-align:center;font-size:22px;flex:none;color:var(--mut)}.rk .rkn b{font-size:15px}
+.rk.top{border-color:var(--warn)}
+.rk .s{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rk .s .bd{margin-left:0}
+.rkamt{font-size:17px;font-weight:800;color:var(--ok);white-space:nowrap}
+.rwline{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--warnbg);color:var(--tx);border:1px dashed var(--warn);border-radius:14px;padding:10px 12px;margin-top:10px;font:inherit;cursor:pointer}
+.rwline.on{background:var(--okbg);border:0}
+.rwline>.e,.rwcard>.e{font-size:22px;flex:none}.rwline .mid,.rwcard .mid{flex:1;min-width:0}
+.rwline .mid b,.rwcard .mid b{display:block;font-size:14px;color:var(--warn)}.rwline.on .mid b,.rwcard.on .mid b{color:var(--ok)}
+.rwline .mid span,.rwcard .mid span{font-size:12px;color:var(--mut)}
+.rwamt{color:var(--warn);font-size:15px;white-space:nowrap}.rwline.on .rwamt{color:var(--ok);font-size:16px}
+.rwcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.rwcard.on{background:var(--okbg);border-color:transparent}
+.rwbar{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin-top:6px}.rwbar i{display:block;height:100%;background:var(--warn);border-radius:3px}
+.rwprog{margin-top:4px}.rwprog .rwbar{margin-top:2px}.rwprog span{font-size:11px;color:var(--mut)}
+.rwtag{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--okbg);padding:3px 8px;border-radius:8px}
+.rwinfo{background:var(--warnbg);color:var(--warn);font-size:12.5px;border-radius:14px;padding:10px 12px;margin:0 0 12px;line-height:1.4}
+.rwused{background:var(--okbg);color:var(--ok);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-size:14px}
 </style>
 </head>
 <body>
@@ -928,8 +966,8 @@ const orderOf = s => s && s.orderId ? orderById(s.orderId) : null;
 const linesOf = o => D.sales.filter(s => s.orderId === o.id);
 const oTotal = o => r2(linesOf(o).reduce((x, s) => x + num(s.price), 0));
 const oPaid = o => r2((o.payments || []).reduce((x, p) => x + num(p.amt), 0));
-const oDue = o => Math.max(0, r2(oTotal(o) - oPaid(o)));
-const oStatus = o => oDue(o) <= 0 ? 'paid' : oPaid(o) > 0 ? 'partial' : 'unpaid';
+const oDue = o => Math.max(0, r2(oTotal(o) - oPaid(o) - num(o.reward)));
+const oStatus = o => oDue(o) <= 0 ? 'paid' : (oPaid(o) > 0 || num(o.reward) > 0) ? 'partial' : 'unpaid';
 const isPaid = s => { const o = orderOf(s); return !o || oDue(o) <= 0; };
 const liveOrders = () => D.orders.filter(o => linesOf(o).length);
 const unpaidOrders = () => liveOrders().filter(o => oDue(o) > 0).sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999') || (b.date || '').localeCompare(a.date || ''));
@@ -1043,8 +1081,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.2';
+const APP_VER = '1.3';
 const CHANGES = [
+  ['1.3', ['All orders page (Unpaid → All orders): search, filter by status, platform or customer, and select many to mark paid, delivered or delete. The Unpaid tab stays as it was', 'Items: filter by paid or unpaid and by platform', 'Accounts and Customers: tap Select to pick many, and mark them paid', 'Deleting always asks first', 'Bin auto-clean: accounts in the bin are deleted for good after 30 days (change it in Settings)', 'Customers: 🏆 Top customers ranking by money spent, with repeat buyers', 'Rewards: when a customer spends $200 or more, they get 10% of it as a free item (spent $250 = $25 free). Use it in New sale']],
   ['1.2', ['Items: new Sunstone and Skin item types']],
   ['8.4', ['Sync with PC: the same data on Android and iPhone (Settings → Advanced). The PC keeps the last 15 copies as a backup']],
   ['8.3', ['Accounts: hold one to select many - set the price ($100 / $140 ...), Skin or Normal, or move them to the bin', 'Customers: hold one to select many and delete them', 'An account needs Level, HP, Attack and price before it is saved (a message shows what is missing)', 'A payment without a screenshot asks you to add one (or skip)', 'Orders show the account photos (add more there) and Share sends them with the order', 'Media: Account photos and Customer photos are shown', 'Filter: type your own number, and edit the filter buttons', 'Sort: Price high to low / low to high', 'WhatsApp emails: Bot made / From chats / Added here, Select by chat, Delete, + Add emails (only emails are kept), hold a group to rename or delete it, WhatsApp group list when sending', 'WhatsApp emails is now in Settings → Advanced (off at first)', 'Link the PC with one code (iPhone too)', 'Taps on rows work on iPhone']],
@@ -1315,7 +1354,7 @@ VIEWS.accounts = () => {
     <div class="pchips">${cats.map(c => `<button class="${String(UI.cat) === String(c) ? 'on' : ''}" data-act="setCat" data-c="${c}">${c === 'all' ? 'All' : c === 'other' ? 'Other' : '$' + c} · ${catStock(c)}</button>`).join('')}</div>
     <div class="srch">${ic('search')}<input id="accQ" placeholder="Search email, customer, note..." value="${esc(UI.accQ)}" oninput="UI.accQ=this.value;drawAccList()" autocapitalize="off" autocomplete="off"><button class="pbtn" data-act="filterSheet">${ic('filter', 's')}Filter${UI.fHp || UI.fAt || UI.fLv ? ' •' : ''}</button></div>
     <div class="chips">${fl.map(([k, l]) => `<button class="chip ${UI.accF === k ? 'on' : ''}" data-act="accF" data-f="${k}">${l}<small>${cnt(k)}</small></button>`).join('')}${active.join('')}</div>
-    <div class="tools" style="margin:0 0 10px"><span class="muted sm" id="accCount"></span><select class="mini" onchange="UI.accSort=this.value;drawAccList()">${[['new', 'Newest'], ['ph', 'Price: high to low'], ['pl', 'Price: low to high'], ['lv', 'Level: high to low'], ['hp', 'HP: high to low'], ['at', 'Attack: high to low']].map(([k, l]) => `<option value="${k}" ${UI.accSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="tools" style="margin:0 0 10px"><span class="muted sm" id="accCount"></span><button class="link" data-act="aSelGo" style="margin-left:6px">Select</button><select class="mini" onchange="UI.accSort=this.value;drawAccList()">${[['new', 'Newest'], ['ph', 'Price: high to low'], ['pl', 'Price: low to high'], ['lv', 'Level: high to low'], ['hp', 'HP: high to low'], ['at', 'Attack: high to low']].map(([k, l]) => `<option value="${k}" ${UI.accSort === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div id="accList"></div>`,
     after: drawAccList
   };
@@ -1335,7 +1374,7 @@ window.drawAccList = () => {
   $('#accCount').textContent = plural(arr.length, 'account');
   UI.accShown = arr.map(a => a.id);
   const P = UI.selA;
-  el.innerHTML = arr.length ? `<div class="lst">${arr.map(a => acctCard(a, P)).join('')}</div>${P ? aSelBar() : `<div class="hint" style="text-align:center;margin-top:10px">Hold an account to select many (price, skin, bin)</div>`}` : emptyHtml(accts().length ? 'No matching accounts.' : 'No accounts yet.<br>Tap <b>+</b> above to add one.');
+  el.innerHTML = arr.length ? `<div class="lst">${arr.map(a => acctCard(a, P)).join('')}</div>${P ? aSelBar() : `<div class="hint" style="text-align:center;margin-top:10px">Hold an account or tap Select to pick many</div>`}` : emptyHtml(accts().length ? 'No matching accounts.' : 'No accounts yet.<br>Tap <b>+</b> above to add one.');
 };
 const F_PRE = { fLv: [10, 20, 30, 40, 50], fHp: [300, 500, 600, 700], fAt: [300, 500, 600, 700] };
 const fPre = k => { const p = (D.settings.fPre || {})[k]; return Array.isArray(p) && p.length ? p : F_PRE[k]; };
@@ -1478,7 +1517,7 @@ function priceBlock(f) {
     <div class="money"><span>$</span><input id="f_price" inputmode="decimal" placeholder="0" value="${esc(f.price)}" oninput="priceIn()"></div>`;
 }
 window.priceIn = () => { const v = $('#f_price').value; $$('[data-act=pricePick]').forEach(b => b.classList.toggle('on', v !== '' && num(v) === num(b.dataset.v))); remainIn(); };
-const formTotal = () => UI.f.cart ? cartTotal() : num(($('#f_price') || {}).value);
+const formTotal = () => UI.f.cart ? r2(cartTotal() - cartReward()) : num(($('#f_price') || {}).value);
 window.remainIn = () => { const el = $('#remain'); if (!el) return; const tot = formTotal(), pd = num(($('#f_part') || {}).value); el.innerHTML = pd > 0 && pd < tot ? `Still to pay: <b style="color:var(--warn)">${money(r2(tot - pd))}</b>` : pd >= tot && tot > 0 ? '<span style="color:var(--ok)">That is the full amount — choose "Paid"</span>' : ''; };
 function drawProofs() {
   const el = $('#proofs'); if (!el) return;
@@ -1737,7 +1776,7 @@ VIEWS.cart = p => {
       <div id="toAccBox"></div><div id="warrBox"></div>
       <label class="lbl" style="margin-top:6px">Items <span style="text-transform:none;font-weight:500">— tap to select, you can pick many</span></label>
       <div class="itypes" id="itiles">${types.map(t => `<button data-act="cartTile" data-k="${t.k}"><span class="e">${t.e}</span>${esc(t.n)}</button>`).join('')}</div>
-      <div class="ctotal"><span>Total</span><b id="cartTotal">${money(cartTotal())}</b></div></div>
+      <div class="ctotal"><span>Total</span><b id="cartTotal">${money(cartTotal())}</b></div><div id="cartReward"></div></div>
     <div class="step"><div class="sh2"><span class="num">3</span>Payment</div>
       ${o ? `<label class="lbl">Payment method</label><div class="pays">${Object.keys(PAY).map(k => `<button class="${UI.f.payment === k ? 'on' : ''}" data-act="paySet" data-k="${k}"><span class="pdot" style="background:${PAY[k].c}"></span>${PAY[k].n}</button>`).join('')}</div>
         <div class="hint">Paid ${money(oPaid(o))}. Add or remove payments on the order page.</div>
@@ -2147,14 +2186,14 @@ VIEWS.customers = () => ({
 window.drawCustList = () => {
   const q = UI.custQ.trim().toLowerCase(), ag = custAgg();
   const pc = $('#platChips');
-  if (pc) { const used = [...new Set(D.customers.map(c => c.platform || 'other'))]; pc.innerHTML = (used.length > 1 ? ['all', ...used] : []).map(k => `<button class="chip ${(UI.custP || 'all') === k ? 'on' : ''}" data-act="custP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All' : pIcon(k) + ' ' + PLAT[k].n}</button>`).join('') + (D.customers.some(isVip) ? `<button class="chip ${UI.custP === 'vip' ? 'on' : ''}" data-act="custP" data-k="vip">⭐ VIP</button>` : ''); }
+  if (pc) { const used = [...new Set(D.customers.map(c => c.platform || 'other'))]; pc.innerHTML = (used.length > 1 ? ['all', ...used] : []).map(k => `<button class="chip ${(UI.custP || 'all') === k ? 'on' : ''}" data-act="custP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All' : pIcon(k) + ' ' + PLAT[k].n}</button>`).join('') + (D.customers.some(isVip) ? `<button class="chip ${UI.custP === 'vip' ? 'on' : ''}" data-act="custP" data-k="vip">⭐ VIP</button>` : '') + (Object.values(ag).some(x => x.unpaid > 0) ? `<button class="chip ${UI.custP === 'owe' ? 'on' : ''}" data-act="custOwe">💸 Owes money</button>` : ''); }
   const arr = D.customers.map(c => ({ c, x: ag[c.id] || { n: 0, total: 0, unpaid: 0, last: '', text: '' } }))
-    .filter(({ c, x }) => (!UI.custP || UI.custP === 'all' || (UI.custP === 'vip' ? isVip(c) : (c.platform || 'other') === UI.custP)) && (!q || custHit(c, q) || (c.note || '').toLowerCase().includes(q) || x.text.toLowerCase().includes(q)))
+    .filter(({ c, x }) => (!UI.custP || UI.custP === 'all' || (UI.custP === 'owe' ? x.unpaid > 0 : UI.custP === 'vip' ? isVip(c) : (c.platform || 'other') === UI.custP)) && (!q || custHit(c, q) || (c.note || '').toLowerCase().includes(q) || x.text.toLowerCase().includes(q)))
     .sort((a, b) => (b.x.last || '').localeCompare(a.x.last || '') || a.c.name.localeCompare(b.c.name));
   const el = $('#custList'); if (!el) return;
   UI.custShown = arr.map(({ c }) => c.id);
   const P = UI.selC, pick = (h, c) => P ? h.replace('class="row" data-act="go" data-v="cust"', `class="row pick${P.has(c.id) ? ' on' : ''}" data-act="cSel" data-v="cust"`) : h;
-  el.innerHTML = arr.length ? `<div class="muted sm" style="margin:0 2px 8px">${plural(arr.length, 'customer')}${P ? '' : ' · hold one to select many'}</div>` + arr.map(({ c, x }) => {
+  el.innerHTML = arr.length ? `<div class="lhead"><span>${plural(arr.length, 'customer')}${P ? '' : ' · hold one to select many'}</span>${P ? '' : '<button class="link" data-act="cSelGo">Select</button>'}</div>` + arr.map(({ c, x }) => {
     if (q && !custHit(c, q)) { const hit = D.sales.find(s => s.customerId === c.id && ((s.email || '') + ' ' + (s.type === 'item' ? itemLabel(s) : '')).toLowerCase().includes(q)); if (hit) return pick(custRow(c, x).replace(/<div class="s">[^<]*<\/div>/, `<div class="s">Bought: ${esc(saleTitle(hit))}</div>`), c); }
     return pick(custRow(c, x), c);
   }).join('') + (P ? cSelBar() : '') : emptyHtml(D.customers.length ? 'No customer found.' : 'No customers yet.<br>They are saved when you make a sale, or tap <b>+</b> above.');
@@ -3252,6 +3291,331 @@ document.addEventListener('click', e => {
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
 
+/* ================= v1.3: orders search + filters, select many, delete asks first, bin auto-clean ================= */
+Object.assign(UI, { ordF: 'due', ordQ: '', ordP: 'all', ordC: '', selO: null, itemS: 'all', itemP: 'all' });
+
+/* ---- bin auto-clean ---- */
+const binDays = () => { const v = D.settings.binDays; return v === undefined || v === null || v === '' ? 30 : Math.max(0, parseInt(v, 10) || 0); };
+function binClean() {
+  const n = binDays(); if (!n) return 0;
+  const lim = Date.now() - n * 864e5;
+  const old = D.accounts.filter(a => a.deleted && a.deletedAt && new Date(a.deletedAt).getTime() < lim);
+  if (!old.length) return 0;
+  const ids = new Set(old.map(a => a.id)); D.accounts = D.accounts.filter(a => !ids.has(a.id));
+  logH('del', `Bin auto-clean deleted ${plural(old.length, 'account')} older than ${plural(n, 'day')}`); save(); return old.length;
+}
+const _loadData = loadData;
+loadData = function () { _loadData.apply(this, arguments); try { binClean(); } catch (e) { console.error(e); } };
+const binLeft = a => { const n = binDays(); if (!n || !a.deletedAt) return ''; const left = Math.ceil((new Date(a.deletedAt).getTime() + n * 864e5 - Date.now()) / 864e5); return left <= 1 ? 'gone tomorrow' : `gone in ${left} days`; };
+VIEWS.bin = () => {
+  binClean();
+  const arr = D.accounts.filter(a => a.deleted).sort((a, b) => (b.deletedAt || '').localeCompare(a.deletedAt || ''));
+  const n = binDays();
+  return {
+    title: '🗑️ Bin',
+    html: `<div class="binset"><span class="e">⏳</span><div class="mid"><b>Auto-clean: ${n ? 'after ' + plural(n, 'day') : 'off'}</b><span>${n ? 'Accounts in the bin are deleted for good after this time.' : 'Accounts stay here until you delete them.'}</span></div><button class="mb" data-act="binDaysSheet">Change</button></div>
+    ${arr.length ? arr.map(a => `<div class="acard"><div class="ac1"><div class="tile ${a.skin ? 'skin' : ''}">${a.skin ? '✨' : '🎮'}</div><div class="mid"><div class="t">${esc(a.email)}</div><div class="stl">${statsLine(a)}<span>Deleted ${shortDate((a.deletedAt || '').slice(0, 10))}</span>${binLeft(a) ? `<span class="bleft">⏳ ${binLeft(a)}</span>` : ''}</div></div></div>
+      <div class="two" style="margin-top:11px"><button class="btn sm ok" data-act="restoreAcct" data-id="${a.id}">${ic('undo', 's')} Restore</button><button class="btn sm bad" data-act="purgeAcct" data-id="${a.id}">${ic('trash', 's')} Delete forever</button></div></div>`).join('')
+      + `<button class="btn bad full" style="margin-top:8px" data-act="emptyBin">${ic('trash', 's')} Empty bin (${arr.length})</button>` : emptyHtml('🗑️ Bin is empty')}`
+  };
+};
+const BIN_OPTS = [7, 14, 30, 60, 90, 0];
+function binDaysSheet() {
+  const n = binDays();
+  formModal('⏳ Bin auto-clean', `<div class="hint" style="margin:0 0 12px">Delete accounts in the bin for good after this many days. 0 turns it off.</div>
+    <div class="qchips">${BIN_OPTS.map(v => `<button class="${n === v ? 'on' : ''}" data-act="binDaysPick" data-v="${v}">${v ? v + ' days' : 'Off'}</button>`).join('')}</div>
+    <input id="bin_days" inputmode="numeric" value="${n}" placeholder="Days">`, 'Save', () => {
+    const v = Math.min(3650, Math.max(0, parseInt($('#bin_days').value, 10) || 0));
+    D.settings.binDays = v; save(); closeModal(); const c = binClean(); render(true);
+    toast(v ? `✓ Bin auto-clean: ${plural(v, 'day')}${c ? ` · ${plural(c, 'old account')} deleted` : ''}` : 'Bin auto-clean is off'); return 'keep';
+  });
+}
+const _setItems = setItems;
+setItems = function () {
+  const L = _setItems.apply(this, arguments), n = binDays();
+  const it = { k: 'bin', g: 'Data', e: '⏳', t: 'Bin auto-clean', sub: n ? `After ${plural(n, 'day')}` : 'Off', kw: 'bin trash clean auto delete days old',
+    html: () => `<div class="card"><label class="lbl">⏳ Auto-clean the bin</label><div class="hint" style="margin:0 0 12px">Accounts in the bin are deleted for good after this many days. Off keeps them until you delete them.</div>
+      <div class="qchips">${BIN_OPTS.map(v => `<button class="${binDays() === v ? 'on' : ''}" data-act="binDaysSet" data-v="${v}">${v ? v + ' days' : 'Off'}</button>`).join('')}</div>
+      <div class="lines"><div data-act="go" data-v="bin"><span>🗑️ In the bin now</span><span>${D.accounts.filter(a => a.deleted).length} ›</span></div></div></div>` };
+  const i = L.findIndex(x => x.k === 'data'); L.splice(i < 0 ? L.length : i + 1, 0, it); return L;
+};
+
+/* ---- orders: search, filters, select many (own page; the Unpaid tab stays as it was) ---- */
+const _vUnpaid = VIEWS.unpaid;
+VIEWS.unpaid = () => { const r = _vUnpaid(); r.actions = `<button class="tb" data-act="go" data-v="orders" aria-label="All orders">${ic('search')}</button>`; r.html = `<div class="rkbtn ordbtn" data-act="go" data-v="orders"><span class="e">📋</span><div class="mid"><b>All orders</b><span>Search, filter, select many: paid, delivered, delete</span></div><span class="go">›</span></div>` + r.html; return r; };
+const oText = o => (oName(o) + ' ' + oItems(o) + ' ' + linesOf(o).map(s => (s.email || '') + ' ' + (s.type === 'item' ? itemLabel(s) : '')).join(' ') + ' ' + (o.note || '') + ' ' + (o.toAcc || '')).toLowerCase();
+const ORDF = [['due', 'To collect'], ['unpaid', 'Unpaid'], ['partial', 'Part paid'], ['paid', 'Paid'], ['undel', 'Not delivered'], ['all', 'All']];
+const ordHit = (o, f) => f === 'all' ? true : f === 'due' ? oDue(o) > 0 : f === 'undel' ? !o.delivered : oStatus(o) === f;
+const ordBase = () => { const q = UI.ordQ.trim().toLowerCase(); return liveOrders().filter(o => (UI.ordP === 'all' || oPlat(o) === UI.ordP) && (!UI.ordC || o.customerId === UI.ordC) && (!q || oText(o).includes(q))); };
+VIEWS.orders = () => {
+  const all = liveOrders(), arr = unpaidOrders(), tot = r2(arr.reduce((x, o) => x + oDue(o), 0));
+  const t = today(), late = arr.filter(o => o.dueDate && o.dueDate < t);
+  const people = new Set(arr.map(o => o.customerId)).size;
+  const plats = [...new Set(all.map(oPlat))];
+  if (UI.ordP !== 'all' && !plats.includes(UI.ordP)) UI.ordP = 'all';
+  return {
+    title: 'Orders',
+    actions: `<button class="tb acc" data-act="go" data-v="cart" aria-label="New sale">${ic('plus')}</button>`,
+    html: `<div class="utot" data-act="ordF" data-k="due"><div class="pl">Total to collect</div><div class="pv">${money(tot)}</div><div class="pl">${plural(people, 'person')} · ${plural(arr.length, 'order')}${late.length ? ` · <b>⚠ ${late.length} late</b>` : ''}</div></div>
+    <div class="srch">${ic('search')}<input id="ordQ" placeholder="Search orders (name, item, email)" value="${esc(UI.ordQ)}" oninput="UI.ordQ=this.value;drawOrdList()" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="pbtn" data-act="ordCust">👤 Customer</button></div>
+    <div class="chips" id="ordChips"></div>
+    ${plats.length > 1 ? `<div class="chips" style="margin-top:-4px">${['all', ...plats].map(k => `<button class="chip ${UI.ordP === k ? 'on' : ''}" data-act="ordP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All platforms' : pIcon(k) + ' ' + (PLAT[k] || PLAT.other).n}</button>`).join('')}</div>` : ''}
+    <div id="ordList"></div>`,
+    after: drawOrdList
+  };
+};
+function ordRow(o, P) {
+  const due = oDue(o), st = oStatus(o), du = due > 0 ? dueInfo(o) : null, on = P && P.has(o.id), c = oCust(o), pd = oPaid(o);
+  const badge = st === 'paid' ? '<span class="bd bg">✓ Paid</span>' : st === 'partial' ? '<span class="bd ba">Part paid</span>' : '<span class="bd ba">Unpaid</span>';
+  return `<div class="urow ${du && du.late ? 'late' : ''}${P ? ' pick' + (on ? ' on' : '') : ''}" ${P ? `data-act="oSel" data-id="${o.id}"` : ''} data-lpo="${o.id}">
+    <div class="ur1" ${P ? '' : `data-act="go" data-v="order" data-id="${o.id}"`}>${pIcon(oPlat(o), 'm')}<div class="mid"><div class="t">${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</div><div class="s">${esc(oItems(o))}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}</div>
+      <div class="s2">${badge}${o.delivered ? '<span class="bd bb">📦 Delivered</span>' : ''}<span>${shortDate(o.date)}</span></div></div>
+      <div class="rt"><b class="uamt${due > 0 ? '' : ' pd'}">${money(due > 0 ? due : oTotal(o))}</b><div class="xs muted">${due > 0 ? (pd > 0 ? `paid ${money(pd)}` : `of ${money(oTotal(o))}`) : 'total'}</div></div></div>
+    ${due > 0 && !P ? `<div class="ur2"><span class="bd ${du.late ? 'bdr' : du.cls === 'soon' ? 'ba' : 'bn'}" data-act="setDue" data-id="${o.id}">${du.txt}</span><span class="ubtns"><button class="mb ok" data-act="addPay" data-id="${o.id}">${ic('plus', 's')}Pay</button><button class="mb" data-act="payFull" data-id="${o.id}">${ic('check', 's')}Full</button></span></div>` : ''}
+  </div>`;
+}
+window.drawOrdList = () => {
+  const base = ordBase(), f = UI.ordF, P = UI.selO;
+  const ch = $('#ordChips');
+  if (ch) ch.innerHTML = ORDF.map(([k, l]) => `<button class="chip ${f === k ? 'on' : ''}" data-act="ordF" data-k="${k}">${l}<small>${base.filter(o => ordHit(o, k)).length}</small></button>`).join('')
+    + (UI.ordC ? `<button class="chip f" data-act="ordCClr">👤 ${esc((custById(UI.ordC) || {}).name || 'Customer')} ✕</button>` : '');
+  const arr = base.filter(o => ordHit(o, f));
+  if (['due', 'unpaid', 'partial'].includes(f)) arr.sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999') || (b.date || '').localeCompare(a.date || ''));
+  else arr.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+  UI.ordShown = arr.map(o => o.id);
+  const el = $('#ordList'); if (!el) return;
+  el.innerHTML = arr.length ? `<div class="lhead"><span>${plural(arr.length, 'order')}${P ? '' : ' · hold one to select many'}</span>${P ? '' : '<button class="link" data-act="oSelStart">Select</button>'}</div><div class="lst">${arr.map(o => ordRow(o, P)).join('')}</div>${P ? oSelBar() : ''}`
+    : emptyHtml(liveOrders().length ? (f === 'due' && !UI.ordQ && !UI.ordC ? '🎉 All payments received!' : 'No matching orders.') : 'No orders yet.<br>Tap <b>+</b> above to make a sale.');
+};
+function oSelBar() {
+  return `<div class="selbar"><div class="st"><span>${UI.selO.size} selected</span><button class="link" data-act="oSelAll">Select all</button><button class="link muted" data-act="oSelEnd">Done</button></div>
+    <div class="bb3"><button class="btn sec" data-act="oBulkPaid">✅ Paid</button><button class="btn sec" data-act="oBulkDeliv">📦 Delivered</button><button class="btn bad" data-act="oBulkDelete">${ic('trash', 's')} Delete</button></div></div>`;
+}
+const oSelList = () => [...(UI.selO || [])].map(orderById).filter(o => o && linesOf(o).length);
+/* pay the rest of many orders at once */
+function bulkPay(orders, after) {
+  const L = orders.filter(o => oDue(o) > 0); if (!L.length) return toast('Nothing to pay: they are already paid');
+  const sum = r2(L.reduce((x, o) => x + oDue(o), 0)), t = today();
+  confirmBox(`Mark ${plural(L.length, 'order')} as paid?`, `<b>${money(sum)}</b> is added as paid today (${fmtDate(t)}), with each order's own payment method.`, 'Mark paid', () => {
+    L.forEach(o => { const amt = oDue(o); if (amt <= 0) return; o.payments.push({ id: uid(), amt, date: t < (o.date || '') ? o.date : t, method: o.method || 'other' }); o.dueDate = ''; logH('pay', `${oName(o)} paid the rest ${money(amt)} · fully paid`, 'order', o.id); });
+    save(); closeModal(); if (after) after(); render(true); toast(`✓ ${plural(L.length, 'order')} marked paid · ${money(sum)}`); return 'keep';
+  });
+}
+/* hold an order to start selecting */
+(() => {
+  let tm = null, sx = 0, sy = 0, eat = 0;
+  document.addEventListener('touchstart', e => { const el = e.target.closest('[data-lpo]'); clearTimeout(tm); tm = null; if (!el || UI.selO || e.touches.length > 1) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    tm = setTimeout(() => { tm = null; eat = Date.now(); try { if (navigator.vibrate) navigator.vibrate(25); } catch (x) { } UI.selO = new Set([el.dataset.lpo]); drawOrdList(); }, 550); }, { passive: true });
+  document.addEventListener('touchmove', e => { if (tm && (Math.abs(e.touches[0].clientX - sx) > 10 || Math.abs(e.touches[0].clientY - sy) > 10)) { clearTimeout(tm); tm = null; } }, { passive: true });
+  document.addEventListener('touchend', () => { clearTimeout(tm); tm = null; }, { passive: true });
+  window.addEventListener('click', e => { if (eat && Date.now() - eat < 700) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+})();
+/* delivered line on the order page */
+const _vOrder = VIEWS.order;
+VIEWS.order = p => {
+  const r = _vOrder(p), o = orderById(p.id); if (!o || !r || !r.html) return r;
+  const on = !!o.delivered;
+  r.html = `<div class="dlv ${on ? 'on' : ''}"><span class="e">${on ? '✅' : '📦'}</span><div class="mid"><b>${on ? 'Delivered' : 'Not delivered yet'}</b><span>${on ? 'On ' + fmtDate(o.delivered) : 'Mark it when the customer has everything'}</span></div><button class="mb ${on ? '' : 'ok'}" data-act="oDelivToggle" data-id="${o.id}">${on ? 'Undo' : 'Delivered'}</button></div>` + r.html;
+  return r;
+};
+
+/* ---- items: paid / unpaid + platform chips ---- */
+const _vItems = VIEWS.items;
+VIEWS.items = () => { const r = _vItems(); r.html = r.html.replace('placeholder="Search customer..."', 'placeholder="Search customer or item..."').replace('<div id="itemList"', '<div class="chips" id="itemChips"></div><div id="itemList"'); return r; };
+window.drawItemList = () => {
+  const q = (UI.itemQ || '').trim().toLowerCase();
+  const base = D.sales.filter(s => s.type === 'item' && orderOf(s) && (UI.itemF === 'all' || (s.itemType || 'other') === UI.itemF) && (!q || custName(s).toLowerCase().includes(q) || itemLabel(s).toLowerCase().includes(q)));
+  const plats = [...new Set(base.map(custPlat))];
+  if (UI.itemP && UI.itemP !== 'all' && !plats.includes(UI.itemP)) UI.itemP = 'all';
+  const hit = (s, k) => k === 'all' ? true : k === 'paid' ? isPaid(s) : !isPaid(s);
+  const ch = $('#itemChips');
+  if (ch) ch.innerHTML = [['all', 'All'], ['unpaid', 'Unpaid'], ['paid', 'Paid']].map(([k, l]) => `<button class="chip ${UI.itemS === k ? 'on' : ''}" data-act="itemS" data-k="${k}">${l}<small>${base.filter(s => hit(s, k)).length}</small></button>`).join('')
+    + (plats.length > 1 ? ['all', ...plats].map(k => `<button class="chip ${(UI.itemP || 'all') === k ? 'on' : ''}" data-act="itemP" data-k="${k}" style="display:flex;align-items:center;gap:6px">${k === 'all' ? 'All platforms' : pIcon(k) + ' ' + (PLAT[k] || PLAT.other).n}</button>`).join('') : '');
+  const arr = base.filter(s => hit(s, UI.itemS) && (!UI.itemP || UI.itemP === 'all' || custPlat(s) === UI.itemP)).sort(saleSort);
+  const el = $('#itemList'); if (el) el.innerHTML = arr.length ? arr.map(saleRow).join('') : emptyHtml(base.length ? 'No matching item sales.' : 'No item sales yet.<br>Use <b>🛒 New sale</b> to add one.');
+};
+
+/* ---- accounts and customers: Mark paid in the select bar ---- */
+aSelBar = function () {
+  const n = UI.selA.size;
+  return `<div class="selbar"><div class="st"><span>${n} selected</span><button class="link" data-act="aSelAll">Select all</button><button class="link muted" data-act="aSelEnd">Done</button></div>
+    <div class="bb3 b4"><button class="btn sec" data-act="aSelCat">💲 Price</button><button class="btn sec" data-act="aSelSkin">✨ Skin / Normal</button><button class="btn sec" data-act="aBulkPaid">✅ Mark paid</button><button class="btn bad" data-act="aSelBin">${ic('trash', 's')} Bin</button></div></div>`;
+};
+cSelBar = function () {
+  return `<div class="selbar"><div class="st"><span>${UI.selC.size} selected</span><button class="link" data-act="cSelAll">Select all</button><button class="link muted" data-act="cSelEnd">Done</button></div>
+    <div class="bb3 b2"><button class="btn sec" data-act="cBulkPaid">✅ Mark paid</button><button class="btn bad" data-act="cSelDel">${ic('trash', 's')} Delete</button></div></div>`;
+};
+
+/* ---- back / tab changes end a selection ---- */
+const _setTab = setTab; setTab = function (t, p) { UI.selO = null; return _setTab(t, p); };
+const _goO = go; go = function (v, p) { if (v !== 'orders' && v !== 'order') UI.selO = null; return _goO(v, p); };
+const _back = back; back = function () { if (UI.selO && $('#modal').classList.contains('hidden')) { UI.selO = null; render(true); return true; } return _back(); };
+window.onAndroidBack = () => back();
+
+/* ---- delete always asks first ---- */
+const _binAcct = binAcct;
+binAcct = function (id) {
+  const a = acctById(id); if (!a) return; const n = binDays();
+  confirmBox('Move to the bin?', `<b>${esc(a.email)}</b> goes to the bin. You can restore it from there${n ? ` for ${plural(n, 'day')}` : ''}.${a.status !== 'available' ? ' Its sale stays in your income.' : ''}`, 'Move to bin', () => { closeModal(); _binAcct(id); return 'keep'; }, true);
+};
+
+Object.assign(A, {
+  binAcct: d => binAcct(d.id),
+  lpBin: d => { closeModal(); binAcct(d.id); },
+  delProof: (d => x => confirmBox('Remove this screenshot?', 'The payment proof is removed from this order.', 'Remove', () => { closeModal(); d(x); return 'keep'; }, true))(A.delProof),
+  delCat: (d => x => confirmBox('Remove this price group?', `<b>$${esc(x.c)}</b> is removed from the list. Accounts keep their price.`, 'Remove', () => { closeModal(); d(x); return 'keep'; }, true))(A.delCat),
+  binDaysSheet: () => binDaysSheet(),
+  binDaysPick: d => { const i = $('#bin_days'); if (i) i.value = d.v; $$('[data-act="binDaysPick"]').forEach(b => b.classList.toggle('on', b.dataset.v === d.v)); },
+  binDaysSet: d => { D.settings.binDays = parseInt(d.v, 10) || 0; save(); const c = binClean(); render(true); toast(D.settings.binDays ? `✓ Saved · after ${plural(D.settings.binDays, 'day')}${c ? ` · ${plural(c, 'old account')} deleted` : ''}` : 'Bin auto-clean is off'); },
+  ordF: d => { UI.ordF = d.k; if (cur().v !== 'orders') go('orders'); else drawOrdList(); },
+  ordP: d => { UI.ordP = d.k; render(true); },
+  ordCClr: () => { UI.ordC = ''; drawOrdList(); },
+  ordCust: () => {
+    const L = D.customers.filter(c => custOrders(c).length).sort((a, b) => a.name.localeCompare(b.name));
+    if (!L.length) return toast('No customers with orders yet');
+    const list = q => L.filter(c => !q || custHit(c, q.toLowerCase())).slice(0, 60).map(c => `<div class="row" data-act="ordCPick" data-id="${c.id}" style="margin-bottom:6px">${pIcon(c.platform || 'other', 'm')}<div class="mid"><div class="t">${esc(c.name)}</div><div class="s">${plural(custOrders(c).length, 'order')}</div></div></div>`).join('') || '<div class="muted sm">No customer found</div>';
+    window._ordCList = list;
+    openModal(`<h3>👤 Filter by customer</h3><div class="srch" style="margin-bottom:10px">${ic('search')}<input placeholder="Customer name" oninput="document.getElementById('ordCL').innerHTML=_ordCList(this.value)" autocomplete="off"></div><div id="ordCL" style="max-height:52vh;overflow:auto">${list('')}</div>`);
+  },
+  ordCPick: d => { UI.ordC = d.id; closeModal(); if (cur().v !== 'orders') go('orders'); else render(true); },
+  oSelStart: () => { UI.selO = new Set(); drawOrdList(); },
+  oSel: d => { const S = UI.selO; if (!S) return go('order', { id: d.id }); S.has(d.id) ? S.delete(d.id) : S.add(d.id); drawOrdList(); },
+  oSelAll: () => { const all = UI.ordShown || []; if (all.every(id => UI.selO.has(id))) UI.selO.clear(); else all.forEach(id => UI.selO.add(id)); drawOrdList(); },
+  oSelEnd: () => { UI.selO = null; drawOrdList(); },
+  oBulkPaid: () => { const L = oSelList(); if (!L.length) return toast('Select orders first'); bulkPay(L, () => { UI.selO = null; }); },
+  oBulkDeliv: () => {
+    const L = oSelList(); if (!L.length) return toast('Select orders first');
+    const undo = L.every(o => o.delivered), prev = L.map(o => [o, o.delivered]), t = today();
+    L.forEach(o => { if (undo) delete o.delivered; else if (!o.delivered) o.delivered = t; });
+    logH('edit', `Marked ${plural(L.length, 'order')} ${undo ? 'not delivered' : 'delivered'}`); save(); UI.selO = null; render(true);
+    toast(`📦 ${plural(L.length, 'order')} ${undo ? 'marked not delivered' : 'marked delivered'}`, { label: 'Undo', fn: () => { prev.forEach(([o, v]) => { if (v) o.delivered = v; else delete o.delivered; }); save(); render(true); } });
+  },
+  oBulkDelete: () => {
+    const L = oSelList(); if (!L.length) return toast('Select orders first');
+    const accN = L.reduce((x, o) => x + linesOf(o).filter(s => s.accountId).length, 0), paid = r2(L.reduce((x, o) => x + oPaid(o), 0));
+    confirmBox(`Delete ${plural(L.length, 'order')}?`, `${accN ? `${plural(accN, 'account')} go back <b>In stock</b>. ` : ''}${paid ? `<b>${money(paid)}</b> of payments leave your income. ` : ''}This can't be undone.`, 'Delete', () => {
+      L.forEach(o => { logH('del', `Deleted order of ${oName(o)} (${money(oTotal(o))})`); deleteOrder(o); });
+      save(); UI.selO = null; closeModal(); render(true); toast(`🗑️ Deleted ${plural(L.length, 'order')}`); return 'keep';
+    }, true);
+  },
+  oDelivToggle: d => { const o = orderById(d.id); if (!o) return; if (o.delivered) delete o.delivered; else o.delivered = today(); logH('edit', `${oName(o)}: ${o.delivered ? 'marked delivered' : 'marked not delivered'}`, 'order', o.id); save(); render(true); toast(o.delivered ? '📦 Marked delivered' : 'Marked not delivered'); },
+  itemS: d => { UI.itemS = d.k; drawItemList(); },
+  itemP: d => { UI.itemP = d.k; drawItemList(); },
+  aSelGo: () => aSelStart(),
+  cSelGo: () => cSelStart(),
+  aBulkPaid: () => {
+    const L = aSelList(); if (!L.length) return toast('Select accounts first');
+    const os = [...new Set(L.map(a => orderOf(saleOfAcct(a))).filter(Boolean))];
+    if (!os.length) return toast('These accounts are not sold yet');
+    bulkPay(os, () => { UI.selA = null; });
+  },
+  cBulkPaid: () => {
+    const L = [...(UI.selC || [])].map(custById).filter(Boolean); if (!L.length) return toast('Select customers first');
+    bulkPay(L.flatMap(custOrders), () => { UI.selC = null; });
+  },
+  custOwe: () => { UI.custP = UI.custP === 'owe' ? 'all' : 'owe'; drawCustList(); }
+});
+
+/* ---- customer ranking: who spent the most ---- */
+Object.assign(UI, { rankP: 'all' });
+const RANKP = [['all', 'All time'], ['year', 'This year'], ['month', 'This month']];
+function rankList(per) {
+  const t = today(), from = per === 'month' ? t.slice(0, 7) : per === 'year' ? t.slice(0, 4) : '';
+  const m = {};
+  liveOrders().filter(o => !from || (o.date || '').startsWith(from)).forEach(o => {
+    const x = m[o.customerId] || (m[o.customerId] = { n: 0, spent: 0, paid: 0, last: '' });
+    x.n++; x.spent += oTotal(o); x.paid += oPaid(o); if ((o.date || '') > x.last) x.last = o.date;
+  });
+  return Object.entries(m).map(([id, x]) => ({ c: custById(id), x })).filter(r => r.c && r.x.spent > 0)
+    .sort((a, b) => b.x.spent - a.x.spent || b.x.n - a.x.n || a.c.name.localeCompare(b.c.name));
+}
+VIEWS.rank = () => {
+  const L = rankList(UI.rankP), tot = r2(L.reduce((x, r) => x + r.x.spent, 0)), rep = L.filter(r => r.x.n > 1).length;
+  const medal = i => i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `<b>#${i + 1}</b>`;
+  return {
+    title: '🏆 Top customers',
+    html: `<div class="chips" style="margin-top:0">${RANKP.map(([k, l]) => `<button class="chip ${UI.rankP === k ? 'on' : ''}" data-act="rankP" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="osum rksum"><div><b>${L.length}</b><span>buyers</span></div><div><b>${rep}</b><span>🔁 repeat buyers</span></div><div><b>${money(tot)}</b><span>total sales</span></div></div>
+    ${L.length ? `<div class="rklist">${L.map((r, i) => `<div class="row rk${i < 3 ? ' top' : ''}" data-act="go" data-v="cust" data-id="${r.c.id}"><span class="rkn">${medal(i)}</span>${custAv(r.c, 'm')}<div class="mid"><div class="t">${esc(r.c.name)} ${vipB(r.c)}</div><div class="s">${pIcon(r.c.platform || 'other')} ${plural(r.x.n, 'order')}${r.x.n > 1 ? ' <span class="bd bb">🔁 Repeat buyer</span>' : ''}</div></div><div class="rt"><b class="rkamt">${money(r.x.spent)}</b><div class="xs muted">${r.x.paid < r.x.spent ? `paid ${money(r.x.paid)}` : 'spent'}</div></div></div>`).join('')}</div>`
+      : emptyHtml('No sales in this time yet.')}`
+  };
+};
+const _vCustomers = VIEWS.customers;
+VIEWS.customers = () => {
+  const r = _vCustomers(), L = rankList('all'), top = L[0];
+  r.html = `<div class="rkbtn" data-act="go" data-v="rank"><span class="e">🏆</span><div class="mid"><b>Top customers</b><span>${top ? `#1 ${esc(top.c.name)} · ${money(top.x.spent)} · ${L.filter(x => x.x.n > 1).length} repeat buyers` : 'Ranked by money spent'}</span></div><span class="go">›</span></div>` + r.html;
+  return r;
+};
+A.rankP = d => { UI.rankP = d.k; render(true); };
+/* ---- reward: when a customer's spending reaches $200, they get 10% of it as a free item (e.g. $250 -> $25). After it is used, the count starts again ---- */
+const RW_MIN = 200, RW_PCT = 0.10;
+function rewardInfo(c) {
+  const os = liveOrders().filter(o => o.customerId === c.id).sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.createdAt || '').localeCompare(b.createdAt || ''));
+  let run = 0, left = 0, spent = 0, usedN = 0;
+  const avail = () => r2(left + (run >= RW_MIN ? run * RW_PCT : 0));
+  os.forEach(o => { const t = oTotal(o), u = num(o.reward); spent += t;
+    if (u > 0) { left = Math.max(0, r2(avail() - u)); run = 0; usedN++; }
+    run = r2(run + Math.max(0, t - u)); });
+  return { spent: r2(spent), run: r2(run), ready: avail(), need: Math.max(0, r2(RW_MIN - run)), usedN };
+}
+function cartCust() {
+  const F = UI.f || {}; if (F.customerId) return custById(F.customerId);
+  const n = (($('#f_name') || {}).value || F.name || '').trim().toLowerCase(); if (!n) return null;
+  return D.customers.find(c => c.name.trim().toLowerCase() === n && (!F.platform || !c.platform || c.platform === F.platform)) || null;
+}
+function cartReward() {
+  const F = UI.f; if (!F || !F.cart || F.orderId || !F.useReward) return 0;
+  const c = cartCust(); if (!c) return 0;
+  return Math.min(rewardInfo(c).ready, cartTotal());
+}
+function drawReward() {
+  const el = $('#cartReward'); if (!el) return;
+  const F = UI.f, c = F && F.cart && !F.orderId ? cartCust() : null, ri = c ? rewardInfo(c) : null;
+  if (!ri || ri.ready <= 0) { el.innerHTML = ''; if (F) F.useReward = false; return; }
+  const on = !!F.useReward, use = on ? Math.min(ri.ready, cartTotal()) : 0;
+  el.innerHTML = on ? `<div class="rwline on"><span class="e">🎁</span><div class="mid"><b>Reward used (free)</b><span>${money(ri.ready)} reward${ri.ready > use ? ` · ${money(r2(ri.ready - use))} stays for next time` : ''}</span></div><b class="rwamt">−${money(use)}</b><button class="xb" data-act="rwToggle" aria-label="Remove reward">✕</button></div>
+      <div class="ctotal"><span>To pay</span><b>${money(r2(cartTotal() - use))}</b></div>`
+    : `<button class="rwline" data-act="rwToggle"><span class="e">🎁</span><div class="mid"><b>Reward ready: ${money(ri.ready)}</b><span>Tap to use it as a free item on this sale</span></div><b class="rwamt">Use</b></button>`;
+}
+const _remainIn = window.remainIn;
+window.remainIn = () => { _remainIn(); drawReward(); };
+const _makeOrder = makeOrder;
+makeOrder = function (c, total, P) {
+  const use = UI.rwSaving ? Math.min(rewardInfo(c).ready, total) : 0;
+  const o = _makeOrder(c, r2(total - use), P);
+  if (use > 0) { o.reward = r2(use); logH('pay', `${c.name} used a ${money(use)} reward (free item)`, 'order', o.id); }
+  return o;
+};
+const _saveCart = saveCart;
+saveCart = function () { UI.rwSaving = !!(UI.f && UI.f.cart && !UI.f.orderId && UI.f.useReward); try { return _saveCart.apply(this, arguments); } finally { UI.rwSaving = false; } };
+document.addEventListener('input', e => { if (e.target && e.target.id === 'f_name') setTimeout(drawReward, 0); });
+const _pickCust = A.pickCust;
+const rwBar = ri => `<div class="rwbar"><i style="width:${Math.min(100, Math.round(ri.run / RW_MIN * 100))}%"></i></div>`;
+/* customer page */
+const rwCard = c => { const ri = rewardInfo(c);
+  return ri.ready > 0 ? `<div class="rwcard on"><span class="e">🎁</span><div class="mid"><b>Reward ready: ${money(ri.ready)}</b><span>Spent ${money(ri.run)}${ri.usedN ? ' since the last reward' : ''} · use it as a free item in New sale</span></div></div>`
+    : `<div class="rwcard"><span class="e">🎁</span><div class="mid"><b>${money(ri.need)} more for a reward</b><span>Spent ${money(ri.run)} of $200${ri.usedN ? ' since the last reward' : ''} · reward = 10% of what they spent</span>${rwBar(ri)}</div></div>`; };
+const _vCust = VIEWS.cust;
+VIEWS.cust = p => { const r = _vCust(p), c = custById(p.id); if (c && r && r.html) r.html = rwCard(c) + r.html; return r; };
+/* order page: reward used */
+const _vOrderRw = VIEWS.order;
+VIEWS.order = p => { const r = _vOrderRw(p), o = orderById(p.id); if (o && r && r.html && num(o.reward) > 0) r.html = `<div class="rwused">🎁 Reward used (free item): <b>−${money(o.reward)}</b></div>` + r.html; return r; };
+/* ranking: reward ready, or how close they are */
+const _vRank = VIEWS.rank;
+VIEWS.rank = () => {
+  const r = _vRank();
+  r.html = r.html.replace(/<div class="row rk([^"]*)" data-act="go" data-v="cust" data-id="([^"]+)">([\s\S]*?)<div class="rt">/g, (m, cls, id, mid) => {
+    const c = custById(id); if (!c) return m; const ri = rewardInfo(c);
+    const extra = ri.ready > 0 ? `<div class="rwtag">🎁 Reward ready: ${money(ri.ready)}</div>` : `<div class="rwprog">${rwBar(ri)}<span>${money(ri.need)} to a reward</span></div>`;
+    return `<div class="row rk${cls}" data-act="go" data-v="cust" data-id="${id}">${mid.replace(/<\/div>$/, '') + extra + '</div>'}<div class="rt">`;
+  });
+  r.html = r.html.replace('<div class="rklist">', `<div class="rwinfo">🎁 Spend <b>$200</b> or more → get <b>10%</b> of it as a free item (spent $250 = <b>$25 free</b>)</div><div class="rklist">`);
+  return r;
+};
+Object.assign(A, {
+  rwToggle: () => { UI.f.useReward = !UI.f.useReward; drawReward(); remainIn(); },
+  pickCust: d => { _pickCust(d); drawReward(); }
+});
 /* ================= init ================= */
 (async function init() {
   $('#backBtn').innerHTML = ic('back'); $('#hlogo').innerHTML = szLogo(); $('#lockIc').innerHTML = ic('lock');
