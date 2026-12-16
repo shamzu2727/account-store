@@ -804,7 +804,7 @@ function moneyK(n) { const v = Number(n) || 0; if (Math.abs(v) >= 1e6) return '$
 const fmtQty = n => (Number(n) || 0).toLocaleString('en-US');
 function hashPin(p) { let x = 5381; const s = 'gsm#' + p; for (let i = 0; i < s.length; i++) x = ((x << 5) + x + s.charCodeAt(i)) | 0; return 'h' + (x >>> 0).toString(36); }
 const clamp = v => Math.max(0, Math.min(MAX, Math.round(num(v))));
-const LVMAX = 999;
+const LVMAX = 99;
 const clampL = v => Math.max(0, Math.min(LVMAX, Math.round(num(v))));
 const hasV = v => v !== '' && v != null;
 
@@ -1100,9 +1100,10 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.6.1';
+const APP_VER = '1.6.2';
 const CHANGES = [
-  ['1.6.1', ['HP and Attack can not go above 750 any more (Level above 999) - the box stops at the max', 'Red CP / Blue CP / Green CP are gone from Items even if you sold them before; old sales keep their name and picture', 'iPhone: app updates show up faster']],
+  ['1.6.2', ['Level can not go above 99 any more - the box stops at 99']],
+  ['1.6.1', ['HP and Attack can not go above 750 any more  - the box stops at the max', 'Red CP / Blue CP / Green CP are gone from Items even if you sold them before; old sales keep their name and picture', 'iPhone: app updates show up faster']],
   ['1.6', ['New Rank item types with the real game rank pictures: Grand Elite, Legend, Great Legend, Ultimate Legend, Titan, Mighty Titan', 'Green CP, Red CP and Blue CP removed from Items (CP Fix stays)']],
   ['1.5.1', ['The new cart icon everywhere (Items New sale button, customer page, orders, history) instead of the old 🛒 emoji', 'Unban item has its own gold padlock picture']],
   ['1.5', ['Home: new New sale button (cart with a + mark)', 'Skin accounts show the real Skin picture everywhere (Home, Accounts, filters, account form)', 'Home: the "Time for a backup" box has an ✕ to close it (Settings → Backup file can show it again)']],
