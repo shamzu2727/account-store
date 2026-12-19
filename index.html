@@ -551,7 +551,8 @@ input,select,textarea{border-radius:12px}
 .vbal{background:linear-gradient(135deg,#43237c,#1b1038)}.vbal::before{border-color:rgba(255,255,255,.08)}
 .vrow{cursor:pointer}.vrow .mid{flex:1;min-width:0}.vrow .mid b{display:block;font-size:15px}.vrow .mid span{display:block;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.vic.g,.vamt.g{color:var(--ok)}.vic.g{background:var(--okbg)}.vic.t,.vamt.t{color:var(--warn)}.vic.t{background:var(--warnbg)}.vamt{white-space:nowrap;font-variant-numeric:tabular-nums}
-#hlogo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hlogo{position:relative;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#hlogo *{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hlogo.vh::after{content:"";position:absolute;inset:-5px;border-radius:16px;border:3px solid #a78bfa;opacity:0;animation:vh 3s linear forwards;pointer-events:none}@keyframes vh{0%,30%{opacity:0;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
 .qa2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
 .qa2 button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--tx);padding:0}
 .qa2 i{width:56px;height:56px;border-radius:19px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:22px}
@@ -3257,17 +3258,26 @@ Object.assign(A, {
     const a = $('#vn1').value; if (!/^\d{4,6}$/.test(a)) { toast('PIN must be 4–6 digits'); return false; } if (a !== $('#vn2').value) { toast('PINs do not match'); return false; }
     D.settings.vaultPin = hashPin('vault:' + a); save(); closeModal(); toast('Vault PIN changed ✓'); return 'keep'; })
 });
-/* the secret: hold the SZ logo on Home for 3 seconds */
+/* the secret: hold the SZ logo on Home for 3 seconds (or tap it 5 times fast) */
 (() => {
-  let t = null, x0 = 0, y0 = 0;
-  const stop = () => { if (t) { clearTimeout(t); t = null; } };
-  const start = (x, y) => { stop(); x0 = x; y0 = y; t = setTimeout(() => { t = null; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} vaultAsk(); }, 3000); };
+  let t = null, x0 = 0, y0 = 0, taps = [];
   const lg = () => document.getElementById('hlogo');
-  document.addEventListener('touchstart', e => { if (e.touches.length === 1 && lg() && lg().contains(e.target)) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-  document.addEventListener('touchmove', e => { if (t && (Math.abs(e.touches[0].clientX - x0) > 12 || Math.abs(e.touches[0].clientY - y0) > 12)) stop(); }, { passive: true });
-  document.addEventListener('touchend', stop, { passive: true }); document.addEventListener('touchcancel', stop, { passive: true });
-  document.addEventListener('mousedown', e => { if (lg() && lg().contains(e.target)) start(e.clientX, e.clientY); });
-  document.addEventListener('mouseup', stop);
+  const onLogo = e => { const l = lg(); return !!(l && !l.classList.contains('hidden') && e.target && l.contains(e.target)); };
+  const stop = () => { if (t) { clearTimeout(t); t = null; } const l = lg(); if (l) l.classList.remove('vh'); };
+  const fire = () => { stop(); taps = []; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} if ($('#modal').classList.contains('hidden')) vaultAsk(); };
+  const start = (x, y) => { stop(); x0 = x; y0 = y; const l = lg(); if (l) { void l.offsetWidth; l.classList.add('vh'); } t = setTimeout(fire, 3000); };
+  const tap = () => { const n = Date.now(); taps = taps.filter(x => n - x < 2000); taps.push(n); if (taps.length >= 5) fire(); };
+  const moved = (x, y) => Math.abs(x - x0) > 30 || Math.abs(y - y0) > 30;
+  /* touch: preventDefault stops iPhone's own long-press (text select / picture menu), which used to cancel the hold */
+  document.addEventListener('touchstart', e => { if (!onLogo(e) || e.touches.length !== 1) return; e.preventDefault(); start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
+  document.addEventListener('touchmove', e => { if (t && moved(e.touches[0].clientX, e.touches[0].clientY)) stop(); }, { passive: true });
+  document.addEventListener('touchend', e => { const was = !!t; stop(); if (was && onLogo(e)) tap(); }, { passive: true });
+  /* mouse / pen (desktop, preview) */
+  document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || !onLogo(e)) return; start(e.clientX, e.clientY); });
+  document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && t && moved(e.clientX, e.clientY)) stop(); });
+  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') return; const was = !!t; stop(); if (was && onLogo(e)) tap(); });
+  document.addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') stop(); });
+  document.addEventListener('contextmenu', e => { if (onLogo(e)) e.preventDefault(); });
 })();
 
 /* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
