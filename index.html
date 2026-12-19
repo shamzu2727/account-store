@@ -548,6 +548,10 @@ input,select,textarea{border-radius:12px}
 .bal .br div{background:rgba(255,255,255,.12);border-radius:14px;padding:9px 11px;font-size:12px}
 .bal .br b{display:block;font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
 .bal .br .w b{color:#FFC861}
+.vbal{background:linear-gradient(135deg,#43237c,#1b1038)}.vbal::before{border-color:rgba(255,255,255,.08)}
+.vrow{cursor:pointer}.vrow .mid{flex:1;min-width:0}.vrow .mid b{display:block;font-size:15px}.vrow .mid span{display:block;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.vic.g,.vamt.g{color:var(--ok)}.vic.g{background:var(--okbg)}.vic.t,.vamt.t{color:var(--warn)}.vic.t{background:var(--warnbg)}.vamt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#hlogo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .qa2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
 .qa2 button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--tx);padding:0}
 .qa2 i{width:56px;height:56px;border-radius:19px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:22px}
@@ -898,6 +902,7 @@ function migrate() {
   if (!Array.isArray(D.settings.stockRules)) D.settings.stockRules = [];
   if (D.settings.waOn === undefined) D.settings.waOn = false;
   D.orders.forEach(o => { if (!Array.isArray(o.proofs)) o.proofs = []; });
+  if (D.vault !== undefined && !Array.isArray(D.vault)) D.vault = [];
   if (!D.version || D.version < 2) {
     D.accounts.forEach(a => {
       const st = a.stats || {};
@@ -1101,8 +1106,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.7.0';
+const APP_VER = '1.8.0';
 const CHANGES = [
+  ['1.8.0', ['Small improvements']],
   ['1.7.0', ['New GitHub sync (Settings → Advanced): your data is copied to your own private GitHub repo, so Claude can remind you every morning who owes money and add sales or payments you send in chat', 'Photos, payment screenshots and account passwords stay on the phone only', 'The GitHub token is saved only on this phone (not in backups, not sent to the PC)']],
   ['1.6.2', ['Level can not go above 99 any more - the box stops at 99']],
   ['1.6.1', ['HP and Attack can not go above 750 any more  - the box stops at the max', 'Red CP / Blue CP / Green CP are gone from Items even if you sold them before; old sales keep their name and picture', 'iPhone: app updates show up faster']],
@@ -1204,6 +1210,7 @@ function back() {
 window.onAndroidBack = () => back();
 function render(keep) {
   const c = cur(), view = $('#view'), st = view.scrollTop;
+  if (c.v !== 'vault') UI.vaultOpen = false;   /* the Vault locks when you leave it */
   let r;
   try { r = (VIEWS[c.v] || VIEWS.home)(c.p); } catch (e) { console.error(e); r = { title: 'Oops', html: `<div class="empty">Something went wrong.<br><small>${esc(e.message)}</small></div>` }; }
   const sub = NAV.stack.length > 1;
@@ -2658,7 +2665,7 @@ function pinKey(k) {
     else { const d = $('#dots'); d.classList.add('shake'); setTimeout(() => { d.classList.remove('shake'); UI.pin = ''; drawDots(); }, 380); }
   }
 }
-window.onAppPause = () => { UI.pausedAt = Date.now(); };
+window.onAppPause = () => { UI.pausedAt = Date.now(); if (UI.vaultOpen) { UI.vaultOpen = false; closeModal(); setTab('home'); } };
 window.onAppResume = () => { if (D.syncMeta && D.syncMeta.on && waCanLink()) setTimeout(() => syncNow(true), 800); if (ghReady()) setTimeout(() => ghSyncNow(true), 900); refreshFolder(); if (D.settings.pinHash && UI.pausedAt && Date.now() - UI.pausedAt > 30000) showLock(); UI.pausedAt = 0; };
 document.addEventListener('visibilitychange', () => { if (isAndroid) return; if (document.hidden) window.onAppPause(); else window.onAppResume(); });
 
@@ -3177,6 +3184,91 @@ Object.assign(A, {
   },
   ghForget: () => confirmBox('Change repo or token?', 'The token is removed from this phone and sync turns off. Your data stays on the phone and in GitHub.', 'Remove token', () => { const M = ghM(); M.token = ''; M.on = false; M.err = ''; ghSaveMeta(); closeModal(); render(true); toast('Token removed'); return 'keep'; })
 });
+
+/* ================= VAULT (hidden: hold the SZ logo on Home for 3 seconds) =================
+   A private money log with one person who keeps your money (Kimby by default):
+   money you gave them to keep, and money you took back. Not shown anywhere else in the app,
+   not in History. Own PIN. Entries live in D.vault (synced to GitHub like the rest). */
+const vList = () => Array.isArray(D.vault) ? D.vault : (D.vault = []);
+const vWho = () => (D.settings.vaultWho || 'Kimby').trim() || 'Kimby';
+const vEntries = () => vList().filter(e => e && !e.deleted).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
+const vSum = k => r2(vEntries().filter(e => e.kind === k).reduce((x, e) => x + num(e.amt), 0));
+const vBal = () => r2(vSum('give') - vSum('take'));
+function vaultAsk() {
+  if (!D.settings.vaultPin) return formModal('🔐 New Vault', `<div class="hint" style="margin:0 0 10px">A hidden page for the money ${esc(vWho())} keeps for you. Hold the SZ logo on Home for 3 seconds to open it. Pick a PIN for it (it can be different from the app PIN).</div><label class="lbl">Vault PIN (4–6 digits)</label><input id="vp1" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><label class="lbl" style="margin-top:12px">Confirm PIN</label><input id="vp2" type="password" inputmode="numeric" maxlength="6" autocomplete="off">`, 'Make Vault', () => {
+    const a = $('#vp1').value, b = $('#vp2').value;
+    if (!/^\d{4,6}$/.test(a)) { toast('PIN must be 4–6 digits'); return false; }
+    if (a !== b) { toast('PINs do not match'); return false; }
+    D.settings.vaultPin = hashPin('vault:' + a); save(); closeModal(); UI.vaultOpen = true; go('vault'); return 'keep';
+  });
+  formModal('🔐 Vault', `<label class="lbl">Vault PIN</label><input id="vpin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter')A.modalOk()">`, 'Open', () => {
+    if (hashPin('vault:' + $('#vpin').value) !== D.settings.vaultPin) { $('#vpin').value = ''; toast('Wrong PIN'); return false; }
+    closeModal(); UI.vaultOpen = true; go('vault'); return 'keep';
+  });
+  setTimeout(() => { const i = $('#vpin'); if (i) i.focus(); }, 250);
+}
+VIEWS.vault = () => {
+  if (!UI.vaultOpen) { setTimeout(() => setTab('home'), 0); return { title: '', html: '' }; }
+  const L = vEntries(), bal = vBal(), who = esc(vWho());
+  let rows = '', day = '';
+  L.forEach(e => {
+    if (e.date !== day) { if (day) rows += '</div>'; day = e.date; rows += `<div class="day">${day === today() ? 'Today' : fmtDate(day)}</div><div class="lst vlst">`; }
+    const g = e.kind === 'give';
+    rows += `<div class="vrow" data-act="vEdit" data-id="${esc(e.id)}"><span class="vic ${g ? 'g' : 't'}">${g ? '↗' : '↙'}</span><div class="mid"><b>${g ? 'Gave to ' + who : 'Took back'}</b><span>${e.note ? esc(e.note) : (g ? 'Kept for you' : 'Back to you')}</span></div><b class="vamt ${g ? 'g' : 't'}">${g ? '+' : '−'}${money(e.amt)}</b></div>`;
+  });
+  if (day) rows += '</div>';
+  return {
+    title: '🔐 Vault',
+    actions: `<button class="tb" data-act="vLock" aria-label="Lock">${ic('lock')}</button>`,
+    html: `<div class="bal vbal"><div class="bl">With ${who} now</div><div class="bv">${money(bal)}</div>
+      <div class="br"><div>Gave<b>${money(vSum('give'))}</b></div><div>Took back<b>${money(vSum('take'))}</b></div><div>Times<b>${L.length}</b></div></div></div>
+      <div class="two" style="margin:14px 0 4px"><button class="btn" data-act="vAdd" data-k="give">↗ Gave to ${who}</button><button class="btn sec" data-act="vAdd" data-k="take">↙ Took back</button></div>
+      ${L.length ? rows : emptyHtml(`Nothing yet.<br>Tap <b>Gave to ${who}</b> when you give money to keep.`)}
+      <div class="sh" style="margin-top:18px"><h3>Vault settings</h3></div>
+      <div class="two"><button class="btn sec sm" data-act="vName">Change name</button><button class="btn sec sm" data-act="vPin">Change PIN</button></div>
+      <div class="hint" style="margin-top:10px">Hidden page: not in History, search or Home. Hold the SZ logo on Home for 3 seconds to come back. It locks when you leave it.</div>`
+  };
+};
+function vForm(e, kind) {
+  const isNew = !e, k = e ? e.kind : kind, who = esc(vWho());
+  formModal(isNew ? (k === 'give' ? `↗ Gave to ${who}` : `↙ Took back from ${who}`) : 'Edit', `
+    ${isNew ? '' : `<div class="two" style="margin-bottom:12px"><button class="btn sm ${k === 'give' ? '' : 'sec'}" onclick="UI.vk='give';this.className='btn sm';this.nextElementSibling.className='btn sm sec'">↗ Gave</button><button class="btn sm ${k === 'take' ? '' : 'sec'}" onclick="UI.vk='take';this.className='btn sm';this.previousElementSibling.className='btn sm sec'">↙ Took back</button></div>`}
+    <label class="lbl">Amount ($)</label><input id="vAmt" inputmode="decimal" placeholder="0" value="${e ? esc(e.amt) : ''}">
+    <label class="lbl" style="margin-top:12px">Date</label><input id="vDate" type="date" value="${esc(e ? e.date : today())}">
+    <label class="lbl" style="margin-top:12px">Note</label><input id="vNote" placeholder="optional" value="${e ? esc(e.note || '') : ''}">
+    ${isNew ? '' : `<button class="btn bad sm full" style="margin-top:14px" data-act="vDel" data-id="${esc(e.id)}">${ic('trash', 's')} Delete</button>`}`, 'Save', () => {
+    const v = $('#vAmt').value.trim(), d = $('#vDate').value || today(), note = $('#vNote').value.trim();
+    if (!validPrice(v)) { toast('Enter a valid amount'); return false; }
+    const kk = isNew ? k : (UI.vk || e.kind);
+    if (isNew) vList().push({ id: uid(), kind: kk, amt: r2(num(v)), date: d, note, who: vWho(), createdAt: nowIso() });
+    else Object.assign(e, { kind: kk, amt: r2(num(v)), date: d, note, updatedAt: nowIso() });
+    UI.vk = null; save(); closeModal(); render(true); toast('Saved ✓'); return 'keep';
+  });
+  UI.vk = k; setTimeout(() => { const i = $('#vAmt'); if (i && isNew) i.focus(); }, 250);
+}
+Object.assign(A, {
+  vLock: () => { UI.vaultOpen = false; setTab('home'); toast('🔐 Vault locked'); },
+  vAdd: d => vForm(null, d.k),
+  vEdit: d => { const e = vList().find(x => x.id === d.id); if (e) vForm(e); },
+  vDel: d => { const e = vList().find(x => x.id === d.id); if (!e) return; closeModal(); confirmBox('Delete this entry?', `${e.kind === 'give' ? 'Gave' : 'Took back'} ${money(e.amt)} on ${fmtDate(e.date)}.`, 'Delete', () => { D.vault = vList().filter(x => x.id !== e.id); save(); render(true); toast('Deleted'); }, true); },
+  vName: () => formModal('Name', `<label class="lbl">Who keeps your money</label><input id="vWho" value="${esc(vWho())}" maxlength="30">`, 'Save', () => { const n = $('#vWho').value.trim(); if (!n) { toast('Type a name'); return false; } D.settings.vaultWho = n; save(); closeModal(); render(true); toast('Saved ✓'); return 'keep'; }),
+  vPin: () => formModal('Change Vault PIN', `<label class="lbl">Old PIN</label><input id="vo" type="password" inputmode="numeric" maxlength="6"><label class="lbl" style="margin-top:12px">New PIN (4–6 digits)</label><input id="vn1" type="password" inputmode="numeric" maxlength="6"><label class="lbl" style="margin-top:12px">Confirm new PIN</label><input id="vn2" type="password" inputmode="numeric" maxlength="6">`, 'Save PIN', () => {
+    if (hashPin('vault:' + $('#vo').value) !== D.settings.vaultPin) { toast('Old PIN is wrong'); return false; }
+    const a = $('#vn1').value; if (!/^\d{4,6}$/.test(a)) { toast('PIN must be 4–6 digits'); return false; } if (a !== $('#vn2').value) { toast('PINs do not match'); return false; }
+    D.settings.vaultPin = hashPin('vault:' + a); save(); closeModal(); toast('Vault PIN changed ✓'); return 'keep'; })
+});
+/* the secret: hold the SZ logo on Home for 3 seconds */
+(() => {
+  let t = null, x0 = 0, y0 = 0;
+  const stop = () => { if (t) { clearTimeout(t); t = null; } };
+  const start = (x, y) => { stop(); x0 = x; y0 = y; t = setTimeout(() => { t = null; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} vaultAsk(); }, 3000); };
+  const lg = () => document.getElementById('hlogo');
+  document.addEventListener('touchstart', e => { if (e.touches.length === 1 && lg() && lg().contains(e.target)) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  document.addEventListener('touchmove', e => { if (t && (Math.abs(e.touches[0].clientX - x0) > 12 || Math.abs(e.touches[0].clientY - y0) > 12)) stop(); }, { passive: true });
+  document.addEventListener('touchend', stop, { passive: true }); document.addEventListener('touchcancel', stop, { passive: true });
+  document.addEventListener('mousedown', e => { if (lg() && lg().contains(e.target)) start(e.clientX, e.clientY); });
+  document.addEventListener('mouseup', stop);
+})();
 
 /* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
 const WA_PORT = 8787;
