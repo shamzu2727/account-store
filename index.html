@@ -1108,8 +1108,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.8.1';
+const APP_VER = '1.8.2';
 const CHANGES = [
+  ['1.8.2', ['Home: the GitHub sync bar has an ✕ to hide it. It still syncs by itself, and the bar comes back only if a sync fails. Settings → GitHub sync can show it again']],
   ['1.8.1', ['Small fixes']],
   ['1.8.0', ['Small improvements']],
   ['1.7.0', ['New GitHub sync (Settings → Advanced): your data is copied to your own private GitHub repo, so Claude can remind you every morning who owes money and add sales or payments you send in chat', 'Photos, payment screenshots and account passwords stay on the phone only', 'The GitHub token is saved only on this phone (not in backups, not sent to the PC)']],
@@ -1329,7 +1330,7 @@ VIEWS.home = () => {
       <button data-act="accSec" data-s="skin"><i>${skIco()}</i>Skins · ${skinStock.length}</button>
     </div>
     ${D.syncMeta && D.syncMeta.on ? syncBarHtml() : ''}
-    ${ghReady() ? ghBarHtml() : ''}
+    ${ghBarShow() ? ghBarHtml() : ''}
 
     <div class="sh"><h3>Recent sales</h3>${recent.length ? '<button class="link" data-act="tab" data-tab="reports">Income</button>' : ''}</div>
     ${recent.length ? rec : emptyHtml('No sales yet.<br>Start with <b>' + cartIc() + ' New sale</b> or <b>Add account</b> above.')}`
@@ -3156,8 +3157,10 @@ function ghSoon() { if (!ghReady()) return; clearTimeout(ghTimer); ghTimer = set
 const ghAgo = () => { const M = ghM(); if (!M.last) return 'Not synced yet'; const m = Math.round((Date.now() - new Date(M.last).getTime()) / 60000); return m < 1 ? 'Synced just now' : m < 60 ? `Synced ${m} min ago` : `Synced ${fmtDate(M.last.slice(0, 10))}`; };
 function ghBarHtml() {
   const M = ghM();
-  return `<div class="alert" id="ghBar" style="background:var(--card);border:1px solid var(--line)" data-act="ghSync"><span class="ae">☁️</span><div><b id="ghTxt">${UI.ghBusy ? 'Syncing...' : ghAgo()}</b>${M.dirty ? 'Changes waiting · ' : ''}${M.err && !UI.ghBusy ? '⚠ ' + esc(M.err) + ' · ' : ''}Tap to sync with GitHub</div></div>`;
+  return `<div class="alert" id="ghBar" style="background:var(--card);border:1px solid var(--line)" data-act="ghSync"><span class="ae">☁️</span><div><b id="ghTxt">${UI.ghBusy ? 'Syncing...' : ghAgo()}</b>${M.dirty ? 'Changes waiting · ' : ''}${M.err && !UI.ghBusy ? '⚠ ' + esc(M.err) + ' · ' : ''}Tap to sync with GitHub</div><button class="tb" style="margin-left:auto;width:34px;height:34px;flex:none" aria-label="Hide" data-act="ghBarHide">✕</button></div>`;
 }
+/* the Home bar shows only when you want it, or when a sync went wrong */
+const ghBarShow = () => ghReady() && (!ghM().barHide || !!ghM().err);
 function ghDraw(t) { const el = $('#ghTxt'); if (el) el.textContent = t || ghAgo(); }
 function ghCardHtml() {
   const M = ghM(), set = !!(M.repo && M.token);
@@ -3166,14 +3169,18 @@ function ghCardHtml() {
     ${set ? `<label class="tick" style="margin-top:4px;color:var(--txt)"><input type="checkbox" ${M.on ? 'checked' : ''} onchange="ghToggle(this.checked)"> Sync with GitHub</label>
       <div class="lines" style="margin-top:8px"><div><span>Repo</span><span>${esc(M.repo)}</span></div><div><span>Token</span><span>Saved on this phone</span></div><div><span>Status</span><span>${M.on ? esc(ghAgo()) : 'Off'}</span></div></div>
       ${M.err ? `<div class="alert bad" style="margin:10px 0 0"><span class="ae">⚠️</span><div><b>Last sync failed</b>${esc(M.err)}</div></div>` : ''}
+      <label class="tick" style="margin-top:10px;color:var(--txt)"><input type="checkbox" ${M.barHide ? '' : 'checked'} onchange="ghBarSet(this.checked)"> Show the sync bar on Home</label>
+      <div class="hint">When it is hidden, it still syncs by itself, and the bar comes back only if a sync fails.</div>
       <div class="two" style="margin-top:10px"><button class="btn" data-act="ghSync">☁️ Sync now</button><button class="btn sec" data-act="ghForget">Change repo or token</button></div>`
     : `<label class="lbl" style="margin-top:4px">Private repo</label><input id="ghRepo" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="your-name/account-store-data" value="${esc(M.repo || '')}">
       <label class="lbl" style="margin-top:10px">Token</label><input id="ghTok" type="password" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
       <div class="hint">Make a fine-grained token on GitHub for only this repo, with <b>Contents: Read and write</b>. It is saved only on this phone (not in backups, not sent to the PC).</div>
       <button class="btn full" style="margin-top:10px" data-act="ghConnect">Connect and sync</button>`}</div>`;
 }
+window.ghBarSet = on => { ghM().barHide = !on; ghSaveMeta(); toast(on ? 'Sync bar shows on Home' : 'Sync bar hidden'); };
 window.ghToggle = on => { const M = ghM(); M.on = on; if (on) M.dirty = true; ghSaveMeta(); render(true); if (on) ghSyncNow(false); else toast('GitHub sync off'); };
 Object.assign(A, {
+  ghBarHide: () => { ghM().barHide = true; ghSaveMeta(); render(true); toast('Hidden. Settings → GitHub sync can show it again'); },
   ghSync: () => { if (!ghReady()) return toast('Turn on GitHub sync in Settings → Advanced'); ghSyncNow(false); },
   ghConnect: async () => {
     const repo = ($('#ghRepo').value || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, ''), token = ($('#ghTok').value || '').trim();
