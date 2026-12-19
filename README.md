@@ -2,6 +2,7 @@
 Shenzo Account Store as an iPhone web app (GitHub Pages).
 Your data stays on the phone (IndexedDB). Make backups from the app.
 
+v1.8.0: small improvements.
 v1.7.0: GitHub sync (Settings → Advanced): a copy of the data in your own private GitHub repo (`store.json`), two way, so Claude can read it and add changes from chat. Photos, payment screenshots and account passwords stay on the phone. File format: `docs/DATA-FORMAT.md`.
 
 v1.5.1: cart icon everywhere, Unban padlock picture.
