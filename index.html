@@ -957,6 +957,7 @@ function loadData() {
 }
 function save() {
   if (D.syncMeta && D.syncMeta.on && !UI.syncApplying) { D.syncMeta.dirty = true; if (typeof syncSoon === 'function') syncSoon(); }
+  if (!UI.ghApplying) { UI.ghChg = (UI.ghChg || 0) + 1; if (D.ghSync && D.ghSync.on) { D.ghSync.dirty = true; if (typeof ghSoon === 'function') ghSoon(); } }
   try { const s = JSON.stringify(D); if (isAndroid) { if (Android.save(s) === false) throw 0; } else if (WEB.db) { WEB.raw = s; webQueue(() => idbDo('kv', 'readwrite', st => st.put(s, KEY))); } else localStorage.setItem(KEY, s); }
   catch (e) { toast('⚠ Save failed! Please make a backup.'); }
 }
@@ -1100,8 +1101,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.6.2';
+const APP_VER = '1.7.0';
 const CHANGES = [
+  ['1.7.0', ['New GitHub sync (Settings → Advanced): your data is copied to your own private GitHub repo, so Claude can remind you every morning who owes money and add sales or payments you send in chat', 'Photos, payment screenshots and account passwords stay on the phone only', 'The GitHub token is saved only on this phone (not in backups, not sent to the PC)']],
   ['1.6.2', ['Level can not go above 99 any more - the box stops at 99']],
   ['1.6.1', ['HP and Attack can not go above 750 any more  - the box stops at the max', 'Red CP / Blue CP / Green CP are gone from Items even if you sold them before; old sales keep their name and picture', 'iPhone: app updates show up faster']],
   ['1.6', ['New Rank item types with the real game rank pictures: Grand Elite, Legend, Great Legend, Ultimate Legend, Titan, Mighty Titan', 'Green CP, Red CP and Blue CP removed from Items (CP Fix stays)']],
@@ -1317,6 +1319,7 @@ VIEWS.home = () => {
       <button data-act="accSec" data-s="skin"><i>${skIco()}</i>Skins · ${skinStock.length}</button>
     </div>
     ${D.syncMeta && D.syncMeta.on ? syncBarHtml() : ''}
+    ${ghReady() ? ghBarHtml() : ''}
 
     <div class="sh"><h3>Recent sales</h3>${recent.length ? '<button class="link" data-act="tab" data-tab="reports">Income</button>' : ''}</div>
     ${recent.length ? rec : emptyHtml('No sales yet.<br>Start with <b>' + cartIc() + ' New sale</b> or <b>Add account</b> above.')}`
@@ -2541,6 +2544,7 @@ function setItems() {
         ${fo.error ? `<div class="alert bad" style="margin:10px 0 0"><span class="ae">⚠️</span><div><b>Could not save to this folder</b>Tap <b>Change folder</b> and pick the same folder again to give the app permission.</div></div>` : ''}
         <div class="two" style="margin-top:10px"><button class="btn sm sec" data-act="pickFolder">Change folder</button><button class="btn sm sec" data-act="restoreFolder">Restore from folder</button></div>`
       : `<div class="hint" style="margin:0 0 10px">Pick a folder on your phone (e.g. Documents). All data is saved there, so it is safe even if you uninstall the app.</div><button class="btn full" data-act="pickFolder">${ic('folder', 's')} Choose folder</button>`}</div>` : ''}`; } }] : []),
+    { k: 'ghsync', g: 'Advanced', e: '☁️', t: 'GitHub sync', sub: ghReady() ? (ghM().err ? '⚠ ' + ghM().err : ghAgo()) : 'Off', warn: !!(ghReady() && ghM().err), kw: 'github sync cloud claude private repo token reminder online', html: () => ghCardHtml() },
     { k: 'sync', g: 'Advanced', e: '🔄', t: 'Sync with PC', sub: D.syncMeta && D.syncMeta.on ? syncAgo() : 'Off', kw: 'sync pc android iphone same data share phones backup', html: () => syncCardHtml() },
     { k: 'adv', g: 'Advanced', e: '🧩', t: 'WhatsApp emails (LD Bot Studio)', sub: S.waOn ? 'On · shows on Home' : 'Off', kw: 'whatsapp emails ld bot studio pc link advanced option', html: () => `<div class="card"><label class="lbl">🧩 Advanced options</label>
       <label class="tick" style="margin-top:4px;color:var(--txt)"><input type="checkbox" ${D.settings.waOn ? 'checked' : ''} onchange="D.settings.waOn=this.checked;save();toast(this.checked?'WhatsApp emails on ✓':'WhatsApp emails off');render(true)"> 📧 WhatsApp emails (LD Bot Studio)</label>
@@ -2608,7 +2612,8 @@ window.setIPrice = (k, el) => { const t = D.settings.itemTypes.find(x => x.k ===
 /* full backup: data + Media photos, so the other phone looks the same */
 function fullBackup() {
   const media = mediaList().map(m => ({ name: m.name, time: m.time, data: mediaSrc(m.name) })).filter(m => m.data && String(m.data).startsWith('data:'));
-  return JSON.stringify(Object.assign({}, D, { _media: media, _from: isAndroid ? 'android' : 'iphone', _at: nowIso() }));
+  const o = Object.assign({}, D, { _media: media, _from: isAndroid ? 'android' : 'iphone', _at: nowIso() }); delete o.ghSync;   /* the GitHub token never goes into a backup file */
+  return JSON.stringify(o);
 }
 function sendBackup() {
   const json = fullBackup(), name = 'AccountStore-backup-' + today() + '.json';
@@ -2634,7 +2639,7 @@ function restoreFrom(obj, label) {
   const media = Array.isArray(obj._media) ? obj._media : [], from = obj._from;
   confirmBox('Restore backup?', `${esc(label)}${from ? `<br>From: <b>${from === 'android' ? 'Android phone' : 'iPhone'}</b>${obj._at ? ' · ' + fmtDate(String(obj._at).slice(0, 10)) : ''}` : ''}<br><br><b>${obj.accounts.length}</b> accounts, <b>${(obj.customers || []).length}</b> customers, <b>${obj.sales.length}</b> sales${media.length ? `, <b>${media.length}</b> Media photos` : ''}. Your current data will be replaced.`, 'Restore', () => {
     delete obj._media; delete obj._from; delete obj._at;
-    const keepS = D.syncMeta; D = obj; if (keepS) { D.syncMeta = keepS; keepS.dirty = true; } migrate(); const mn = restoreMedia(media); logH('other', `Restored a backup${from ? ' from ' + (from === 'android' ? 'Android' : 'iPhone') : ''}${mn ? ` (+${plural(mn, 'photo')})` : ''}`); save(); applyTheme(); closeModal(); toast('Restored ✓'); setTab('home'); return 'keep'; }, true);
+    const keepS = D.syncMeta, keepG = D.ghSync; D = obj; delete D.ghSync; if (keepS) { D.syncMeta = keepS; keepS.dirty = true; } if (keepG) { D.ghSync = keepG; keepG.dirty = true; } migrate(); const mn = restoreMedia(media); logH('other', `Restored a backup${from ? ' from ' + (from === 'android' ? 'Android' : 'iPhone') : ''}${mn ? ` (+${plural(mn, 'photo')})` : ''}`); save(); applyTheme(); closeModal(); toast('Restored ✓'); setTab('home'); return 'keep'; }, true);
 }
 window.importFile = inp => {
   const f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
@@ -2654,7 +2659,7 @@ function pinKey(k) {
   }
 }
 window.onAppPause = () => { UI.pausedAt = Date.now(); };
-window.onAppResume = () => { if (D.syncMeta && D.syncMeta.on && waCanLink()) setTimeout(() => syncNow(true), 800); refreshFolder(); if (D.settings.pinHash && UI.pausedAt && Date.now() - UI.pausedAt > 30000) showLock(); UI.pausedAt = 0; };
+window.onAppResume = () => { if (D.syncMeta && D.syncMeta.on && waCanLink()) setTimeout(() => syncNow(true), 800); if (ghReady()) setTimeout(() => ghSyncNow(true), 900); refreshFolder(); if (D.settings.pinHash && UI.pausedAt && Date.now() - UI.pausedAt > 30000) showLock(); UI.pausedAt = 0; };
 document.addEventListener('visibilitychange', () => { if (isAndroid) return; if (document.hidden) window.onAppPause(); else window.onAppResume(); });
 
 /* ================= actions ================= */
@@ -2899,7 +2904,7 @@ function lpMenu(id) {
    The PC (LD Bot Studio → Phone link) keeps one copy. Each phone pulls it, mixes in its own changes
    record by record (by id) and sends the result back. iPhone talks to the PC through a small PC page
    opened in a new tab (an https page can not call the PC directly). */
-const SYNC_LOCAL = ['waLink', 'syncMeta'];
+const SYNC_LOCAL = ['waLink', 'syncMeta', 'ghSync'];
 const syM = () => D.syncMeta || (D.syncMeta = { on: false, ver: 0, base: {}, dirty: false, last: '' });
 const syShared = d => { const o = {}; Object.keys(d).forEach(k => { if (!SYNC_LOCAL.includes(k)) o[k] = d[k]; }); return o; };
 const syIds = d => { const b = {}; Object.keys(d).forEach(k => { const v = d[k]; if (Array.isArray(v) && v.length && v.every(x => x && typeof x === 'object' && x.id)) b[k] = v.map(x => x.id); }); return b; };
@@ -2990,6 +2995,188 @@ function syncCardHtml() {
     : `<input id="syLink" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Link code from the PC, e.g. 30AG-0F4R-94R" style="margin-top:12px"><button class="btn full" style="margin-top:10px" data-act="syncLink">Link this phone</button>`}</div>`;
 }
 window.syncToggle = on => { const M = syM(); M.on = on; if (on) M.dirty = true; UI.syncApplying = true; save(); UI.syncApplying = false; render(true); toast(on ? 'Sync on - tap Sync now' : 'Sync off'); };
+
+/* ================= GITHUB SYNC (private data repo, two way) =================
+   A copy of the data is kept as store.json in your own PRIVATE GitHub repo, so Claude can read it
+   (morning money reminder) and add changes from chat. Each side changes records by id; the app
+   mixes both record by record against the last synced copy, so nothing is lost.
+   Photos, payment screenshots and account passwords stay on the phone ("@phone" in the file).
+   The token is kept only on this phone: not in store.json, not in backups, not sent to the PC. */
+const GH_LOCAL = ['waLink', 'syncMeta', 'ghSync', 'waEmails'];
+const GH_FILE = 'store.json', GH_PH = '@phone', GH_API = 'https://api.github.com';
+const ghM = () => D.ghSync || (D.ghSync = { on: false, repo: '', token: '', sha: '', base: {}, dirty: false, last: '', err: '' });
+const ghReady = () => { const M = ghM(); return !!(M.on && M.repo && M.token); };
+const ghIsPic = v => typeof v === 'string' && v.startsWith('data:');
+const ghHasPic = v => ghIsPic(v) || (Array.isArray(v) ? v.some(ghHasPic) : !!v && typeof v === 'object' && Object.values(v).some(ghHasPic));
+const ghIdArr = v => Array.isArray(v) && v.every(x => x && typeof x === 'object' && !Array.isArray(x) && x.id);
+const ghObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+/* stable text of a value (keys sorted) and a short hash of it */
+const ghStab = v => v && typeof v === 'object' ? (Array.isArray(v) ? '[' + v.map(ghStab).join(',') + ']' : '{' + Object.keys(v).sort().filter(k => v[k] !== undefined).map(k => JSON.stringify(k) + ':' + ghStab(v[k])).join(',') + '}') : JSON.stringify(v === undefined ? null : v);
+const ghHash = v => { const s = ghStab(v); let a = 5381, b = 52711; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a, 33) ^ c; b = Math.imul(b, 31) + c | 0; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+/* phone-only fields → "@phone" in the file, and back */
+function ghStripRec(r) { if (!ghObj(r)) return r; const o = {}; Object.keys(r).forEach(k => { const v = r[k]; o[k] = (k === 'password' && v) || ghHasPic(v) ? GH_PH : v; }); return o; }
+function ghRestoreRec(r, l) {
+  if (!ghObj(r)) return r; const o = Object.assign({}, r);
+  Object.keys(o).forEach(k => { if (o[k] !== GH_PH) return; o[k] = l && l[k] !== undefined && l[k] !== GH_PH ? l[k] : (/s$/.test(k) ? [] : ''); });
+  return o;
+}
+function ghShared(d) { const o = {}; Object.keys(d).forEach(k => { if (!GH_LOCAL.includes(k) && k[0] !== '_') o[k] = d[k]; }); return o; }
+function ghStrip(d) { const o = {}; Object.keys(d).forEach(k => { const v = d[k]; o[k] = ghIdArr(v) ? v.map(ghStripRec) : ghObj(v) ? ghStripRec(v) : v; }); return o; }
+/* what the last synced copy looked like: a hash per record / per settings key / per value */
+function ghBase(d) {
+  const b = {};
+  Object.keys(d).forEach(k => { const v = d[k];
+    if (ghIdArr(v)) { const m = {}; v.forEach(x => { m[x.id] = ghHash(x); }); b[k] = { a: m }; }
+    else if (ghObj(v)) { const m = {}; Object.keys(v).forEach(n => { m[n] = ghHash(v[n]); }); b[k] = { o: m }; }
+    else b[k] = { v: ghHash(v) };
+  });
+  return b;
+}
+/* three way pick: changed only here → mine, changed only there → theirs, both → newer (tie: mine) */
+function ghPick(x, y, bh) {
+  const lh = x === undefined ? null : ghHash(x), rh = y === undefined ? null : ghHash(y);
+  const B = bh === undefined ? null : bh, lc = lh !== B, rc = rh !== B;
+  if (!lc) return y; if (!rc) return x;
+  if (lh === rh) return x; if (x === undefined) return y; if (y === undefined) return x;
+  return syT(y) > syT(x) ? y : x;
+}
+function ghMerge(L, R, B) {
+  const out = {};
+  new Set([...Object.keys(L), ...Object.keys(R)]).forEach(k => {
+    const l = L[k], r = R[k], b = B[k] || {};
+    if ((l === undefined || ghIdArr(l)) && (r === undefined || ghIdArr(r)) && (l !== undefined || r !== undefined) && (Array.isArray(l) || Array.isArray(r))) {
+      const bm = b.a || {}, lm = new Map((l || []).map(x => [x.id, x])), rm = new Map((r || []).map(x => [x.id, x])), res = [];
+      const ids = [...lm.keys()]; rm.forEach((v, id) => { if (!lm.has(id)) ids.push(id); });
+      ids.forEach(id => { const v = ghPick(lm.get(id), rm.get(id), bm[id]); if (v !== undefined) res.push(v); });
+      if (k === 'log') res.sort((p, q) => String(p.t || '').localeCompare(String(q.t || '')));
+      out[k] = res;
+    } else if (ghObj(l) && ghObj(r)) {
+      const bm = b.o || {}, o = {};
+      new Set([...Object.keys(l), ...Object.keys(r)]).forEach(n => { const v = ghPick(l[n], r[n], bm[n]); if (v !== undefined) o[n] = v; });
+      out[k] = o;
+    } else { const v = ghPick(l, r, b.v); if (v !== undefined) out[k] = v; }
+  });
+  return out;
+}
+/* GitHub API */
+const ghB64e = s => { const u = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); };
+const ghB64d = s => { const bin = atob(String(s).replace(/\s/g, '')), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); };
+async function ghFetch(path, opt, M) {
+  M = M || ghM(); let r;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 45000);
+  try {
+    r = await fetch(GH_API + path, Object.assign({ cache: 'no-store', signal: ctl.signal }, opt || {}, { headers: Object.assign({ Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + M.token, 'X-GitHub-Api-Version': '2022-11-28' }, (opt && opt.headers) || {}) }));
+  } catch (e) { throw new Error(e && e.name === 'AbortError' ? 'GitHub did not answer in time' : 'No internet (could not reach GitHub)'); }
+  finally { clearTimeout(t); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    const e = new Error(r.status === 401 ? 'The token is wrong or expired - make a new one' : r.status === 403 ? (/rate limit/i.test(j.message || '') ? 'GitHub limit reached - try again in a few minutes' : 'The token can not write to this repo (needs Contents: Read and write)') : (j.message || ('GitHub said ' + r.status)));
+    e.code = r.status; throw e;
+  }
+  return j;
+}
+const ghPath = M => `/repos/${M.repo.split('/').map(encodeURIComponent).join('/')}`;
+async function ghRepoCheck(M) {
+  let j; try { j = await ghFetch(ghPath(M), null, M); }
+  catch (e) { if (e.code === 404) throw new Error('Repo not found - check the name, and that the token has access to it'); throw e; }
+  if (!j.private) throw new Error('This repo is public. Use a PRIVATE repo for your data');
+  return j;
+}
+async function ghGet(M) {
+  let j;
+  try { j = await ghFetch(`${ghPath(M)}/contents/${GH_FILE}`, null, M); }
+  catch (e) { if (e.code === 404) { await ghRepoCheck(M); return { sha: '', data: null }; } throw e; }
+  let txt = j.encoding === 'base64' && j.content ? ghB64d(j.content) : null;
+  if (txt === null) { const b = await ghFetch(`${ghPath(M)}/git/blobs/${j.sha}`, null, M); txt = ghB64d(b.content || ''); }
+  let data = null; try { data = JSON.parse(txt); } catch (e) { throw new Error('store.json in GitHub is broken (not valid JSON) - fix it or delete it'); }
+  if (!ghObj(data)) throw new Error('store.json in GitHub is not a data file');
+  return { sha: j.sha, data: ghShared(data) };
+}
+async function ghPut(M, data, sha) {
+  const file = Object.assign({ _format: 'account-store-sync/1', _app: APP_VER, _by: isAndroid ? 'Android' : 'iPhone', _savedAt: nowIso() }, data);
+  const body = { message: `Account Store ${APP_VER}: sync from ${isAndroid ? 'Android' : 'iPhone'}`, content: ghB64e(JSON.stringify(file, null, 1)) };
+  if (sha) body.sha = sha;
+  const j = await ghFetch(`${ghPath(M)}/contents/${GH_FILE}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, M);
+  return j.content && j.content.sha;
+}
+const ghEditing = () => !$('#modal').classList.contains('hidden') || (UI.f && NAV.stack.length > 1 && ['add', 'cart'].includes(cur().v));
+async function ghSyncNow(quiet) {
+  if (!ghReady()) return;
+  if (UI.ghBusy) { UI.ghAgain = true; return; }
+  UI.ghBusy = true; ghDraw('Syncing...');
+  try {
+    for (let round = 0; round < 4; round++) {
+      const M = ghM(), c0 = UI.ghChg || 0;
+      const f = await ghGet(M);
+      if (f.sha && f.sha === M.sha && !M.dirty) { M.last = nowIso(); M.err = ''; ghSaveMeta(); if (!quiet) toast('✓ Up to date'); break; }
+      const Ls = ghStrip(ghShared(D));
+      const merged = f.data ? ghMerge(Ls, f.data, M.sha ? (M.base || {}) : {}) : Ls;
+      let sha = f.sha;
+      if (!f.data || ghStab(merged) !== ghStab(f.data)) {
+        try { sha = await ghPut(M, merged, f.sha); }
+        catch (e) { if (e.code === 409 || e.code === 422) continue; throw e; }
+      }
+      if ((UI.ghChg || 0) !== c0) continue;            /* you changed something while it synced: mix again */
+      /* put the phone-only fields (photos, passwords) back and use the mixed data */
+      const full = {}, local = ghShared(D);
+      Object.keys(merged).forEach(k => { const v = merged[k], l = local[k];
+        if (ghIdArr(v)) { const lm = new Map(ghIdArr(l) ? l.map(x => [x.id, x]) : []); full[k] = v.map(x => ghRestoreRec(x, lm.get(x.id))); }
+        else full[k] = ghObj(v) ? ghRestoreRec(v, ghObj(l) ? l : null) : v; });
+      const changed = ghStab(ghStrip(full)) !== ghStab(Ls);
+      GH_LOCAL.forEach(k => { if (D[k] !== undefined) full[k] = D[k]; });
+      if (changed) { D = full; migrate(); }
+      const m = ghM(); m.sha = sha; m.base = ghBase(merged); m.dirty = false; m.last = nowIso(); m.err = '';
+      if (changed && D.syncMeta && D.syncMeta.on) D.syncMeta.dirty = true;   /* news from GitHub goes on to the PC too */
+      ghSaveMeta();
+      if (changed) { applyTheme(); if (!ghEditing()) render(true); }
+      if (!quiet) toast(changed ? '✓ Synced - new changes from GitHub' : '✓ Synced');
+      break;
+    }
+  } catch (e) {
+    ghM().err = e.message; ghSaveMeta();
+    if (!quiet) toast('✖ GitHub sync: ' + e.message);
+  } finally {
+    UI.ghBusy = false; ghDraw();
+    if (UI.ghAgain) { UI.ghAgain = false; setTimeout(() => ghSyncNow(true), 300); }
+  }
+}
+function ghSaveMeta() { UI.ghApplying = true; try { save(); } finally { UI.ghApplying = false; } }
+let ghTimer = null;
+function ghSoon() { if (!ghReady()) return; clearTimeout(ghTimer); ghTimer = setTimeout(() => ghSyncNow(true), 8000); }
+const ghAgo = () => { const M = ghM(); if (!M.last) return 'Not synced yet'; const m = Math.round((Date.now() - new Date(M.last).getTime()) / 60000); return m < 1 ? 'Synced just now' : m < 60 ? `Synced ${m} min ago` : `Synced ${fmtDate(M.last.slice(0, 10))}`; };
+function ghBarHtml() {
+  const M = ghM();
+  return `<div class="alert" id="ghBar" style="background:var(--card);border:1px solid var(--line)" data-act="ghSync"><span class="ae">☁️</span><div><b id="ghTxt">${UI.ghBusy ? 'Syncing...' : ghAgo()}</b>${M.dirty ? 'Changes waiting · ' : ''}${M.err && !UI.ghBusy ? '⚠ ' + esc(M.err) + ' · ' : ''}Tap to sync with GitHub</div></div>`;
+}
+function ghDraw(t) { const el = $('#ghTxt'); if (el) el.textContent = t || ghAgo(); }
+function ghCardHtml() {
+  const M = ghM(), set = !!(M.repo && M.token);
+  return `<div class="card"><label class="lbl">☁️ GitHub sync</label>
+    <div class="hint" style="margin:0 0 10px">Keeps a copy of your data as <b>${GH_FILE}</b> in your own <b>private</b> GitHub repo. Claude reads it to remind you who owes money, and changes you send in chat show up here. <b>Photos, payment screenshots and account passwords stay on this phone only.</b></div>
+    ${set ? `<label class="tick" style="margin-top:4px;color:var(--txt)"><input type="checkbox" ${M.on ? 'checked' : ''} onchange="ghToggle(this.checked)"> Sync with GitHub</label>
+      <div class="lines" style="margin-top:8px"><div><span>Repo</span><span>${esc(M.repo)}</span></div><div><span>Token</span><span>Saved on this phone</span></div><div><span>Status</span><span>${M.on ? esc(ghAgo()) : 'Off'}</span></div></div>
+      ${M.err ? `<div class="alert bad" style="margin:10px 0 0"><span class="ae">⚠️</span><div><b>Last sync failed</b>${esc(M.err)}</div></div>` : ''}
+      <div class="two" style="margin-top:10px"><button class="btn" data-act="ghSync">☁️ Sync now</button><button class="btn sec" data-act="ghForget">Change repo or token</button></div>`
+    : `<label class="lbl" style="margin-top:4px">Private repo</label><input id="ghRepo" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="your-name/account-store-data" value="${esc(M.repo || '')}">
+      <label class="lbl" style="margin-top:10px">Token</label><input id="ghTok" type="password" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+      <div class="hint">Make a fine-grained token on GitHub for only this repo, with <b>Contents: Read and write</b>. It is saved only on this phone (not in backups, not sent to the PC).</div>
+      <button class="btn full" style="margin-top:10px" data-act="ghConnect">Connect and sync</button>`}</div>`;
+}
+window.ghToggle = on => { const M = ghM(); M.on = on; if (on) M.dirty = true; ghSaveMeta(); render(true); if (on) ghSyncNow(false); else toast('GitHub sync off'); };
+Object.assign(A, {
+  ghSync: () => { if (!ghReady()) return toast('Turn on GitHub sync in Settings → Advanced'); ghSyncNow(false); },
+  ghConnect: async () => {
+    const repo = ($('#ghRepo').value || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/\/+$/, ''), token = ($('#ghTok').value || '').trim();
+    if (!/^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/.test(repo)) return toast('Repo: type it like name/repo');
+    if (!/^[A-Za-z0-9_]{20,255}$/.test(token)) return toast('Paste the token from GitHub');
+    const T = { repo, token }; toast('Checking...');
+    try { await ghRepoCheck(T); } catch (e) { return toast('✖ ' + e.message); }
+    const M = ghM(); const same = M.repo === repo;
+    Object.assign(M, { repo, token, on: true, dirty: true, err: '' }); if (!same) { M.sha = ''; M.base = {}; M.last = ''; }
+    ghSaveMeta(); render(true); ghSyncNow(false);
+  },
+  ghForget: () => confirmBox('Change repo or token?', 'The token is removed from this phone and sync turns off. Your data stays on the phone and in GitHub.', 'Remove token', () => { const M = ghM(); M.token = ''; M.on = false; M.err = ''; ghSaveMeta(); closeModal(); render(true); toast('Token removed'); return 'keep'; })
+});
 
 /* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
 const WA_PORT = 8787;
@@ -3656,6 +3843,7 @@ Object.assign(A, {
   if (!isAndroid) await webPrep();
   loadData(); refreshFolder(); applyTheme(); render();
   if (D.syncMeta && D.syncMeta.on && waCanLink()) setTimeout(() => syncNow(true), 1500);
+  if (ghReady()) setTimeout(() => ghSyncNow(true), 1200);
   checkWhatsNew();
   if (!isAndroid && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     const hadCtrl = !!navigator.serviceWorker.controller;
@@ -3695,7 +3883,7 @@ Object.assign(A, {
   const end = () => { if (y0 === null) return; y0 = null; const ok = pd > 60; pd = 0; ptr.style.transform = ''; ptr.classList.remove('ready'); if (!ok) { ptr.classList.remove('show'); return; } ptr.classList.add('spin'); setTimeout(() => { doRefresh(); ptr.classList.remove('show', 'spin'); }, 350); };
   view.addEventListener('touchend', end); view.addEventListener('touchcancel', end);
 })();
-function doRefresh() { loadData(); refreshFolder(); applyTheme(); if (UI.f && NAV.stack.length > 1 && ['add', 'cart'].includes(cur().v)) { toast('Refreshed ✓'); return; } render(true); toast('Refreshed ✓'); }
+function doRefresh() { loadData(); refreshFolder(); applyTheme(); if (ghReady()) setTimeout(() => ghSyncNow(true), 300); if (UI.f && NAV.stack.length > 1 && ['add', 'cart'].includes(cur().v)) { toast('Refreshed ✓'); return; } render(true); toast('Refreshed ✓'); }
 </script>
 </body>
 </html>
