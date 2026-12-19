@@ -1108,8 +1108,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.8.2';
+const APP_VER = '1.8.3';
 const CHANGES = [
+  ['1.8.3', ['Unpaid: each order shows how many days are left to its pay-by date (5 days left, due tomorrow, 2 days late). It turns orange 3 days before and red when late', 'Tap the date on an unpaid order to set or change its pay-by date', 'Home: recent sales show the days left too']],
   ['1.8.2', ['Home: the GitHub sync bar has an ✕ to hide it. It still syncs by itself, and the bar comes back only if a sync fails. Settings → GitHub sync can show it again']],
   ['1.8.1', ['Small fixes']],
   ['1.8.0', ['Small improvements']],
@@ -1246,12 +1247,13 @@ const emptyHtml = m => `<div class="empty">${m}</div>`;
 const notFound = () => ({ title: 'Not found', html: emptyHtml('This record was deleted.') });
 function greet() { const h = new Date().getHours(); return h < 12 ? 'Good morning 👋' : h < 17 ? 'Good afternoon 👋' : 'Good evening 👋'; }
 function dueInfo(s) {
-  if (!s.dueDate) return { txt: 'No pay date', cls: '' };
+  if (!s.dueDate) return { txt: '📅 Set pay date', cls: '' };
   const d = dayDiff(s.dueDate, today());
   if (d < 0) return { txt: `⚠ ${plural(-d, 'day')} late (${shortDate(s.dueDate)})`, cls: 'late', late: true };
-  if (d === 0) return { txt: '📅 Due today', cls: 'soon' };
-  if (d === 1) return { txt: '📅 Due tomorrow', cls: 'soon' };
-  return { txt: `📅 Pays on ${fmtDate(s.dueDate)}`, cls: '' };
+  if (d === 0) return { txt: '⏰ Due today', cls: 'soon' };
+  if (d === 1) return { txt: '⏰ Due tomorrow', cls: 'soon' };
+  if (d <= 3) return { txt: `⏳ ${d} days left · ${shortDate(s.dueDate)}`, cls: 'soon' };
+  return { txt: `📅 ${d} days left · ${shortDate(s.dueDate)}`, cls: '' };
 }
 
 /* ================= rows ================= */
@@ -1276,10 +1278,17 @@ function saleRow(s, noDate) {
 }
 const accTag = s => { const a = acctById(s.accountId); return (a && a.skin ? '✨ Skin account' : '🎮 Account'); };
 const oItems = o => { const L = linesOf(o); return L.length <= 3 ? L.map(s => s.type === 'account' ? accTag(s) + ' · ' + s.email : s.type === 'item' ? (s.itemType && s.itemType !== 'other' && itemT(s.itemType).qty && num(s.qty) > 1 ? fmtQty(s.qty) + ' ' : '') + (s.itemType === 'other' || !s.itemType ? (s.item || 'Item') : itemT(s.itemType).n) : s.email).join(' + ') : oTitle(o).replace('🛒 ', ''); };
+/* days until the pay-by date, for lists: "5 days left", "due today", "2 days late" */
+function dueShort(o) {
+  if (!o || !o.dueDate || oDue(o) <= 0) return '';
+  const d = dayDiff(o.dueDate, today());
+  const [t, c] = d < 0 ? [`${plural(-d, 'day')} late`, 'var(--bad)'] : d === 0 ? ['due today', 'var(--warn)'] : d === 1 ? ['due tomorrow', 'var(--warn)'] : [`${d} days left`, d <= 3 ? 'var(--warn)' : 'var(--mut)'];
+  return ` · <b style="color:${c};font-weight:600">${t}</b>`;
+}
 function orderRow(o, noDate) {
   const c = oCust(o), due = oDue(o);
   return `<div class="row" data-act="go" data-v="order" data-id="${o.id}"><div class="av">${oIcon(o)}</div>
-    <div class="mid"><div class="t">${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</div><div class="s">${pIcon(oPlat(o))}${esc(oItems(o))}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}${noDate ? '' : ' · ' + shortDate(o.date)}</div></div>
+    <div class="mid"><div class="t">${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</div><div class="s">${pIcon(oPlat(o))}${esc(oItems(o))}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}${noDate ? '' : ' · ' + shortDate(o.date)}${dueShort(o)}</div></div>
     <div class="rt2">${due > 0 ? `<span class="bd ba">${money(due)} due</span>` : '<span class="bd bg">Paid</span>'}<b class="amt">${money(oTotal(o))}</b></div></div>`;
 }
 const SZ_LOGO = `<svg class="szl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#22D3EE"/></linearGradient><radialGradient id="nbg" cx="70%" cy="10%" r="90%"><stop offset="0" stop-color="#2A1659"/><stop offset="1" stop-color="#0A0914"/></radialGradient><filter id="nglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="40" height="40" rx="12" fill="url(#nbg)"/><rect x=".75" y=".75" width="38.5" height="38.5" rx="11.3" fill="none" stroke="url(#ng)" stroke-width="1.3"/><g filter="url(#nglow)"><path d="M19.01777777777778 13.082962962962961V13.314074074074073H15.03111111111111V13.237037037037036Q15.03111111111111 12.659259259259258 14.607407407407408 12.274074074074072Q14.183703703703705 11.888888888888888 13.317037037037037 11.888888888888888Q12.46962962962963 11.888888888888888 12.017037037037037 12.139259259259259Q11.564444444444444 12.389629629629628 11.564444444444444 12.755555555555555Q11.564444444444444 13.275555555555554 12.18074074074074 13.525925925925925Q12.797037037037036 13.776296296296294 14.164444444444445 14.045925925925925Q15.762962962962963 14.373333333333333 16.793333333333333 14.729629629629628Q17.823703703703703 15.085925925925924 18.594074074074072 15.894814814814813Q19.364444444444445 16.703703703703702 19.383703703703702 18.09037037037037Q19.383703703703702 20.439999999999998 17.794814814814814 21.576296296296295Q16.205925925925925 22.712592592592593 13.548148148148147 22.712592592592593Q10.447407407407407 22.712592592592593 8.723703703703704 21.672592592592594Q7.0 20.63259259259259 7.0 17.994074074074074H11.025185185185185Q11.025185185185185 18.995555555555555 11.545185185185186 19.33259259259259Q12.065185185185186 19.66962962962963 13.162962962962963 19.66962962962963Q13.971851851851852 19.66962962962963 14.50148148148148 19.496296296296293Q15.03111111111111 19.32296296296296 15.03111111111111 18.783703703703704Q15.03111111111111 18.30222222222222 14.443703703703704 18.06148148148148Q13.856296296296296 17.82074074074074 12.527407407407408 17.551111111111112Q10.909629629629631 17.204444444444444 9.85037037037037 16.82888888888889Q8.79111111111111 16.453333333333333 8.00148148148148 15.586666666666666Q7.2118518518518515 14.719999999999999 7.2118518518518515 13.237037037037036Q7.2118518518518515 11.060740740740739 8.897037037037036 10.030370370370369Q10.58222222222222 8.999999999999998 13.162962962962963 8.999999999999998Q15.705185185185185 8.999999999999998 17.342222222222222 10.030370370370369Q18.97925925925926 11.060740740740739 19.01777777777778 13.082962962962961Z" fill="#fff"/><path d="M26.702222222222222 19.303703703703704H33.0V22.48148148148148H20.154074074074074V21.114074074074075L26.297777777777778 12.408888888888887H20.616296296296294V9.23111111111111H32.845925925925926V10.598518518518517Z" fill="url(#ng)"/><path d="M7.00,25.11h26.00v2.4h-26.00z" fill="url(#ng)"/></g></svg>`;
@@ -2040,7 +2049,7 @@ VIEWS.order = p => {
     html: `<div class="card owho" data-act="go" data-v="cust" data-id="${o.customerId}">${pIcon(oPlat(o), 'm')}<div class="mid"><b>${esc(oName(o))}${isVip(c) ? ' ⭐' : ''}</b><span>${(PLAT[oPlat(o)] || PLAT.other).n} · ${fmtDate(o.date)}${o.method && PAY[o.method] ? ' · ' + PAY[o.method].n : ''}</span></div>${due > 0 ? `<span class="bd ${du.late ? 'bdr' : 'ba'}">${money(due)} due</span>` : '<span class="bd bg">Paid</span>'}</div>
     <div class="card otot"><div class="ot1"><div><span class="lbl" style="margin:0">Total</span><div class="big">${money(tot)}</div></div><div class="ot2">Paid <b style="color:var(--ok)">${money(pd)}</b>${due > 0 ? `<br>Left <b style="color:var(--warn)">${money(due)}</b>` : ''}</div></div>
       <div class="prog"><i style="width:${tot ? Math.min(100, pd / tot * 100) : 100}%"></i></div>
-      ${due > 0 ? `<div class="odue ${du.late ? 'late' : ''}" data-act="setDue" data-id="${o.id}">${du.txt} · tap to change</div>${pd > 0 ? `<div class="olast">Last payment: ${fmtDate(lastPay(o))}</div>` : ''}` : o.payments.length ? `<div class="odone">✓ Fully paid on ${fmtDate(fullPaidOn(o))}</div>` : ''}</div>
+      ${due > 0 ? `<div class="odue ${du.late ? 'late' : ''}" data-act="setDue" data-id="${o.id}">${du.txt}${o.dueDate ? ' · tap to change' : ''}</div>${pd > 0 ? `<div class="olast">Last payment: ${fmtDate(lastPay(o))}</div>` : ''}` : o.payments.length ? `<div class="odone">✓ Fully paid on ${fmtDate(fullPaidOn(o))}</div>` : ''}</div>
     ${o.toAcc ? `<div class="toacc"><span class="e">📥</span><div class="mid"><div class="xs muted">Items added to their account</div><b class="sel">${esc(o.toAcc)}</b></div><button class="cb" data-act="copy" data-text="${esc(o.toAcc)}">${ic('copy', 's')}</button></div>${warrBox(o.toAcc)}` : ''}
     <div class="card"><span class="lbl">Bought</span>
       ${L.map(s => { const a = s.accountId && acctById(s.accountId), w = s.type === 'account' && warrInfo(s); return `<div class="oli" ${a ? `data-act="go" data-v="acct" data-id="${a.id}"` : ''}><span class="oe">${saleIcon(s)}</span><div class="mid"><b>${esc(saleTitleN(s))}</b><span>${s.type === 'account' ? `<span class="tag">${accTag(s)}</span>${a ? `${hasV(a.lvl) ? `Lv ${a.lvl} · ` : ''}HP ${a.hp === '' ? '–' : a.hp} · ATK ${a.attack === '' ? '–' : a.attack}` : ''}${w ? ` · 🛡 ${warrTxt(w)}` : ''}` : s.type === 'item' ? `Qty ${fmtQty(s.qty)}${o.toAcc ? ' → ' + esc(o.toAcc) : ''}` : ''}</span></div><b class="op">${money(s.price)}</b></div>`; }).join('')}</div>
