@@ -552,7 +552,8 @@ input,select,textarea{border-radius:12px}
 .vrow{cursor:pointer}.vrow .mid{flex:1;min-width:0}.vrow .mid b{display:block;font-size:15px}.vrow .mid span{display:block;font-size:12.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}.vic.g,.vamt.g{color:var(--ok)}.vic.g{background:var(--okbg)}.vic.t,.vamt.t{color:var(--warn)}.vic.t{background:var(--warnbg)}.vamt{white-space:nowrap;font-variant-numeric:tabular-nums}
 #hlogo{position:relative;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#hlogo *{pointer-events:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-#hlogo.vh::after{content:"";position:absolute;inset:-5px;border-radius:16px;border:3px solid #a78bfa;opacity:0;animation:vh 3s linear forwards;pointer-events:none}@keyframes vh{0%,30%{opacity:0;transform:scale(1.3)}100%{opacity:1;transform:scale(1)}}
+#hlogo.vh::after{content:"";position:absolute;inset:-5px;border-radius:16px;border:3px solid #a78bfa;opacity:0;animation:vh 3s linear forwards;pointer-events:none}@keyframes vh{0%,20%{opacity:0;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}
+#hlogo.vready::after{opacity:1;transform:none;animation:none;border-color:#c4b5fd;box-shadow:0 0 14px #8b5cf6}#hlogo.vready{transform:scale(.94)}
 .qa2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 6px}
 .qa2 button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--tx);padding:0}
 .qa2 i{width:56px;height:56px;border-radius:19px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:22px}
@@ -1107,8 +1108,9 @@ async function readClip() {
 }
 function shareText(t) { if (isAndroid) Android.shareText(t); else if (navigator.share) navigator.share({ text: t }).catch(() => {}); else copyText(t); }
 /* ---- version + what's new (shown once after each update) ---- */
-const APP_VER = '1.8.0';
+const APP_VER = '1.8.1';
 const CHANGES = [
+  ['1.8.1', ['Small fixes']],
   ['1.8.0', ['Small improvements']],
   ['1.7.0', ['New GitHub sync (Settings → Advanced): your data is copied to your own private GitHub repo, so Claude can remind you every morning who owes money and add sales or payments you send in chat', 'Photos, payment screenshots and account passwords stay on the phone only', 'The GitHub token is saved only on this phone (not in backups, not sent to the PC)']],
   ['1.6.2', ['Level can not go above 99 any more - the box stops at 99']],
@@ -1230,7 +1232,7 @@ function render(keep) {
   view.scrollTop = keep ? st : (c.scroll || 0);
 }
 function openModal(html, center) { const m = $('#modal'); m.innerHTML = `<div class="sheet">${html}</div>`; m.classList.toggle('center', !!center); m.classList.remove('hidden'); }
-function closeModal() { const m = $('#modal'); if (m.classList.contains('hidden')) return false; m.classList.add('hidden'); m.innerHTML = ''; UI.cb = null; return true; }
+function closeModal() { const m = $('#modal'); if (m.classList.contains('hidden')) return false; m.classList.add('hidden'); m.innerHTML = ''; UI.cb = null; UI.modalStay = false; return true; }
 function confirmBox(title, msg, okText, cb, danger) {
   openModal(`<h3>${esc(title)}</h3><p class="muted" style="line-height:1.5">${msg}</p><div class="two" style="margin-top:16px"><button class="btn sec" data-act="closeModal">Cancel</button><button class="btn ${danger ? 'bad' : ''}" data-act="modalOk">${esc(okText)}</button></div>`);
   UI.cb = cb;
@@ -3196,16 +3198,17 @@ const vEntries = () => vList().filter(e => e && !e.deleted).sort((a, b) => (b.da
 const vSum = k => r2(vEntries().filter(e => e.kind === k).reduce((x, e) => x + num(e.amt), 0));
 const vBal = () => r2(vSum('give') - vSum('take'));
 function vaultAsk() {
-  if (!D.settings.vaultPin) return formModal('🔐 New Vault', `<div class="hint" style="margin:0 0 10px">A hidden page for the money ${esc(vWho())} keeps for you. Hold the SZ logo on Home for 3 seconds to open it. Pick a PIN for it (it can be different from the app PIN).</div><label class="lbl">Vault PIN (4–6 digits)</label><input id="vp1" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><label class="lbl" style="margin-top:12px">Confirm PIN</label><input id="vp2" type="password" inputmode="numeric" maxlength="6" autocomplete="off">`, 'Make Vault', () => {
+  if (!D.settings.vaultPin) return formModal('🔐 New Vault', `<div class="hint" style="margin:0 0 10px">A hidden page for the money ${esc(vWho())} keeps for you. Hold the SZ logo on Home until the ring is full, then let go (or tap it 5 times fast). Pick a PIN for it (it can be different from the app PIN).</div><label class="lbl">Vault PIN (4–6 digits)</label><input id="vp1" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><label class="lbl" style="margin-top:12px">Confirm PIN</label><input id="vp2" type="password" inputmode="numeric" maxlength="6" autocomplete="off">`, 'Make Vault', () => {
     const a = $('#vp1').value, b = $('#vp2').value;
     if (!/^\d{4,6}$/.test(a)) { toast('PIN must be 4–6 digits'); return false; }
     if (a !== b) { toast('PINs do not match'); return false; }
     D.settings.vaultPin = hashPin('vault:' + a); save(); closeModal(); UI.vaultOpen = true; go('vault'); return 'keep';
-  });
+  }), UI.modalStay = true;
   formModal('🔐 Vault', `<label class="lbl">Vault PIN</label><input id="vpin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key==='Enter')A.modalOk()">`, 'Open', () => {
     if (hashPin('vault:' + $('#vpin').value) !== D.settings.vaultPin) { $('#vpin').value = ''; toast('Wrong PIN'); return false; }
     closeModal(); UI.vaultOpen = true; go('vault'); return 'keep';
   });
+  UI.modalStay = true;
   setTimeout(() => { const i = $('#vpin'); if (i) i.focus(); }, 250);
 }
 VIEWS.vault = () => {
@@ -3227,7 +3230,7 @@ VIEWS.vault = () => {
       ${L.length ? rows : emptyHtml(`Nothing yet.<br>Tap <b>Gave to ${who}</b> when you give money to keep.`)}
       <div class="sh" style="margin-top:18px"><h3>Vault settings</h3></div>
       <div class="two"><button class="btn sec sm" data-act="vName">Change name</button><button class="btn sec sm" data-act="vPin">Change PIN</button></div>
-      <div class="hint" style="margin-top:10px">Hidden page: not in History, search or Home. Hold the SZ logo on Home for 3 seconds to come back. It locks when you leave it.</div>`
+      <div class="hint" style="margin-top:10px">Hidden page: not in History, search or Home. Hold the SZ logo on Home until the ring is full and let go (or tap it 5 times) to come back. It locks when you leave it.</div>`
   };
 };
 function vForm(e, kind) {
@@ -3258,26 +3261,36 @@ Object.assign(A, {
     const a = $('#vn1').value; if (!/^\d{4,6}$/.test(a)) { toast('PIN must be 4–6 digits'); return false; } if (a !== $('#vn2').value) { toast('PINs do not match'); return false; }
     D.settings.vaultPin = hashPin('vault:' + a); save(); closeModal(); toast('Vault PIN changed ✓'); return 'keep'; })
 });
-/* the secret: hold the SZ logo on Home for 3 seconds (or tap it 5 times fast) */
+/* the secret: hold the SZ logo on Home until the ring is full (3 s) and let go, or tap it 5 times fast.
+   Opens on the finger's release, so iPhone gives a small vibration and no stray tap closes the PIN box. */
+function haptic() {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(25); return; }
+    let l = document.getElementById('hapL');     /* iPhone (iOS 18+): a switch toggle gives a light tap */
+    if (!l) { l = document.createElement('label'); l.id = 'hapL'; l.setAttribute('aria-hidden', 'true'); l.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;overflow:hidden'; const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); i.tabIndex = -1; l.appendChild(i); document.body.appendChild(l); }
+    l.click();
+  } catch (e) {}
+}
 (() => {
-  let t = null, x0 = 0, y0 = 0, taps = [];
+  let t = null, ready = false, x0 = 0, y0 = 0, last = 0, n = 0, eatUntil = 0;
   const lg = () => document.getElementById('hlogo');
   const onLogo = e => { const l = lg(); return !!(l && !l.classList.contains('hidden') && e.target && l.contains(e.target)); };
-  const stop = () => { if (t) { clearTimeout(t); t = null; } const l = lg(); if (l) l.classList.remove('vh'); };
-  const fire = () => { stop(); taps = []; try { navigator.vibrate && navigator.vibrate(30); } catch (e) {} if ($('#modal').classList.contains('hidden')) vaultAsk(); };
-  const start = (x, y) => { stop(); x0 = x; y0 = y; const l = lg(); if (l) { void l.offsetWidth; l.classList.add('vh'); } t = setTimeout(fire, 3000); };
-  const tap = () => { const n = Date.now(); taps = taps.filter(x => n - x < 2000); taps.push(n); if (taps.length >= 5) fire(); };
+  const stop = () => { if (t) { clearTimeout(t); t = null; } ready = false; const l = lg(); if (l) l.classList.remove('vh', 'vready'); };
+  const open = () => { stop(); n = 0; eatUntil = Date.now() + 900; haptic(); if ($('#modal').classList.contains('hidden')) vaultAsk(); };
+  const start = (x, y) => { stop(); x0 = x; y0 = y; const l = lg(); if (l) { void l.offsetWidth; l.classList.add('vh'); }
+    t = setTimeout(() => { t = null; ready = true; const l2 = lg(); if (l2) l2.classList.add('vready'); try { navigator.vibrate && navigator.vibrate(15); } catch (e) {} }, 3000); };
+  const release = () => { if (ready) return open(); const was = !!t; stop(); if (!was) return; const now = Date.now(); n = now - last < 700 ? n + 1 : 1; last = now; if (n >= 5) open(); };
   const moved = (x, y) => Math.abs(x - x0) > 30 || Math.abs(y - y0) > 30;
-  /* touch: preventDefault stops iPhone's own long-press (text select / picture menu), which used to cancel the hold */
   document.addEventListener('touchstart', e => { if (!onLogo(e) || e.touches.length !== 1) return; e.preventDefault(); start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: false });
-  document.addEventListener('touchmove', e => { if (t && moved(e.touches[0].clientX, e.touches[0].clientY)) stop(); }, { passive: true });
-  document.addEventListener('touchend', e => { const was = !!t; stop(); if (was && onLogo(e)) tap(); }, { passive: true });
-  /* mouse / pen (desktop, preview) */
+  document.addEventListener('touchmove', e => { if ((t || ready) && moved(e.touches[0].clientX, e.touches[0].clientY)) stop(); }, { passive: true });
+  document.addEventListener('touchend', e => { if (!t && !ready) return; if (e.cancelable) e.preventDefault(); release(); }, { passive: false });
   document.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || !onLogo(e)) return; start(e.clientX, e.clientY); });
-  document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && t && moved(e.clientX, e.clientY)) stop(); });
-  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch') return; const was = !!t; stop(); if (was && onLogo(e)) tap(); });
+  document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && (t || ready) && moved(e.clientX, e.clientY)) stop(); });
+  document.addEventListener('pointerup', e => { if (e.pointerType === 'touch' || (!t && !ready)) return; release(); });
   document.addEventListener('pointercancel', e => { if (e.pointerType !== 'touch') stop(); });
   document.addEventListener('contextmenu', e => { if (onLogo(e)) e.preventDefault(); });
+  /* a stray tap right after opening must not close the PIN box */
+  window.addEventListener('click', e => { if (Date.now() < eatUntil && !(e.target && e.target.closest && e.target.closest('#hapL')) && !(e.target && e.target.closest && e.target.closest('.sheet'))) { e.preventDefault(); e.stopPropagation(); } }, true);
 })();
 
 /* ================= WHATSAPP EMAILS (from LD Bot Studio on the PC) ================= */
@@ -3606,7 +3619,7 @@ document.addEventListener('click', e => {
   e.preventDefault(); e.stopPropagation();
   try { const r = fn(el.dataset, el, e); if (r && r.catch) r.catch(err => { console.error(err); toast('Error: ' + err.message); }); } catch (err) { console.error(err); toast('Error: ' + err.message); }
 });
-$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal' && !UI.modalStay) closeModal(); });   /* modalStay: only Cancel closes it (Vault PIN box) */
 document.addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
 
 /* ================= v1.3: orders search + filters, select many, delete asks first, bin auto-clean ================= */
